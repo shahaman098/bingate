@@ -20,7 +20,7 @@ All acceptance checks for the local, offline judge path pass:
 - **Fail closed**: missing rule pack, malformed JSON, schema-broken rule pack, missing classifier file and broken classifier weights all return a readable error and `no_advice: true`; the UI hides all cards/counters/charts and shows only the error screen. Low/no-confidence unknown item gets raw confidence 0.25, calibrated 0.2 and is rejected by the gate.
 - **Deterministic validation**: `python3 validate.py` → 13/13 PASS, network socket attempts 0 (sockets disabled during checks).
 - **Report command**: `python3 -m bingate.report` prints fit-only remap training with stored bin edges and fit counts, held-out-only evaluation with split counts, selected threshold, accepted/mis-sort/abstention/coverage counts, lower/upper bounds, reliability bins and the threshold sweep.
-- **Assets**: 5 main screenshots from real headless-browser runs of the UI (plus 3 extra state screenshots in `screenshots/extra/`), `demo/bingate-demo.mp4` recorded from the real local UI with locally synthesized narration (see verification note below), `DESCRIPTION.md`, `DEMO_SCRIPT.md`, `HANDOFF.md`.
+- **Assets**: 5 main screenshots from real headless-browser runs of the UI (plus 3 extra state screenshots in `screenshots/extra/`), `demo/bingate-demo.mp4` (172.5 s, 1280x720 with audio) recorded from the real local UI with locally synthesized narration (see verification note below), `DESCRIPTION.md`, `DEMO_SCRIPT.md`, `HANDOFF.md`.
 
 ## What is mocked / illustrative (permitted by the build plan)
 

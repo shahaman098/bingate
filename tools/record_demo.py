@@ -23,7 +23,7 @@ EXE = os.environ.get(
 )
 URL = os.environ.get("BINGATE_URL", "http://127.0.0.1:8766/")
 VOICE = os.environ.get("BINGATE_VOICE", "Samantha")
-RATE = os.environ.get("BINGATE_RATE", "185")
+RATE = os.environ.get("BINGATE_RATE", "205")
 
 SCENES = [
     ("S0_open", "This is BinGate, a selective household sorting coach for apartment residents at a shared bin bank. Everything runs locally with no accounts, no network and no paid API keys. The catalog is a synthetic forty-item fixture, twenty fit and twenty held-out. The rule pack is illustrative for one fictional demo municipality, and impact notes are illustrative, not a verified life-cycle assessment.", "open"),
@@ -63,9 +63,13 @@ def main() -> int:
     durs = {}
     for idx, (name, text, action) in enumerate(SCENES):
         aiff = WORK / f"{idx:02d}_{name}.aiff"
+        wav = WORK / f"{idx:02d}_{name}.wav"
         subprocess.run(["say", "-v", VOICE, "-r", RATE, "-o", str(aiff), text], check=True)
-        seg_paths.append(aiff)
-        durs[name] = duration(aiff)
+        # say writes 22050 Hz mono AIFF; normalize to 44100 Hz WAV so concat
+        # demuxing keeps exact durations.
+        sh(["ffmpeg", "-y", "-i", str(aiff), "-ar", "44100", "-ac", "1", str(wav)])
+        seg_paths.append(wav)
+        durs[name] = duration(wav)
     # Build silence chunks and concat audio.
     silence_in = WORK / "silence_in.wav"
     silence_gap = WORK / "silence_gap.wav"

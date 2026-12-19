@@ -25,5 +25,5 @@ Python 3 standard library, vanilla HTML/CSS/JS, inline SVG, JSON rule packs and 
 
 - Local repository: this directory (fresh git repository initialized for this build).
 - Screenshots: `screenshots/01-basket-comparison.png` through `screenshots/05-gate-off.png`.
-- Demo video: `demo/bingate-demo.mp4` (~2.5 minutes, recorded from the real local UI).
+- Demo video: `demo/bingate-demo.mp4` (~2.8 minutes, recorded from the real local UI).
 - Public GitHub repository and Devpost submission: pending entrant account actions (see `HANDOFF.md`); the build rules for this session prohibited pushing or publishing.

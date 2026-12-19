@@ -7,7 +7,7 @@ The build rules for this session say: **do not push, deploy, publish, sign up fo
 - Fresh local git repository initialized in this directory (no prior work reused). See `git log` for the local commit history.
 - `README.md` one-command path: `python3 server.py`, `python3 -m bingate.report`, `python3 validate.py` (13/13 pass, 0 network socket attempts).
 - `screenshots/01-basket-comparison.png`, `02-pla-abstain.png`, `03-question-resolution.png`, `04-budget-change.png`, `05-gate-off.png` (plus optional extras in `screenshots/extra/`).
-- `demo/bingate-demo.mp4` (~2.5 minutes, real local UI with locally generated narration).
+- `demo/bingate-demo.mp4` (~2.8 minutes / 172.5 s, real local UI with locally generated narration).
 - `DESCRIPTION.md` project write-up ready to paste into Devpost.
 - `DEMO_SCRIPT.md` storyboard.
 
