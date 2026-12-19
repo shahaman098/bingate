@@ -1,0 +1,95 @@
+{
+  "method": "fixed stored raw-confidence bins + Laplace-smoothed bin accuracy (alpha=1) + weighted isotonic regression (PAV)",
+  "fitted_on_split": "fit",
+  "fit_count": 20,
+  "heldout_used_for_fit": 0,
+  "alpha": 1.0,
+  "bin_edges": [
+    0.0,
+    0.62,
+    0.7,
+    0.95,
+    1.000001
+  ],
+  "bins": [
+    {
+      "index": 0,
+      "lower": 0.0,
+      "upper": 0.62,
+      "fit_count": 3,
+      "fit_correct": 0,
+      "fit_ids": [
+        "f13",
+        "f14",
+        "f15"
+      ],
+      "empirical_accuracy": 0.0,
+      "laplace_smoothed_accuracy": 0.2,
+      "calibrated_probability": 0.2
+    },
+    {
+      "index": 1,
+      "lower": 0.62,
+      "upper": 0.7,
+      "fit_count": 1,
+      "fit_correct": 1,
+      "fit_ids": [
+        "f17"
+      ],
+      "empirical_accuracy": 1.0,
+      "laplace_smoothed_accuracy": 0.666667,
+      "calibrated_probability": 0.616667
+    },
+    {
+      "index": 2,
+      "lower": 0.7,
+      "upper": 0.95,
+      "fit_count": 3,
+      "fit_correct": 2,
+      "fit_ids": [
+        "f11",
+        "f16",
+        "f19"
+      ],
+      "empirical_accuracy": 0.666667,
+      "laplace_smoothed_accuracy": 0.6,
+      "calibrated_probability": 0.616667
+    },
+    {
+      "index": 3,
+      "lower": 0.95,
+      "upper": 1.000001,
+      "fit_count": 13,
+      "fit_correct": 12,
+      "fit_ids": [
+        "f01",
+        "f02",
+        "f03",
+        "f04",
+        "f05",
+        "f06",
+        "f07",
+        "f08",
+        "f09",
+        "f10",
+        "f12",
+        "f18",
+        "f20"
+      ],
+      "empirical_accuracy": 0.923077,
+      "laplace_smoothed_accuracy": 0.866667,
+      "calibrated_probability": 0.866667
+    }
+  ],
+  "calibrated_by_bin": [
+    0.2,
+    0.616667,
+    0.616667,
+    0.866667
+  ],
+  "rule_pack": {
+    "file": "demo_municipality.json",
+    "municipality": "Riverton (illustrative demo municipality)",
+    "version": "2026-demo-v1"
+  }
+}

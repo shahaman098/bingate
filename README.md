@@ -1,0 +1,172 @@
+# BinGate: A Selective Household Sorting Coach
+
+The resident sees a three-second Sort card: ACCEPT with bin name, local rule line and impact note, or ABSTAIN with one question, top confusable class and safe alternative. Answering the question updates the card. A municipality can swap the editable rule-pack file; no account or network is required. For apartment-dwelling residents sorting mixed household waste at a shared bin bank, facing ambiguous items such as compostable cups, greasy boxes, batteries and mixed packaging.
+
+**Disclosures (read first):** The 40-item catalog is **synthetic** and written for this demo; it is not a municipal audit or real household study. The rule pack is **illustrative for one fictional demo municipality (Riverton)** and is not real municipal guidance or a compliance claim. Impact notes are **illustrative teaching estimates, not a verified life-cycle assessment (LCA)**. Everything runs locally with Python's standard library, no accounts, no network calls and no paid API keys.
+
+---
+
+## 1. Requirements and install
+
+- Python 3.10 or newer (tested with Python 3.14.8 on macOS; only the standard library is used).
+- No packages to install. From a clean checkout of this directory:
+
+```bash
+python3 --version
+```
+
+Expected: `Python 3.10+`. There is no `pip install` step and no `.env` file.
+
+## 2. Start the local browser UI
+
+```bash
+python3 server.py
+```
+
+Expected output:
+
+```
+BinGate UI running at http://127.0.0.1:8000
+Default rule pack: demo_municipality.json
+Open the address in a browser. Press Ctrl+C to stop.
+```
+
+Open `http://127.0.0.1:8000` in a laptop browser. The page loads the 20 held-out items immediately in two columns: **Always-guess (no gate)** and **Selective gate (calibrated threshold 0.867)**. The first screen shows counters, the PLA-cup comparison, the held-out reliability diagram, the risk-coverage sweep and all 40-item fixture provenance is stated in the header/footer.
+
+Optional flags: `python3 server.py --port 8123`, `python3 server.py --pack demo_municipality_v2.json`, or `python3 server.py --pack rule_packs/does_not_exist.json` (failure demo).
+
+## 3. Calibration and gate report command
+
+```bash
+python3 -m bingate.report
+```
+
+This command trains the calibration remap on the **fit split only** and evaluates on the **held-out split only**, showing split counts, stored bin edges and the sweep. It also rewrites `artifacts/calibration.json`. Expected key lines:
+
+```
+Catalog: 40 synthetic items | fit=20 | held-out=20
+FIT-ONLY CALIBRATION REMAP (trained on split='fit', n=20; held-out items used: 0)
+  stored bin edges: [0.0, 0.62, 0.7, 0.95, 1.000001]
+  ...
+HELD-OUT-ONLY EVALUATION (split='heldout', n=20; fit items scored for display only)
+  always-guess mis-sorts: 6/20 wrong-bin cards (30% error)
+  selected threshold: 0.866667
+  accepted: 12/20 (coverage 0.600)
+  accepted mis-sorts: 0/12
+  abstentions: 8/20 (abstention rate 0.400)
+  lower confidence bound on accepted accuracy (95%): 0.758
+  upper confidence bound on accepted error (95% Wilson): 0.242
+```
+
+Optional arguments: `--budget 0.35`, `--budget 0.15`, `--min-sample 30`, `--pack demo_municipality_v2.json`.
+
+## 4. Run the validation tests
+
+```bash
+python3 validate.py
+```
+
+Expected: 13 `[PASS]` lines and final lines:
+
+```
+13/13 checks passed; network socket attempts: 0
+ALL CHECKS PASSED
+```
+
+The harness disables `socket.socket` before running any check, so it proves the validation itself completes without any network call. It checks fixture integrity/split counts, always-guess errors, gated accepted errors, abstentions, one-question resolutions, gate on/off, error-budget sensitivity, rule-pack swap and file edit, minimum-sample fallback, malformed/missing rule pack, missing classifier output and low/no-confidence input.
+
+## 5. Walk the demo path (about 2 minutes)
+
+1. **0:00–0:20 — Open.** Run `python3 server.py` and open `http://127.0.0.1:8000`. Read the disclosure strip: synthetic 40-item fixture (20 fit / 20 held-out), one illustrative municipal rule pack, text/material descriptors only, no accounts/network/paid APIs, impact notes are illustrative and not a verified LCA.
+2. **0:20–0:50 — Basket comparison.** Click **Sort 20-item basket** (the basket is also loaded on first paint). Left column: 6 red `WRONG BIN` cards out of 20, including **Compostable PLA cold cup** routed to **Green Cart (Organics)** (compost). Right column: 12 green `ACCEPT` cards and 8 amber `ABSTAIN` cards.
+3. **0:50–1:20 — Reliability and risk-coverage.** Scroll to the two charts and the counters. Default budget `0.25` selects threshold `0.867`: accepted `12/20`, mis-sorts `0/12`, abstentions `8/20`, coverage `60%`, 95% upper accepted-error bound `0.242 <= 0.25`, lower accuracy bound `0.758`. The sweep table under the chart lists every threshold, accepted count, mis-sort count, coverage and upper bound.
+4. **1:20–1:50 — PLA cup abstention.** Click the amber **Compostable PLA cold cup** card in the right column. The detail panel shows amber `ABSTAIN` with no bin assigned, top confusable **compost — Green Cart (Organics)**, confidence and gap, exactly one question ("Is the cup labeled PLA (compostable plastic) or #1 PET?"), and a safe fallback instead of a bin.
+5. **1:50–2:10 — Answer the question.** Click option **A. Labeled PLA / compostable plastic (#7)**. The card recomputes against the calibrated score and rule pack and promotes to green `ACCEPT` — **Grey Cart (Landfill)**, the exact local rule citation from the rule pack, and the illustrative impact note marked **ILLUSTRATIVE - NOT AN LCA**. Counters update (accepted `13/20`, abstentions `7/20`, resolved `1/8`). Clicking **Not sure / label unreadable (C)** does **not** clear the threshold, so the card stays `ABSTAIN` with its safe fallback. The **Answer all abstentions** button fills the fixture's matching labels and shows `8/8` resolved (at least 6 of 8 on the fixture).
+6. **2:10–2:35 — Budget change and gate-off proof.** Change target error budget to `0.35` (type in the number box or drag the slider). Threshold moves to `0.617`, accepted `15/20`, mis-sorts `1/15`, abstentions `5/20`; the 20 fixture labels do not change. Set **Minimum held-out sample** to `30` to see the amber fallback banner and fixed conservative threshold `0.85` (set it back to `15`). Click **Reset demo**, then uncheck **Selective gate**: gate off shows raw always-guess routes, 20 accepted raw, 6/20 wrong; the PLA cup returns to the wrong **Green Cart (Organics)** routing.
+7. **2:35–2:45 — Rule-pack authority and close.** Pick **Riverton ... (2027-demo-v2-pilot) - demo_municipality_v2.json** in the rule-pack dropdown. The banner version changes, every citation updates to the 2027 revision, PLA's fixture route becomes the Green Cart pilot, and answering PLA option A promotes to ACCEPT Green Cart with citation `§2.4 - Green Cart pilot...` — all without code edits.
+
+To prove malformed/missing rule packs fail closed, run `python3 server.py --pack rule_packs/does_not_exist.json` (or open `http://127.0.0.1:8000/?pack=does_not_exist.json`). The page shows only a red error screen ("Rule pack failed to load. No bin advice is shown.") with the exact error and no cards, counters or bin advice. You can also copy `rule_packs/demo_municipality.json`, break its JSON or delete a path's `rules`, and select/reload it.
+
+Reset control: the **Reset demo** button restores the default rule pack, budget `0.25`, minimum sample `15`, gate ON and clears all answers.
+
+## 6. What is real vs. mocked / unfinished
+
+**Real, computed locally:**
+- Deterministic linear-softmax text/material classifier over item name, descriptors, material, label and condition (`data/classifier.json` weights, `bingate/classifier.py`). Every confidence is computed from the input descriptors; changing descriptors changes scores.
+- Monotonic calibration remap fitted only on the 20 fit items: fixed stored raw-confidence bins, Laplace-smoothed bin accuracy (`alpha=1`), weighted isotonic regression (PAV). Stored in `artifacts/calibration.json` with bin edges and fit counts.
+- Selective gate on the 20 held-out items: Wilson 95% upper bound on accepted error, smallest threshold sweep within budget, coverage/abstention accounting, fixed conservative threshold `0.85` fallback when held-out sample `< min_sample`.
+- One-question recomputation: answering appends the option descriptors, reruns the classifier, recalibrates and promotes only if the calibrated score reaches the selected threshold.
+- Rule-pack authority: routes, citations, questions, fallbacks, impact notes and route overrides load from editable JSON (`rule_packs/*.json`) on every request; a second variant file and edited copies change output without code changes.
+
+**Mocked / illustrative (by design, allowed by the build plan):**
+- The 40-item catalog and its ground-truth paths are synthetic.
+- The demo municipality "Riverton" rule pack and the 2027 pilot variant are illustrative, not real municipal rules.
+- Impact notes are rough illustrative teaching estimates, not verified LCA data.
+- The classifier is a deterministic lexicon/softmax model, not a trained neural model; it is intentionally weak on confusables so the gate has something real to abstain on.
+
+**Not done / left for the entrant:**
+- Public GitHub repository creation/push, Devpost draft and final submission (build rules forbid pushing/publishing; see `HANDOFF.md`). F6 remains `passes: false` in `FEATURES.json`.
+- Optional local photo/OCR input was cut as allowed by the spec.
+- No accounts, persistence, analytics, hosted deployment or real municipal rule research (out of scope).
+
+## 7. Architecture and files
+
+```
+server.py                  stdlib HTTP server + fail-closed JSON API (/api/state, /api/config)
+web/                       single-page laptop UI (vanilla HTML/CSS/JS, inline SVG charts, no CDN)
+bingate/classifier.py      deterministic phrase-indicator linear softmax classifier
+bingate/rules.py           rule-pack loading/validation, citations, clarifications, route overrides
+bingate/calibrator.py      fit-only bin edges + Laplace smoothing + weighted isotonic remap
+bingate/gate.py            Wilson upper bound, risk-coverage sweep, threshold selection, fallback
+bingate/engine.py          shared state builder for UI, report and validation
+bingate/report.py          `python3 -m bingate.report` CLI
+validate.py                offline deterministic validation harness (13 checks)
+data/catalog.json          40 synthetic items: 20 fit + 20 held-out, truth paths, confusables
+data/classifier.json       editable classifier lexicon weights and temperature
+rule_packs/demo_municipality.json      editable illustrative demo rule pack (v1)
+rule_packs/demo_municipality_v2.json   2027 pilot swap variant (route override for PLA, revised citations)
+artifacts/calibration.json stored fitted remap (bin edges, fit counts, calibrated values)
+screenshots/               5 real UI screenshots from the runnable app
+demo/bingate-demo.mp4      ~2.5 minute screen recording of the real local UI with narration
+DESCRIPTION.md             concise project description / write-up
+DEMO_SCRIPT.md             2–3 minute demo storyboard
+HANDOFF.md                 entrant actions still required (public repo / Devpost / sign-off)
+BUILD_NOTES.md             what works, what is mocked, what is left
+```
+
+### Gate method in one paragraph
+
+Each fit item gets the classifier's raw top-path confidence. Fixed stored edges `[0.0, 0.62, 0.70, 0.95, 1.000001]` bin raw confidence. Per bin, fit-split accuracy is Laplace-smoothed and made monotone non-decreasing with weighted isotonic regression, giving calibrated scores `[0.2, 0.617, 0.617, 0.867]`. Held-out items are mapped to calibrated scores, sorted into candidate thresholds, and the **smallest** threshold whose accepted-set 95% Wilson upper error bound is `<= budget` is selected. If no accepted set qualifies, the gate accepts none and abstains on all. If `heldout_count < min_sample`, the gate ignores sweep selection and uses the fixed conservative threshold `0.85`. The UI and report show accepted count, mis-sorts, abstentions, coverage, denominators, selected threshold, lower/upper bounds, held-out reliability bins and the full risk-coverage sweep.
+
+### Edit the rule pack
+
+Rules live in `rule_packs/demo_municipality.json` (copy it to add another variant). The server re-reads the selected file on every state request, so refresh the page after editing. Fields:
+- `municipality`, `version`, `disclaimer`, `impact_disclaimer`: shown in the banner/footer.
+- `paths.<path>.bin`: bin label shown on ACCEPT cards (paths are `compost`, `recycling`, `landfill`, `depot`).
+- `paths.<path>.rules[]`: `{id, citation, text, match_terms[], impact_note}`; first matching rule supplies the citation and impact note. A rule with `"fallback": true` is used when no specific `match_terms` match.
+- `clarifications.<key>`: `{question, safe_fallback, options:[{id, label, descriptors}]}`. Each item with `clarify_key` gets exactly one question; option `descriptors` are appended to the item text for recomputation.
+- `route_overrides[]` (optional): `{match_terms[], path, citation, text, impact_note}` reroutes matching items under the active pack (used by the 2027 pilot variant for PLA).
+
+The UI dropdown lists every `*.json` file in `rule_packs/`. You can also launch with `--pack`.
+
+### HTTP API (for quick checks)
+
+```bash
+curl -s http://127.0.0.1:8000/api/config
+curl -s -X POST http://127.0.0.1:8000/api/state -H 'Content-Type: application/json' -d '{}'
+curl -s -X POST http://127.0.0.1:8000/api/state -H 'Content-Type: application/json' -d '{"budget":0.35}'
+curl -s -X POST http://127.0.0.1:8000/api/state -H 'Content-Type: application/json' -d '{"answers":{"h13":"A"}}'
+curl -s -X POST http://127.0.0.1:8000/api/state -H 'Content-Type: application/json' -d '{"min_sample":30}'
+curl -s -X POST http://127.0.0.1:8000/api/state -H 'Content-Type: application/json' -d '{"pack":"demo_municipality_v2.json"}'
+curl -s -X POST http://127.0.0.1:8000/api/state -H 'Content-Type: application/json' -d '{"pack":"missing.json"}'
+```
+
+The last call returns HTTP 422 with `{"ok": false, "no_advice": true, "error": "..."}` and no bin advice.
+
+## 8. Limitations
+
+- The fixture has only 20 held-out items; the Wilson bound is wide and the gate's evidence is a demo, not a statistical guarantee for a real municipality.
+- Calibration assumes the synthetic fit split is representative; real deployment needs a larger labeled local audit.
+- The classifier is a keyword-weighted linear model with no OCR/photo input (cut scope) and no semantic understanding of unseen slang or languages.
+- Impact notes are illustrative numbers only.
+- The second rule pack proves swap authority; it is a demo variant, not a second real municipality.

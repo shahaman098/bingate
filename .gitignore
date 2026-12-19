@@ -1,0 +1,28 @@
+# agent and pipeline files, not part of the project
+.hackforge/
+.claude/
+.agents/
+.gemini/
+.opencode/
+.codex/
+opencode.json
+BUILD_TASK.md
+WORKER_TASK.md
+PHASE0_CONTRACT_TASK.md
+PHASE0_EVAL_TASK.md
+INTEGRATION_TASK.md
+TOURNAMENT_TASK.md
+SYNTHESIS_TASK.md
+COMPARATIVE_DIGEST.md
+FEATURES.json
+REVIEW_FEEDBACK.md
+FEEDBACK.md
+
+# local build artifacts and caches
+__pycache__/
+*.pyc
+demo/_work/
+.cleancheck/
+
+# build workspace reference material (not part of the project)
+reference/
