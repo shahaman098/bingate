@@ -12,6 +12,6 @@ Recorded video: `demo/bingate-demo.mp4` (real local UI, narration generated loca
 | 2:10–2:25 | Change budget to 0.35 | Threshold moves to 0.617, accepted 15/20, mis-sorts 1/15, abstentions 5/20; fixture labels unchanged. |
 | 2:25–2:33 | Set minimum held-out sample to 30 | Amber fallback banner: fixed conservative threshold 0.85 instead of held-out selection. |
 | 2:33–2:45 | Reset, toggle gate off, click PLA cup | Gate off shows raw routing; PLA cup returns to wrong Green Cart (compost), proving the gate is doing real work. |
-| 2:45–3:00 | Toggle gate on, swap rule pack to `demo_municipality_v2.json` | 2027 pilot banner and revised citations appear; PLA pilot route citation shown. No code edits. Close on reproducibility: README one-command path, offline validation 17/17, synthetic/illustrative disclosures. |
+| 2:45–3:00 | Toggle gate on, swap rule pack to `demo_municipality_v2.json` | 2027 pilot banner and revised citations appear; PLA pilot route citation shown. No code edits. Close on reproducibility: README one-command path, offline validation 18/18, synthetic/illustrative disclosures. |
 
 Reproduce every state by following README section 5. Screenshots `01`–`05` correspond to the basket comparison, PLA abstention, question resolution, budget change and gate-off proof.

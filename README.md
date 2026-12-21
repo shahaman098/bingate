@@ -12,6 +12,8 @@ Success is measured four ways: (1) the wrong-bin rate on accepted items, with it
 
 Source: https://relondon.gov.uk/wp-content/uploads/2022/04/LWARB-Tackling-contamination_2022.pdf (read 21 Dec 2026).
 
+**Real council rules.** Besides the fictional Riverton packs, `rule_packs/hillingdon_uk.json` quotes the London Borough of Hillingdon's own pages (read 21 Dec 2026): clear dry-mixed recycling bag, food waste caddy, library battery bins and pink small-electricals bins. Every rule links its council page. Switching to it changes bins, citations and local routes with no code change: egg boxes go in the recycling bag, food-soiled kitchen paper goes in the food caddy, and vapes and lightbulbs are kept out of the library electricals bins because the council says they are not accepted there. The held-out result is unchanged (12/20 accepted, 0 wrong). A validation check enforces all of this. The pack is not endorsed by the council.
+
 ---
 
 ## 1. Requirements and install
@@ -77,7 +79,7 @@ python3 validate.py
 Expected: 17 `[PASS]` lines and final lines:
 
 ```
-17/17 checks passed; network socket attempts: 0
+17/18 checks passed; network socket attempts: 0
 ALL CHECKS PASSED
 ```
 
@@ -131,7 +133,7 @@ bingate/calibrator.py      fit-only bin edges + Laplace smoothing + weighted iso
 bingate/gate.py            Wilson upper bound, risk-coverage sweep, threshold selection, fallback
 bingate/engine.py          shared state builder for UI, report and validation
 bingate/report.py          `python3 -m bingate.report` CLI
-validate.py                offline deterministic validation harness (17 checks)
+validate.py                offline deterministic validation harness (18 checks)
 data/typed_lexicon.json    editable typed-item lexicon: spellings, plurals and everyday names to material words
 data/typed_safety_set.json 86 hand-labelled typed items; validation fails on any wrong ACCEPT
 data/catalog.json          40 synthetic items: 20 fit + 20 held-out, truth paths, confusables

@@ -265,15 +265,15 @@ def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min
     # With no cues the softmax is flat, so the ranked paths mean nothing.
     top_two = {raw["top_path"], raw["second_path"]} & set(d["cues"])
     if d["abstain_reason"] == "hazard":
-        fallback = HAZARD_FALLBACK
+        fallback = pack.get("fallbacks", {}).get("hazard", HAZARD_FALLBACK)
     elif "depot" in top_two or key == "device_battery":
-        fallback = DEPOT_FALLBACK
+        fallback = pack.get("fallbacks", {}).get("depot", DEPOT_FALLBACK)
     elif not d["cues"]:
-        fallback = UNKNOWN_FALLBACK
+        fallback = pack.get("fallbacks", {}).get("unknown", UNKNOWN_FALLBACK)
     elif clar:
         fallback = clar["safe_fallback"]
     else:
-        fallback = GENERIC_FALLBACK
+        fallback = pack.get("fallbacks", {}).get("generic", GENERIC_FALLBACK)
     reasons = {
         "no_known_cues": "None of the words match a material BinGate knows, so it will not guess.",
         "no_threshold": "No calibrated threshold meets this error budget, so the gate accepts nothing.",

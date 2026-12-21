@@ -478,6 +478,30 @@ def test_typed_item_safety_fuzz() -> None:
 
 
 
+def test_real_council_pack() -> None:
+    """Hillingdon pack: real citations only, same held-out counters, council-specific routes."""
+    from bingate.freetext import try_item
+    pack = json.loads((ROOT / "rule_packs" / "hillingdon_uk.json").read_text(encoding="utf-8"))
+    cites = [r["citation"] for v in pack["paths"].values() for r in v["rules"]] + [o["citation"] for o in pack["route_overrides"]]
+    assert_true(all("hillingdon.gov.uk" in c for c in cites), "every Hillingdon rule must cite a hillingdon.gov.uk page")
+    blob = json.dumps(pack)
+    for word in ("Riverton", "Blue Bin", "Green Cart", "Grey Cart"):
+        assert_true(word not in blob, f"Hillingdon pack still mentions {word}")
+    from bingate.engine import build_report
+    r = build_report("hillingdon_uk.json")
+    base = build_report("demo_municipality.json")
+    for key in ("accepted", "mis_sorts", "abstentions"):
+        assert_true(r["counters"][key] == base["counters"][key], f"Hillingdon held-out {key} {r['counters'][key]} != {base['counters'][key]}")
+    vape = try_item("vape", pack_file="hillingdon_uk.json")
+    assert_true(vape["decision"] == "ACCEPT" and "not accepted" in vape["citation"].lower() and "library" not in vape["bin"].lower(), f"vape must not go to library bins: {vape}")
+    egg = try_item("egg box", pack_file="hillingdon_uk.json")
+    assert_true(not (egg["decision"] == "ACCEPT" and egg["path"] == "compost"), f"egg box must not go to the food caddy in Hillingdon: {egg}")
+    for t in ("petrol can", "jar of pills", "gas canister"):
+        h = try_item(t, pack_file="hillingdon_uk.json")
+        assert_true(h["decision"] == "ABSTAIN" and "waste and recycling centre" in h["safe_fallback"], f"hazard under Hillingdon: {h}")
+    print(f"       Hillingdon pack: {len(cites)} rules, all cite hillingdon.gov.uk")
+
+
 def test_typed_safety_set() -> None:
     from bingate.freetext import try_item
     data = json.loads((ROOT / "data" / "typed_safety_set.json").read_text(encoding="utf-8"))
@@ -540,6 +564,7 @@ def main() -> int:
         ("typed item: same gate, accepts known items, abstains on unknown, promotes on answer, metrics untouched", test_typed_item_gate),
         ("typed item and request hardening: empty, oversized, control chars, bad answers, bad budgets fail closed", test_typed_item_input_hardening),
         ("typed item safety fuzz: 1500 random inputs never accept without cues, never send a hazard word to a cart", test_typed_item_safety_fuzz),
+        ("real council pack (Hillingdon): cited rules, vape and egg box follow the council, hazards to a recycling centre", test_real_council_pack),
         ("typed safety and attack sets: zero wrong ACCEPTs, contamination and 'Not sure' blocked, hazards never reach a cart", test_typed_safety_set),
         ("validation completes without any network call", test_network_free),
     ]
