@@ -2,6 +2,8 @@
 
 *Arbiter Hacks V1, Theme track: Rethinking Waste.*
 
+**[Open the live demo](https://shahaman098.github.io/bingate/)**: BinGate's own Python running in your browser, nothing to install. Real council rules: [Hillingdon pack](https://shahaman098.github.io/bingate/?pack=hillingdon_uk.json).
+
 One confident wrong item can spoil a whole recycling load. BinGate answers only when it can prove it is probably right, and otherwise asks you **one question** that settles it.
 
 - **Fewer wrong bins, with proof.** On 20 held-out items an always-answering classifier puts 6 in the wrong bin. BinGate accepts 12 with **0 wrong**, and shows a 95% upper bound on its error (0.242) inside the budget you set (0.25).
@@ -11,7 +13,7 @@ One confident wrong item can spoil a whole recycling load. BinGate answers only 
 - **You set the risk.** Move the error budget and watch the threshold, coverage and mistakes change live on a risk-coverage curve.
 - **Safe by default.** Hazards (petrol, gas, medicines, sharps) never reach a bin; a contamination check stops "a can full of cigarette butts" from going in recycling. 18 offline checks, including a 1,500-input fuzz, enforce all of it.
 
-**Try it in 30 seconds:** `python3 server.py`, open http://127.0.0.1:8000, and type any item. For Hillingdon's real rules from the start: `python3 server.py --pack hillingdon_uk.json`. No install, no account, no network, no API key.
+**Run it locally in 30 seconds:** `python3 server.py`, open http://127.0.0.1:8000, and type any item. For Hillingdon's real rules from the start: `python3 server.py --pack hillingdon_uk.json`. No install, no account, no network, no API key.
 
 **Disclosures (read first):** The 40-item catalog is **synthetic** and written for this demo; it is not a municipal audit or real household study. The default Riverton rule packs are **illustrative for a fictional municipality** and are not real guidance. The Hillingdon pack is built from Hillingdon Council's pages as read on 21 Dec 2026; lines marked "BinGate's safe advice" are BinGate's own cautious inference, and the pack is not endorsed by the council. Impact notes are **illustrative teaching estimates, not a verified life-cycle assessment (LCA)**. Everything runs locally with Python's standard library, no accounts, no network calls and no paid API keys.
 
