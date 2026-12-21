@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BinGate: Selective Household Sorting Coach</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">BG</div>
+      <div>
+        <h1>BinGate</h1>
+        <p class="subtitle">A selective household sorting coach. At the bin, an item gets ACCEPT with a bin, local rule citation and illustrative impact note, or ABSTAIN with one question, the top confusable path and a safe fallback.</p>
+      </div>
+    </div>
+    <div class="disclosures" aria-label="Project disclosures">
+      <span>Synthetic 40-item catalog (20 fit / 20 held-out)</span>
+      <span>Riverton pack is fictional; Hillingdon pack uses real council rules (21 Dec 2026)</span>
+      <span>Impact notes are illustrative, not a verified LCA</span>
+      <span>No accounts, no network, no paid APIs</span>
+    </div>
+  </header>
+
+  <section id="error-screen" class="error-screen hidden" role="alert">
+    <h2>Rule pack failed to load. No bin advice is shown.</h2>
+    <p id="error-message" class="error-message"></p>
+    <p class="small">BinGate fails closed when the rule pack is missing or malformed. Fix the rule pack in <code>rule_packs/</code> (or pick another pack below after fixing) and reload. No cards, counters or bin advice are displayed in this state.</p>
+    <div class="error-actions">
+      <label for="error-pack-select">Try another rule pack</label>
+      <select id="error-pack-select"></select>
+      <button id="error-retry" class="btn">Reload with selected pack</button>
+    </div>
+  </section>
+
+  <main id="app" class="app hidden">
+    <section class="controls" aria-label="Gate controls">
+      <div class="control">
+        <label for="pack-select">Rule pack (editable JSON file)</label>
+        <select id="pack-select"></select>
+      </div>
+      <div class="control budget-control">
+        <label for="budget-input">Target error budget: <strong id="budget-value">0.25</strong></label>
+        <div class="budget-row">
+          <input id="budget-range" type="range" min="0.10" max="0.60" step="0.01" value="0.25" aria-label="Target error budget slider">
+          <input id="budget-input" type="number" min="0.01" max="1.00" step="0.01" value="0.25" aria-label="Target error budget number">
+        </div>
+        <div class="hint">Lower bound evidence must clear this budget.</div>
+      </div>
+      <div class="control sample-control">
+        <label for="min-sample-input">Minimum held-out sample</label>
+        <input id="min-sample-input" type="number" min="1" max="200" step="1" value="15">
+        <div class="hint">Set above 20 to trigger the fixed conservative fallback.</div>
+      </div>
+      <div class="control toggle-control">
+        <label for="gate-toggle">Selective gate</label>
+        <label class="switch-row">
+          <input id="gate-toggle" type="checkbox" checked>
+          <span id="gate-toggle-label">Gate ON</span>
+        </label>
+        <div class="hint">Gate off shows raw always-guess routing.</div>
+      </div>
+      <div class="control actions-control">
+        <button id="sort-btn" class="btn btn-primary">Sort 20-item basket</button>
+        <button id="auto-answer-btn" class="btn">Answer all abstentions</button>
+        <button id="reset-btn" class="btn">Reset demo</button>
+      </div>
+    </section>
+
+    <div id="pack-banner" class="pack-banner"></div>
+    <div id="fallback-banner" class="fallback-banner hidden" role="status"></div>
+
+    <section class="counters" aria-label="Counters and evidence">
+      <div class="counter-card">
+        <div class="counter-label">Always-guess wrong-bin cards</div>
+        <div class="counter-value danger" id="c-always-wrong">-</div>
+        <div class="counter-sub" id="c-always-wrong-sub">of 20 held-out items</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-label">Gate accepted</div>
+        <div class="counter-value good" id="c-accepted">-</div>
+        <div class="counter-sub" id="c-coverage">coverage</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-label">Accepted mis-sorts</div>
+        <div class="counter-value" id="c-missorts">-</div>
+        <div class="counter-sub" id="c-missorts-sub">out of accepted</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-label">Abstentions</div>
+        <div class="counter-value amber" id="c-abstentions">-</div>
+        <div class="counter-sub" id="c-abstentions-sub">abstention rate</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-label">Selected threshold</div>
+        <div class="counter-value" id="c-threshold">-</div>
+        <div class="counter-sub" id="c-threshold-sub">calibrated score</div>
+      </div>
+      <div class="counter-card wide">
+        <div class="counter-label">Lower-bound evidence</div>
+        <div class="counter-value small-value" id="c-evidence">-</div>
+        <div class="counter-sub" id="c-evidence-sub">95% Wilson upper error bound on accepted set</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-label">Resolved by one question</div>
+        <div class="counter-value" id="c-resolved">-</div>
+        <div class="counter-sub" id="c-resolved-sub">of abstentions</div>
+      </div>
+    </section>
+
+    <section class="try-section" aria-label="Try your own item">
+      <h2>Try your own item</h2>
+      <p class="hint">Type anything. BinGate scores it with the same calibrated gate as the basket. It is never counted in the held-out results.</p>
+      <form id="try-form" class="try-form">
+        <input id="try-input" type="text" maxlength="160" autocomplete="off" placeholder="e.g. greasy pizza box" aria-label="Item to sort">
+        <button type="submit" class="btn btn-primary">Sort it</button>
+      </form>
+      <div id="try-examples" class="try-examples">
+        <button type="button" class="btn btn-small" data-example="coke can">coke can</button>
+        <button type="button" class="btn btn-small" data-example="banana peel">banana peel</button>
+        <button type="button" class="btn btn-small" data-example="glass bottle">glass bottle</button>
+        <button type="button" class="btn btn-small" data-example="can full of cigarette butts">can full of cigarette butts</button>
+        <button type="button" class="btn btn-small" data-example="petrol can">petrol can</button>
+        <button type="button" class="btn btn-small" data-example="mystery gadget">mystery gadget</button>
+      </div>
+      <div id="try-result" class="try-result hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="detail-panel" class="detail-panel hidden" aria-live="polite">
+      <div class="detail-header">
+        <h2 id="detail-title">Sort card</h2>
+        <button id="detail-close" class="btn btn-small" aria-label="Close sort card detail">Close</button>
+      </div>
+      <div id="detail-body"></div>
+    </section>
+
+    <section class="charts" aria-label="Reliability and risk-coverage charts">
+      <div class="chart-card">
+        <h2>Held-out reliability diagram</h2>
+        <p class="chart-sub">Calibration bins fitted on the 20 fit items, evaluated only on the 20 held-out items. Bars: observed accuracy. Markers: mean calibrated score. n = held-out items in bin.</p>
+        <div id="reliability-chart"></div>
+      </div>
+      <div class="chart-card">
+        <h2>Held-out risk-coverage sweep</h2>
+        <p class="chart-sub">Each point is a calibrated threshold on the 20 held-out items. Solid line: 95% Wilson upper bound on accepted error. Dashed line: target budget. Highlighted point: selected threshold.</p>
+        <div id="risk-chart"></div>
+      </div>
+    </section>
+
+    <section class="basket-section" aria-label="Held-out basket">
+      <div class="basket-heading">
+        <h2>Held-out 20-item basket</h2>
+        <p id="basket-sub" class="chart-sub"></p>
+      </div>
+      <div class="basket-grid">
+        <div class="basket-col">
+          <div class="col-title always-title">
+            <h3>Always-guess (no gate)</h3>
+            <span id="always-summary" class="pill"></span>
+          </div>
+          <div id="always-list" class="card-list"></div>
+        </div>
+        <div class="basket-col">
+          <div class="col-title gate-title">
+            <h3 id="gate-col-title">Selective gate</h3>
+            <span id="gate-summary" class="pill"></span>
+          </div>
+          <div id="gate-list" class="card-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>Disclosures:</strong> The 40-item catalog is synthetic and written for this demo; it is not a municipal audit. The rule pack is illustrative for a fictional demo municipality and is not legal or municipal compliance advice. Impact notes are rough illustrative teaching estimates, not a verified life-cycle assessment (LCA).</p>
+      <p>Local deterministic classifier over text, label and material descriptors. Calibration uses fit-split items only; gate evaluation uses held-out items only. No network requests, paid keys or accounts.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script>
+(function () {
+  const FILES = ["server.py", "bingate/__init__.py", "bingate/calibrator.py", "bingate/classifier.py", "bingate/engine.py", "bingate/freetext.py", "bingate/gate.py", "bingate/report.py", "bingate/rules.py", "data/catalog.json", "data/classifier.json", "data/typed_lexicon.json", "data/typed_safety_set.json", "rule_packs/demo_municipality.json", "rule_packs/demo_municipality_v2.json", "rule_packs/hillingdon_uk.json"];
+  const banner = document.createElement("div");
+  banner.id = "static-banner";
+  banner.textContent = "Loading BinGate's Python in your browser (first visit takes a few seconds; nothing you type leaves this page)...";
+  banner.style.cssText = "position:sticky;top:0;z-index:50;padding:8px 14px;background:#1f5f3f;color:#fff;font:14px system-ui";
+  document.addEventListener("DOMContentLoaded", () => document.body.prepend(banner));
+  const ready = (async () => {
+    const py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/" });
+    for (const rel of FILES) {
+      const text = await (await fetch("py/" + rel)).text();
+      const parts = rel.split("/"); let dir = "/app";
+      for (const part of parts.slice(0, -1)) { dir += "/" + part; try { py.FS.mkdir(dir); } catch (_) {} }
+      try { py.FS.mkdir("/app"); } catch (_) {}
+      py.FS.writeFile("/app/" + rel, text);
+    }
+    try { py.FS.mkdir("/app/artifacts"); } catch (_) {}
+    py.runPython(`
+import sys, json
+sys.path.insert(0, "/app")
+import server
+from bingate.rules import list_rule_packs
+from bingate.engine import RULE_DIR
+def _api(path, body):
+    payload = json.loads(body or "{}")
+    if path == "/api/config":
+        cfg = dict(server.SERVER_CONFIG); cfg["rule_packs"] = list_rule_packs(RULE_DIR)
+        return json.dumps([200, cfg])
+    if path == "/api/try":
+        return json.dumps(list(server.try_response(payload)))
+    return json.dumps(list(server.state_response(payload)))
+`);
+    const p = new URLSearchParams(location.search).get("pack");
+    if (p) py.runPython(`server.SERVER_CONFIG["default_pack"] = ${JSON.stringify(p)}`);
+    banner.textContent = "Live demo: BinGate's own Python running in your browser. Same code and rule packs as the repo; nothing leaves this page.";
+    banner.style.background = "#2c4a3a";
+    return py;
+  })();
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (url, opts) => {
+    const u = typeof url === "string" ? url : (url instanceof URL ? url.href : (url && url.url) || String(url));
+    if (!(u.startsWith("/api/") || u.startsWith(location.origin + "/api/"))) return realFetch(url, opts);
+    const apiPath = u.startsWith("/api/") ? u : u.slice(location.origin.length);
+    const py = await ready;
+    const call = py.globals.get("_api");
+    const [status, body] = JSON.parse(call(apiPath.split("?")[0], (opts && opts.body) || "{}"));
+    return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+  };
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>

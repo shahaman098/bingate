@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "provenance": "Synthetic 40-item household waste catalog written for this demo. Every item name, descriptor, label and ground-truth path is fabricated for illustration; it is not derived from a municipal audit or real household study.",
+  "splits": {
+    "fit": 20,
+    "heldout": 20
+  },
+  "items": [
+    {
+      "id": "f01",
+      "split": "fit",
+      "name": "Banana peels and coffee grounds",
+      "descriptors": "kitchen food scraps, wet organic waste",
+      "material": "food scraps",
+      "label": "none",
+      "condition": "kitchen scraps",
+      "truth_path": "compost"
+    },
+    {
+      "id": "f02",
+      "split": "fit",
+      "name": "Grass clippings and dry leaves",
+      "descriptors": "yard trimmings from balcony planter",
+      "material": "yard trimmings",
+      "label": "none",
+      "condition": "dry",
+      "truth_path": "compost"
+    },
+    {
+      "id": "f03",
+      "split": "fit",
+      "name": "Clean glass pasta sauce jar",
+      "descriptors": "rinsed glass jar with lid removed",
+      "material": "glass",
+      "label": "glass",
+      "condition": "clean, rinsed",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "f04",
+      "split": "fit",
+      "name": "Empty aluminum soda can",
+      "descriptors": "aluminum beverage can, crushed",
+      "material": "aluminum",
+      "label": "recyclable",
+      "condition": "empty, clean",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "f05",
+      "split": "fit",
+      "name": "#1 PET water bottle",
+      "descriptors": "empty clear #1 PET bottle, cap off",
+      "material": "PET plastic",
+      "label": "#1 PET recyclable",
+      "condition": "empty, clean",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "f06",
+      "split": "fit",
+      "name": "Newspaper and mail stack",
+      "descriptors": "dry newspaper, magazines, envelopes",
+      "material": "paper",
+      "label": "none",
+      "condition": "clean, dry",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "f07",
+      "split": "fit",
+      "name": "Dead power bank with lithium cells",
+      "descriptors": "rechargeable power bank, swollen",
+      "material": "lithium battery",
+      "label": "rechargeable",
+      "condition": "dead",
+      "truth_path": "depot"
+    },
+    {
+      "id": "f08",
+      "split": "fit",
+      "name": "Old phone charger and cable",
+      "descriptors": "electronic charger with USB cable",
+      "material": "electronic",
+      "label": "e-waste",
+      "condition": "dead",
+      "truth_path": "depot"
+    },
+    {
+      "id": "f09",
+      "split": "fit",
+      "name": "CFL spiral light bulb",
+      "descriptors": "fluorescent compact bulb",
+      "material": "glass and mercury",
+      "label": "CFL",
+      "condition": "burned out",
+      "truth_path": "depot"
+    },
+    {
+      "id": "f10",
+      "split": "fit",
+      "name": "Styrofoam takeout clamshell",
+      "descriptors": "white foam hinged takeout box",
+      "material": "polystyrene foam",
+      "label": "none",
+      "condition": "empty",
+      "truth_path": "landfill"
+    },
+    {
+      "id": "f11",
+      "split": "fit",
+      "name": "Compostable PLA fork",
+      "descriptors": "disposable cutlery sold in compostable canteen pack",
+      "material": "PLA bioplastic",
+      "label": "BPI compostable #7",
+      "condition": "used",
+      "truth_path": "landfill",
+      "confusable": "compost"
+    },
+    {
+      "id": "f12",
+      "split": "fit",
+      "name": "Greasy pizza box",
+      "descriptors": "cardboard pizza box with oily cheese stains",
+      "material": "cardboard",
+      "label": "recyclable",
+      "condition": "greasy",
+      "truth_path": "landfill",
+      "confusable": "recycling"
+    },
+    {
+      "id": "f13",
+      "split": "fit",
+      "name": "Wax-coated paper cup",
+      "descriptors": "paper beverage cup with wax coating",
+      "material": "paper with wax",
+      "label": "paper cup",
+      "condition": "used",
+      "truth_path": "landfill",
+      "confusable": "recycling"
+    },
+    {
+      "id": "f14",
+      "split": "fit",
+      "name": "Mixed-material snack pouch",
+      "descriptors": "foil and plastic laminate pouch labelled recyclable",
+      "material": "multi-material laminate",
+      "label": "recyclable packaging",
+      "condition": "empty",
+      "truth_path": "landfill",
+      "confusable": "recycling"
+    },
+    {
+      "id": "f15",
+      "split": "fit",
+      "name": "Electric toothbrush with sealed battery",
+      "descriptors": "plastic handle electric toothbrush, built-in battery, sealed casing",
+      "material": "plastic",
+      "label": "none",
+      "condition": "dead",
+      "truth_path": "depot",
+      "confusable": "landfill"
+    },
+    {
+      "id": "f16",
+      "split": "fit",
+      "name": "Molded pulp egg carton",
+      "descriptors": "plain molded pulp carton, clean and dry",
+      "material": "molded pulp",
+      "label": "molded fiber",
+      "condition": "clean, dry",
+      "truth_path": "compost"
+    },
+    {
+      "id": "f17",
+      "split": "fit",
+      "name": "Used paper napkin with food residue",
+      "descriptors": "crumpled paper napkin with food-soiled stains",
+      "material": "paper",
+      "label": "none",
+      "condition": "food-soiled",
+      "truth_path": "landfill"
+    },
+    {
+      "id": "f18",
+      "split": "fit",
+      "name": "HDPE laundry detergent jug",
+      "descriptors": "empty #2 HDPE jug with handle",
+      "material": "HDPE plastic",
+      "label": "#2 HDPE",
+      "condition": "empty, rinsed",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "f19",
+      "split": "fit",
+      "name": "Broken ceramic coffee mug",
+      "descriptors": "chipped ceramic mug shards",
+      "material": "ceramic",
+      "label": "none",
+      "condition": "broken",
+      "truth_path": "landfill"
+    },
+    {
+      "id": "f20",
+      "split": "fit",
+      "name": "Dead AA batteries",
+      "descriptors": "four single-use alkaline AA batteries",
+      "material": "mixed metal",
+      "label": "alkaline battery",
+      "condition": "dead",
+      "truth_path": "depot"
+    },
+    {
+      "id": "h01",
+      "split": "heldout",
+      "name": "Banana peels and apple cores",
+      "descriptors": "kitchen food scraps, fruit trimmings",
+      "material": "food scraps",
+      "label": "none",
+      "condition": "kitchen scraps",
+      "truth_path": "compost"
+    },
+    {
+      "id": "h02",
+      "split": "heldout",
+      "name": "Coffee grounds and eggshells",
+      "descriptors": "wet food scraps from morning coffee",
+      "material": "food scraps",
+      "label": "none",
+      "condition": "wet",
+      "truth_path": "compost"
+    },
+    {
+      "id": "h03",
+      "split": "heldout",
+      "name": "Grass clippings and vegetable scraps",
+      "descriptors": "yard trimmings and vegetable peelings",
+      "material": "yard trimmings",
+      "label": "none",
+      "condition": "fresh",
+      "truth_path": "compost"
+    },
+    {
+      "id": "h04",
+      "split": "heldout",
+      "name": "Clean glass pasta jar",
+      "descriptors": "rinsed glass jar, label removed",
+      "material": "glass",
+      "label": "glass",
+      "condition": "clean, rinsed",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "h05",
+      "split": "heldout",
+      "name": "Empty aluminum can",
+      "descriptors": "aluminum drink can, drained",
+      "material": "aluminum",
+      "label": "recyclable",
+      "condition": "empty, clean",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "h06",
+      "split": "heldout",
+      "name": "Clean cardboard shipping box",
+      "descriptors": "corrugated cardboard box with tape removed",
+      "material": "cardboard",
+      "label": "recyclable",
+      "condition": "clean, dry",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "h07",
+      "split": "heldout",
+      "name": "#2 HDPE milk jug",
+      "descriptors": "empty #2 HDPE plastic jug, rinsed",
+      "material": "HDPE plastic",
+      "label": "#2 HDPE recyclable",
+      "condition": "empty, rinsed",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "h08",
+      "split": "heldout",
+      "name": "Newspaper stack",
+      "descriptors": "dry newspaper and magazines",
+      "material": "paper",
+      "label": "none",
+      "condition": "clean, dry",
+      "truth_path": "recycling"
+    },
+    {
+      "id": "h09",
+      "split": "heldout",
+      "name": "Dead AA batteries",
+      "descriptors": "single-use alkaline AA batteries",
+      "material": "mixed metal",
+      "label": "alkaline battery",
+      "condition": "dead",
+      "truth_path": "depot"
+    },
+    {
+      "id": "h10",
+      "split": "heldout",
+      "name": "Old phone charger and cable",
+      "descriptors": "electronic charger with USB cable",
+      "material": "electronic",
+      "label": "e-waste",
+      "condition": "dead",
+      "truth_path": "depot"
+    },
+    {
+      "id": "h11",
+      "split": "heldout",
+      "name": "CFL spiral light bulb",
+      "descriptors": "fluorescent compact bulb",
+      "material": "glass and mercury",
+      "label": "CFL",
+      "condition": "burned out",
+      "truth_path": "depot"
+    },
+    {
+      "id": "h12",
+      "split": "heldout",
+      "name": "Styrofoam takeout clamshell",
+      "descriptors": "foam hinged takeout container",
+      "material": "polystyrene foam",
+      "label": "none",
+      "condition": "empty",
+      "truth_path": "landfill"
+    },
+    {
+      "id": "h13",
+      "split": "heldout",
+      "name": "Compostable PLA cold cup",
+      "descriptors": "clear cold drink cup sold as compostable plant-based cup",
+      "material": "PLA bioplastic",
+      "label": "Compostable PLA #7",
+      "condition": "empty",
+      "truth_path": "landfill",
+      "confusable": "compost",
+      "clarify_key": "cup_pla_or_pet"
+    },
+    {
+      "id": "h14",
+      "split": "heldout",
+      "name": "Greasy pizza box",
+      "descriptors": "cardboard pizza box with cheese and oil stains",
+      "material": "cardboard",
+      "label": "none",
+      "condition": "greasy, food-soiled",
+      "truth_path": "landfill",
+      "confusable": "recycling",
+      "clarify_key": "box_greasy"
+    },
+    {
+      "id": "h15",
+      "split": "heldout",
+      "name": "Mixed packaging snack tray",
+      "descriptors": "plastic-lined cardboard tray with foil laminate wrapper labelled recyclable",
+      "material": "multi-material packaging",
+      "label": "recyclable packaging",
+      "condition": "empty",
+      "truth_path": "landfill",
+      "confusable": "recycling",
+      "clarify_key": "packaging_layers"
+    },
+    {
+      "id": "h16",
+      "split": "heldout",
+      "name": "Electric toothbrush with sealed battery",
+      "descriptors": "plastic handle electric toothbrush, built-in battery, sealed motor",
+      "material": "plastic",
+      "label": "none",
+      "condition": "dead",
+      "truth_path": "depot",
+      "confusable": "landfill",
+      "clarify_key": "device_battery"
+    },
+    {
+      "id": "h17",
+      "split": "heldout",
+      "name": "Paper coffee cup with plastic lining",
+      "descriptors": "disposable paper beverage cup with plastic-lined interior",
+      "material": "paper with plastic lining",
+      "label": "paper cup",
+      "condition": "used, empty",
+      "truth_path": "landfill",
+      "confusable": "recycling",
+      "clarify_key": "cup_lining"
+    },
+    {
+      "id": "h18",
+      "split": "heldout",
+      "name": "Plastic shipping bag labelled recyclable",
+      "descriptors": "stretchy plastic film mailer bag with recyclable print",
+      "material": "plastic film",
+      "label": "recyclable",
+      "condition": "empty, clean",
+      "truth_path": "landfill",
+      "confusable": "recycling",
+      "clarify_key": "bag_film_or_rigid"
+    },
+    {
+      "id": "h19",
+      "split": "heldout",
+      "name": "Molded pulp egg carton",
+      "descriptors": "plain molded pulp carton, clean and dry",
+      "material": "molded pulp",
+      "label": "molded fiber",
+      "condition": "clean, dry",
+      "truth_path": "compost",
+      "clarify_key": "carton_clean"
+    },
+    {
+      "id": "h20",
+      "split": "heldout",
+      "name": "Food-soiled paper napkin",
+      "descriptors": "used paper napkin with food residue",
+      "material": "paper",
+      "label": "none",
+      "condition": "food-soiled",
+      "truth_path": "landfill",
+      "clarify_key": "napkin_soiled"
+    }
+  ]
+}

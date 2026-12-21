@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "municipality": "Riverton (illustrative demo municipality)",
+  "version": "2026-demo-v1",
+  "disclaimer": "Illustrative demo rule pack for a fictional municipality. It is not real municipal guidance and makes no compliance claim. Edit this JSON file to change rules, bins, citations, questions, fallbacks or impact notes.",
+  "impact_disclaimer": "Illustrative note only, not a verified life-cycle assessment (LCA). Numbers are rough teaching estimates.",
+  "paths": {
+    "compost": {
+      "bin": "Green Cart (Organics)",
+      "short": "Compost",
+      "rules": [
+        {
+          "id": "C1",
+          "citation": "Riverton Residential Waste Guide §2.1 - Green Cart: food scraps and yard trimmings",
+          "text": "Food scraps, fruit and vegetable trimmings, coffee grounds, eggshells, grass clippings and leaves go in the Green Cart.",
+          "match_terms": [
+            "food scraps",
+            "banana",
+            "apple",
+            "coffee grounds",
+            "eggshell",
+            "eggshells",
+            "vegetable",
+            "fruit",
+            "yard",
+            "grass",
+            "leaves"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): roughly 0.3 kg CO2e-equivalent avoided per kg of food scraps kept out of landfill."
+        },
+        {
+          "id": "C2",
+          "citation": "Riverton Residential Waste Guide §2.2 - Green Cart: certified compostable fiber only (BPI or CMA)",
+          "text": "Plain molded pulp and certified compostable fiber food-service ware are accepted. Certified fiber must carry a BPI or CMA mark.",
+          "match_terms": [
+            "molded pulp",
+            "egg carton",
+            "pulp",
+            "fiber",
+            "bpi",
+            "cma"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): about 0.1 kg CO2e-equivalent avoided per kg of clean fiber diverted to compost."
+        },
+        {
+          "id": "C0",
+          "fallback": true,
+          "citation": "Riverton Residential Waste Guide §2.0 - Green Cart: only listed food scraps, yard trimmings and certified fiber are accepted",
+          "text": "Unlisted items are not accepted in the Green Cart.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA): putting unlisted material in the Green Cart can contaminate compost batches."
+        }
+      ]
+    },
+    "recycling": {
+      "bin": "Blue Bin (Recycling)",
+      "short": "Recycling",
+      "rules": [
+        {
+          "id": "R1",
+          "citation": "Riverton Residential Waste Guide §3.1 - Blue Bin: clean and dry paper and cardboard",
+          "text": "Newspaper, magazines, clean cardboard boxes, paper bags and plain paper go in the Blue Bin. Food-soiled or wet paper does not.",
+          "match_terms": [
+            "newspaper",
+            "magazine",
+            "mail",
+            "cardboard",
+            "shipping box",
+            "corrugated",
+            "box",
+            "carton",
+            "paper bag",
+            "paper"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): recycling 1 kg of clean cardboard saves roughly 1.0-1.5 kg CO2e-equivalent versus landfill."
+        },
+        {
+          "id": "R2",
+          "citation": "Riverton Residential Waste Guide §3.2 - Blue Bin: empty glass bottles and jars",
+          "text": "Rinsed glass bottles and jars go in the Blue Bin with lids removed.",
+          "match_terms": [
+            "glass",
+            "jar"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): about 0.3 kg CO2e-equivalent avoided per kg of glass remelted instead of landfilled."
+        },
+        {
+          "id": "R3",
+          "citation": "Riverton Residential Waste Guide §3.3 - Blue Bin: empty metal cans and clean foil",
+          "text": "Aluminum, steel and tin cans and clean aluminum foil go in the Blue Bin.",
+          "match_terms": [
+            "aluminum",
+            "tin",
+            "steel",
+            "can",
+            "foil"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): recycling 1 kg of aluminum saves roughly 8-9 kg CO2e-equivalent versus primary production."
+        },
+        {
+          "id": "R4",
+          "citation": "Riverton Residential Waste Guide §3.4 - Blue Bin: rigid #1 PET, #2 HDPE and #5 PP containers",
+          "text": "Empty rigid plastic bottles, jugs and containers marked #1, #2 or #5 go in the Blue Bin. Plastic film and bags are not accepted.",
+          "match_terms": [
+            "pet",
+            "#1",
+            "hdpe",
+            "#2",
+            "#5",
+            "jug",
+            "bottle"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): about 1.5 kg CO2e-equivalent avoided per kg of rigid PET or HDPE recycled."
+        },
+        {
+          "id": "R0",
+          "fallback": true,
+          "citation": "Riverton Residential Waste Guide §3.0 - Blue Bin: only listed clean paper, glass, metal and rigid #1/#2/#5 containers are accepted",
+          "text": "Unlisted or soiled items are not accepted in the Blue Bin.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA): unlisted material in the Blue Bin lowers recycling quality and may be rejected at the sorting facility."
+        }
+      ]
+    },
+    "landfill": {
+      "bin": "Grey Cart (Landfill)",
+      "short": "Landfill",
+      "rules": [
+        {
+          "id": "L1",
+          "citation": "Riverton Residential Waste Guide §4.1 - Grey Cart: compostable plastics such as PLA (#7) are not accepted in the Green Cart",
+          "text": "PLA and other compostable plastics, including cups and cutlery labeled compostable, go in the Grey Cart unless the rule pack says otherwise.",
+          "match_terms": [
+            "pla",
+            "bioplastic",
+            "#7",
+            "compostable plastic"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): keeping PLA out of compost avoids contaminating compost batches; landfill disposal emits a small amount of methane."
+        },
+        {
+          "id": "L2",
+          "citation": "Riverton Residential Waste Guide §4.2 - Grey Cart: greasy or food-soiled paper, cardboard and wax-coated cups",
+          "text": "Greasy pizza boxes, food-soiled napkins, used paper plates and wax-coated paper cups go in the Grey Cart.",
+          "match_terms": [
+            "greasy",
+            "pizza box",
+            "food-soiled",
+            "soiled",
+            "wax",
+            "wax-coated",
+            "napkin"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): food-soiled paper is not recyclable and adds roughly 2 kg CO2e-equivalent per kg if landfilled."
+        },
+        {
+          "id": "L3",
+          "citation": "Riverton Residential Waste Guide §4.3 - Grey Cart: mixed-material packaging, plastic film, bags and foam",
+          "text": "Multi-material packaging, plastic-lined cups, wrappers, plastic film and bags, and polystyrene foam go in the Grey Cart.",
+          "match_terms": [
+            "mixed",
+            "multi-material",
+            "laminate",
+            "pouch",
+            "wrapper",
+            "film",
+            "bag",
+            "styrofoam",
+            "foam",
+            "clamshell",
+            "plastic-lined",
+            "lining"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): mixed packaging and film are not accepted in the Blue Bin and go to landfill in this demo."
+        },
+        {
+          "id": "L4",
+          "citation": "Riverton Residential Waste Guide §4.4 - Grey Cart: non-recyclable rigid plastic, ceramics and small plastic devices without removable batteries",
+          "text": "Broken ceramic mugs and non-recyclable rigid plastic items go in the Grey Cart. Battery-containing devices belong at the Depot instead.",
+          "match_terms": [
+            "ceramic",
+            "broken",
+            "mug",
+            "plastic",
+            "plastic handle",
+            "toothbrush"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): landfilling 1 kg of mixed residual waste emits roughly 0.5-1 kg CO2e-equivalent in this demo."
+        },
+        {
+          "id": "L0",
+          "fallback": true,
+          "citation": "Riverton Residential Waste Guide §4.0 - Grey Cart: residual household waste not accepted by another route",
+          "text": "Items that no other route accepts go in the Grey Cart.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA): residual waste sent to landfill emits a small amount of methane per kg in this demo."
+        }
+      ]
+    },
+    "depot": {
+      "bin": "Household Hazardous Depot (Drop-off)",
+      "short": "Depot",
+      "rules": [
+        {
+          "id": "D1",
+          "citation": "Riverton Residential Waste Guide §5.1 - Household Hazardous Depot: batteries (single-use and rechargeable) and devices with built-in batteries",
+          "text": "Loose batteries, battery packs and small devices with sealed or built-in batteries go to the Household Hazardous Depot drop-off.",
+          "match_terms": [
+            "battery",
+            "batteries",
+            "rechargeable",
+            "power bank",
+            "lithium",
+            "button cell"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): proper battery drop-off reduces fire risk in collection trucks and recovers metals such as lithium and nickel."
+        },
+        {
+          "id": "D2",
+          "citation": "Riverton Residential Waste Guide §5.2 - Household Hazardous Depot: electronics, chargers and cables",
+          "text": "Chargers, cables, phones, laptops and other electronics go to the Depot drop-off.",
+          "match_terms": [
+            "charger",
+            "cable",
+            "electronic",
+            "e-waste",
+            "phone",
+            "laptop",
+            "tablet"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): electronics drop-off recovers copper and precious metals that would otherwise be lost in landfill."
+        },
+        {
+          "id": "D3",
+          "citation": "Riverton Residential Waste Guide §5.3 - Household Hazardous Depot: fluorescent bulbs and mercury items",
+          "text": "CFL and fluorescent bulbs go to the Depot drop-off in a protected container.",
+          "match_terms": [
+            "cfl",
+            "fluorescent",
+            "bulb",
+            "mercury"
+          ],
+          "impact_note": "Illustrative estimate only (not an LCA): keeping mercury-containing bulbs out of landfill avoids mercury emissions and breakage hazards."
+        },
+        {
+          "id": "D0",
+          "fallback": true,
+          "citation": "Riverton Residential Waste Guide §5.0 - Household Hazardous Depot: drop-off for items not accepted in household carts",
+          "text": "Ask depot staff when an item is not listed.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA): depot drop-off keeps hazardous and battery items out of collection trucks."
+        }
+      ]
+    }
+  },
+  "clarifications": {
+    "cup_pla_or_pet": {
+      "question": "Is the cup labeled PLA (compostable plastic) or #1 PET?",
+      "safe_fallback": "Not sure? Keep it out of the Green Cart. Place it in the Grey Cart (Landfill) unless the label clearly shows #1 PET.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Labeled PLA / compostable plastic (#7)",
+          "descriptors": "verified pla #7"
+        },
+        {
+          "id": "B",
+          "label": "Labeled #1 PET or clear recyclable plastic",
+          "descriptors": "verified pet #1"
+        },
+        {
+          "id": "C",
+          "label": "Not sure / label unreadable",
+          "descriptors": ""
+        }
+      ]
+    },
+    "box_greasy": {
+      "question": "Is the pizza box greasy or food-soiled, or clean and dry?",
+      "safe_fallback": "If the box is greasy or you cannot tell, place it in the Grey Cart (Landfill). Only clean, dry cardboard goes in the Blue Bin.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Greasy or food-soiled",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "B",
+          "label": "Clean and dry",
+          "descriptors": "verified clean cardboard"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "packaging_layers": {
+      "question": "Is the package a single material or mixed layers?",
+      "safe_fallback": "Mixed or unsure packaging goes in the Grey Cart (Landfill). Do not put it in the Blue Bin.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Mixed layers (foil + plastic laminate)",
+          "descriptors": "verified mixed multi-material laminate"
+        },
+        {
+          "id": "B",
+          "label": "Single-material paper only",
+          "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "device_battery": {
+      "question": "Does the device contain a built-in rechargeable battery?",
+      "safe_fallback": "Devices with sealed or built-in batteries belong at the Household Hazardous Depot (Drop-off). Never put them in a household cart.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Yes, built-in rechargeable battery",
+          "descriptors": "verified built-in battery"
+        },
+        {
+          "id": "B",
+          "label": "No battery, plain plastic only",
+          "descriptors": "verified plastic"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "cup_lining": {
+      "question": "Does the cup have a plastic or wax lining, or is it plain uncoated paper?",
+      "safe_fallback": "If unsure whether the cup is plastic-lined, place it in the Grey Cart (Landfill).",
+      "options": [
+        {
+          "id": "A",
+          "label": "Plastic-lined or wax-lined paper cup",
+          "descriptors": "verified plastic lined"
+        },
+        {
+          "id": "B",
+          "label": "Plain uncoated paper cup",
+          "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "bag_film_or_rigid": {
+      "question": "Is the bag stretchy plastic film, or a rigid plastic container?",
+      "safe_fallback": "Stretchy bags and film are not accepted in the Blue Bin. Place them in the Grey Cart (Landfill).",
+      "options": [
+        {
+          "id": "A",
+          "label": "Stretchy plastic film or bag",
+          "descriptors": "verified film"
+        },
+        {
+          "id": "B",
+          "label": "Rigid plastic container",
+          "descriptors": "verified rigid #1 pet"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "carton_clean": {
+      "question": "Is the molded pulp carton clean and dry or soiled and wet?",
+      "safe_fallback": "If the molded pulp carton is soiled, place it in the Grey Cart (Landfill). If unsure, keep it out of the Blue Bin.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Clean and dry molded pulp",
+          "descriptors": "verified clean molded pulp"
+        },
+        {
+          "id": "B",
+          "label": "Soiled or wet",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "napkin_soiled": {
+      "question": "Is the napkin clean and dry or food-soiled?",
+      "safe_fallback": "Food-soiled napkins go in the Grey Cart (Landfill). When unsure, use the Grey Cart rather than the Blue Bin.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Food-soiled or greasy",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "B",
+          "label": "Clean and dry",
+          "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "paper_clean_dry": {
+      "question": "Is the paper or cardboard clean and dry?",
+      "safe_fallback": "Wet, greasy or food-stained paper spoils a whole Blue Bin load. If unsure, place it in the Grey Cart (Landfill).",
+      "options": [
+        {
+          "id": "A",
+          "label": "Clean and dry",
+          "descriptors": "verified clean paper verified clean cardboard"
+        },
+        {
+          "id": "B",
+          "label": "Wet, greasy or food-stained",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "container_empty": {
+      "question": "Is the container empty and rinsed?",
+      "safe_fallback": "Empty and rinse it before it goes in the Blue Bin. If it still holds food or liquid and you cannot empty it, use the Grey Cart (Landfill).",
+      "options": [
+        {
+          "id": "A",
+          "label": "Empty and rinsed",
+          "descriptors": "empty rinsed clean recyclable"
+        },
+        {
+          "id": "B",
+          "label": "Still has food or liquid in it",
+          "descriptors": "verified food-soiled dirty"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "food_only": {
+      "question": "Is it just food, with no packaging, bag or plastic sticker?",
+      "safe_fallback": "Remove any packaging first. Food in packaging goes in the Grey Cart (Landfill), never the Green Cart.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Just food",
+          "descriptors": "organic compost food scraps vegetable scraps"
+        },
+        {
+          "id": "B",
+          "label": "Still in packaging",
+          "descriptors": "mixed multi-material wrapper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    }
+  },
+  "route_overrides": []
+}

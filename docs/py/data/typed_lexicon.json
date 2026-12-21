@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "description": "Hand-written lexicon for typed items only. It turns everyday names into the material words the classifier already knows, the same fields every catalog item carries. It never adds a condition such as clean, empty, greasy or soiled: that has to come from the resident. It is not used for the 40 catalog items, so it cannot change the held-out results.",
+  "spellings": {
+    "aluminium": "aluminum",
+    "nappy": "diaper",
+    "nappies": "diaper",
+    "polystyrene": "styrofoam",
+    "egg shells": "eggshells",
+    "egg shell": "eggshell",
+    "lightbulb": "light bulb",
+    "lightbulbs": "light bulb",
+    "e-cig": "e-cigarette",
+    "ecig": "e-cigarette",
+    "vape": "e-cigarette",
+    "takeaway": "takeout",
+    "mobile phone": "phone",
+    "smartphone": "phone",
+    "cellphone": "phone",
+    "kitchen roll": "paper towel",
+    "tinfoil": "foil",
+    "tin foil": "foil",
+    "kitchen foil": "foil",
+    "tea bags": "teabag",
+    "tea bag": "teabag",
+    "teabags": "teabag",
+    "phone case": "plastic case",
+    "phone cover": "plastic cover",
+    "tablet case": "plastic case",
+    "laptop sleeve": "fabric sleeve",
+    "laptop bag": "fabric bag",
+    "phone box": "cardboard box",
+    "electric toothbrush": "electric device brush",
+    "potato peelings": "potato peel",
+    "peelings": "peel",
+    "takeaway cup": "coffee cup",
+    "coffee cups": "coffee cup",
+    "toner": "ink cartridge",
+    "tissues": "tissue",
+    "receipts": "receipt",
+    "t-shirt": "clothing",
+    "tshirt": "clothing"
+  },
+  "entries": [
+    {
+      "match": [
+        "can",
+        "drink can",
+        "soda can",
+        "coke can",
+        "beer can",
+        "fizzy drink can"
+      ],
+      "material": "aluminum"
+    },
+    {
+      "match": [
+        "tin",
+        "food tin",
+        "soup tin",
+        "bean tin",
+        "tin can"
+      ],
+      "material": "steel tin"
+    },
+    {
+      "match": [
+        "foil",
+        "foil tray"
+      ],
+      "material": "aluminum foil"
+    },
+    {
+      "match": [
+        "glass bottle",
+        "wine bottle",
+        "beer bottle",
+        "glass jar",
+        "jam jar",
+        "jar",
+        "sauce jar",
+        "pickle jar"
+      ],
+      "material": "glass"
+    },
+    {
+      "match": [
+        "milk bottle",
+        "milk jug",
+        "plastic milk bottle",
+        "detergent bottle",
+        "shampoo bottle",
+        "bleach bottle"
+      ],
+      "material": "hdpe #2 plastic"
+    },
+    {
+      "match": [
+        "water bottle",
+        "plastic bottle",
+        "drink bottle",
+        "pop bottle",
+        "fizzy drink bottle"
+      ],
+      "material": "pet #1 plastic"
+    },
+    {
+      "match": [
+        "newspaper",
+        "magazine",
+        "leaflet",
+        "junk mail",
+        "envelope",
+        "printer paper",
+        "office paper",
+        "notebook paper"
+      ],
+      "material": "paper"
+    },
+    {
+      "match": [
+        "cardboard",
+        "cardboard box",
+        "amazon box",
+        "delivery box",
+        "cereal box",
+        "shoe box"
+      ],
+      "material": "cardboard"
+    },
+    {
+      "match": [
+        "banana",
+        "apple",
+        "orange peel",
+        "peel",
+        "fruit",
+        "vegetable",
+        "potato peel",
+        "leftover food",
+        "food waste",
+        "food scraps",
+        "bread",
+        "rice",
+        "pasta"
+      ],
+      "material": "food scraps"
+    },
+    {
+      "match": [
+        "coffee grounds",
+        "eggshell",
+        "eggshells"
+      ],
+      "material": "food scraps"
+    },
+    {
+      "match": [
+        "grass",
+        "leaves",
+        "hedge trimmings",
+        "garden waste",
+        "flowers",
+        "weeds"
+      ],
+      "material": "yard grass leaves"
+    },
+    {
+      "match": [
+        "crisp packet",
+        "crisps packet",
+        "chip bag",
+        "sweet wrapper",
+        "candy wrapper",
+        "chocolate wrapper"
+      ],
+      "material": "multi-material laminate wrapper"
+    },
+    {
+      "match": [
+        "cling film",
+        "plastic wrap",
+        "bubble wrap",
+        "carrier bag",
+        "plastic bag",
+        "bin bag",
+        "sandwich bag"
+      ],
+      "material": "plastic film bag"
+    },
+    {
+      "match": [
+        "styrofoam",
+        "foam tray",
+        "takeout box",
+        "clamshell"
+      ],
+      "material": "styrofoam foam"
+    },
+    {
+      "match": [
+        "diaper",
+        "wet wipe",
+        "wet wipes",
+        "baby wipes"
+      ],
+      "material": "diaper soiled"
+    },
+    {
+      "match": [
+        "chewing gum",
+        "cigarette butt",
+        "cigarette end"
+      ],
+      "material": "mixed"
+    },
+    {
+      "match": [
+        "mug",
+        "plate",
+        "ceramic",
+        "broken glass",
+        "drinking glass",
+        "mirror",
+        "window glass",
+        "pyrex"
+      ],
+      "material": "ceramic"
+    },
+    {
+      "match": [
+        "toothbrush",
+        "razor"
+      ],
+      "material": "mixed plastic toothbrush"
+    },
+    {
+      "match": [
+        "battery",
+        "batteries",
+        "aa battery",
+        "aaa battery",
+        "button battery",
+        "car battery"
+      ],
+      "material": "battery"
+    },
+    {
+      "match": [
+        "phone",
+        "laptop",
+        "tablet",
+        "headphones",
+        "earbuds",
+        "smartwatch",
+        "keyboard",
+        "mouse",
+        "remote control",
+        "game controller",
+        "electric toothbrush",
+        "hair dryer",
+        "kettle",
+        "toaster"
+      ],
+      "material": "electronic e-waste"
+    },
+    {
+      "match": [
+        "e-cigarette",
+        "power bank",
+        "charger",
+        "phone charger",
+        "cable",
+        "usb cable",
+        "plug"
+      ],
+      "material": "electronic e-waste"
+    },
+    {
+      "match": [
+        "light bulb",
+        "bulb",
+        "led bulb",
+        "fluorescent tube",
+        "cfl"
+      ],
+      "material": "bulb"
+    },
+    {
+      "match": [
+        "paint",
+        "paint tin",
+        "paint can",
+        "nail polish",
+        "thermometer"
+      ],
+      "material": "paint mercury"
+    },
+    {
+      "match": [
+        "lemon",
+        "lime",
+        "onion",
+        "carrot",
+        "potato",
+        "tomato",
+        "salad",
+        "lettuce",
+        "melon",
+        "grapes",
+        "avocado",
+        "chicken bones",
+        "bones",
+        "meat",
+        "fish",
+        "cheese",
+        "eggs",
+        "tea leaves",
+        "teabag leaves",
+        "coffee filter",
+        "plate scrapings",
+        "cooked food",
+        "stale bread",
+        "rotten fruit",
+        "mouldy bread"
+      ],
+      "material": "food scraps"
+    },
+    {
+      "match": [
+        "yogurt pot",
+        "yoghurt pot",
+        "margarine tub",
+        "ice cream tub",
+        "plastic tub",
+        "plastic tray",
+        "food tray",
+        "punnet",
+        "takeaway container",
+        "plastic container"
+      ],
+      "material": "plastic container"
+    },
+    {
+      "match": [
+        "pringles tube",
+        "crisp tube",
+        "toothpaste tube",
+        "blister pack",
+        "pill packet",
+        "squeezy pouch",
+        "coffee pod",
+        "coffee capsule",
+        "juice pouch"
+      ],
+      "material": "multi-material laminate pouch"
+    },
+    {
+      "match": [
+        "cat litter",
+        "makeup wipes",
+        "face wipes",
+        "cotton wool",
+        "cotton pads",
+        "tissue",
+        "used kitchen roll",
+        "paper towel",
+        "receipt",
+        "sanitary towel",
+        "tampon",
+        "plaster",
+        "hair",
+        "dust",
+        "vacuum dust",
+        "hoover bag"
+      ],
+      "material": "soiled mixed"
+    },
+    {
+      "match": [
+        "clothing",
+        "clothes",
+        "shoes",
+        "trainers",
+        "towel",
+        "bedding",
+        "fabric",
+        "socks",
+        "jeans",
+        "fabric sleeve",
+        "fabric bag"
+      ],
+      "material": "mixed fabric"
+    },
+    {
+      "match": [
+        "plastic case",
+        "plastic cover",
+        "plastic straw",
+        "straw",
+        "plastic cutlery",
+        "plastic toy",
+        "bottle cap",
+        "plastic lid",
+        "plastic plant pot",
+        "plant pot",
+        "umbrella",
+        "crayon",
+        "sponge"
+      ],
+      "material": "mixed plastic"
+    },
+    {
+      "match": [
+        "smoke alarm",
+        "ink cartridge",
+        "printer cartridge",
+        "electric device",
+        "led bulb",
+        "fairy lights",
+        "christmas lights",
+        "extension lead",
+        "router",
+        "speaker",
+        "camera",
+        "console",
+        "vacuum cleaner",
+        "electric brush"
+      ],
+      "material": "electronic e-waste"
+    },
+    {
+      "match": [
+        "coat hanger",
+        "metal hanger",
+        "metal lid",
+        "jar lid",
+        "bottle top",
+        "saucepan",
+        "baking tray",
+        "cutlery"
+      ],
+      "material": "steel"
+    },
+    {
+      "match": [
+        "egg box",
+        "egg carton"
+      ],
+      "material": "molded pulp"
+    },
+    {
+      "match": [
+        "paper bag",
+        "brown paper",
+        "wrapping paper",
+        "sticky notes",
+        "post-it",
+        "paper cup"
+      ],
+      "material": "paper"
+    },
+    {
+      "match": [
+        "milk carton",
+        "juice carton",
+        "tetra pak",
+        "drinks carton"
+      ],
+      "material": "carton"
+    },
+    {
+      "match": [
+        "wine cork",
+        "cork"
+      ],
+      "material": "organic"
+    },
+    {
+      "match": [
+        "sushi tray",
+        "clear plastic tray"
+      ],
+      "material": "plastic container"
+    }
+  ]
+}

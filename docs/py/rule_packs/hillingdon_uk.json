@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0",
+  "municipality": "London Borough of Hillingdon (rules from council pages)",
+  "version": "2026-12-21",
+  "disclaimer": "Rules taken from Hillingdon Council's own recycling, food waste, battery and small-electricals pages, read 21 Dec 2026 (the council serves them on pre.hillingdon.gov.uk). Lines marked 'BinGate's safe advice' are BinGate's cautious inference, not the council's words. Not endorsed by the council; check the linked page before relying on it. Garden waste is a separate paid service and is not modelled.",
+  "impact_disclaimer": "Illustrative note only, not a verified life-cycle assessment (LCA). Numbers are rough teaching estimates.",
+  "paths": {
+    "compost": {
+      "bin": "Food waste caddy",
+      "short": "Food caddy",
+      "rules": [
+        {
+          "id": "HF1",
+          "citation": "Hillingdon Council, What can I put in my food waste recycling? https://pre.hillingdon.gov.uk/recycling/food-waste-recycling/4 (read 21 Dec 2026)",
+          "text": "Accepted: fruit, vegetable and peelings; tea bags, tea leaves and coffee grounds; dairy produce including eggs, eggshells and cheese; bread, cakes and pastries; cereals, rice, pasta and pulses; raw and cooked fish and meat, including skin and bones; food scrapings; paper kitchen towels.",
+          "match_terms": [
+            "food",
+            "banana",
+            "apple",
+            "peel",
+            "peelings",
+            "vegetable",
+            "fruit",
+            "coffee grounds",
+            "tea",
+            "eggshell",
+            "eggshells",
+            "bread",
+            "rice",
+            "pasta",
+            "meat",
+            "fish",
+            "bones",
+            "kitchen towel",
+            "kitchen paper",
+            "napkin",
+            "scraps"
+          ],
+          "impact_note": "Illustrative note only (not an LCA). Hillingdon says food waste is turned into electricity and fertiliser."
+        },
+        {
+          "id": "HF0",
+          "citation": "Hillingdon Council food waste page https://pre.hillingdon.gov.uk/recycling/food-waste-recycling/4 (read 21 Dec 2026)",
+          "text": "Food waste goes in the food waste caddy.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA)."
+        }
+      ]
+    },
+    "recycling": {
+      "bin": "Clear recycling bag (dry mixed)",
+      "short": "Recycling",
+      "rules": [
+        {
+          "id": "HR1",
+          "citation": "Hillingdon Council, What can I recycle in my dry mixed recycling bags? https://pre.hillingdon.gov.uk/recycling/dry-mixed-recycling (read 21 Dec 2026)",
+          "text": "Accepted, clean, dry and empty: drinks and food cans, aluminium foil and foil trays, glass bottles and jars, plastic bottles (including lids), butter and margarine tubs, yoghurt pots, plastic trays, cartons and Tetra Paks, cardboard, paper, newspapers, magazines, envelopes, books, shredded paper.",
+          "match_terms": [
+            "can",
+            "cans",
+            "aluminum",
+            "aluminium",
+            "foil",
+            "glass",
+            "jar",
+            "bottle",
+            "pet",
+            "hdpe",
+            "jug",
+            "tub",
+            "yoghurt",
+            "yogurt",
+            "plastic tray",
+            "carton",
+            "tetra",
+            "cardboard",
+            "paper",
+            "newspaper",
+            "magazine",
+            "envelope",
+            "mail",
+            "egg carton",
+            "molded pulp"
+          ],
+          "impact_note": "Illustrative note only (not an LCA)."
+        },
+        {
+          "id": "HR0",
+          "citation": "Hillingdon Council dry mixed recycling page https://pre.hillingdon.gov.uk/recycling/dry-mixed-recycling (read 21 Dec 2026)",
+          "text": "All dry recyclables go in the same clear recycling bag; please ensure items are clean, dry and empty.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA)."
+        }
+      ]
+    },
+    "landfill": {
+      "bin": "General rubbish",
+      "short": "Rubbish",
+      "rules": [
+        {
+          "id": "HL1",
+          "citation": "Hillingdon Council, Items not accepted as dry mixed recycling https://pre.hillingdon.gov.uk/recycling/dry-mixed-recycling (read 21 Dec 2026)",
+          "text": "Not accepted in the clear recycling bags: bubble wrap, crisp packets, disposable nappies, disposable takeaway cups, hard plastics, hot food containers, light bulbs, plastic toys, polystyrene, shopping bags, textiles and food waste, among others.",
+          "match_terms": [
+            "styrofoam",
+            "polystyrene",
+            "takeaway cup",
+            "coffee cup",
+            "crisp",
+            "bubble wrap",
+            "bag",
+            "nappy",
+            "diaper",
+            "hot food container",
+            "hard plastic",
+            "toy"
+          ],
+          "impact_note": "Illustrative note only (not an LCA)."
+        },
+        {
+          "id": "HL2",
+          "citation": "Hillingdon Council dry mixed recycling and food waste pages https://pre.hillingdon.gov.uk/recycling/dry-mixed-recycling (read 21 Dec 2026)",
+          "text": "BinGate's safe advice: compostable plastic, greasy card, ceramics and multi-layer pouches are on neither the recycling list nor the food waste list, so they go in general rubbish.",
+          "match_terms": [
+            "pla",
+            "compostable",
+            "wax",
+            "greasy",
+            "ceramic",
+            "mug",
+            "pouch",
+            "laminate",
+            "film"
+          ],
+          "impact_note": "Illustrative note only (not an LCA)."
+        },
+        {
+          "id": "HL0",
+          "citation": "Hillingdon Council dry mixed recycling page https://pre.hillingdon.gov.uk/recycling/dry-mixed-recycling (read 21 Dec 2026)",
+          "text": "Anything not on the recycling or food waste lists goes in general rubbish.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA)."
+        }
+      ]
+    },
+    "depot": {
+      "bin": "Drop-off point (never a bag or bin)",
+      "short": "Drop-off",
+      "rules": [
+        {
+          "id": "HD1",
+          "citation": "Hillingdon Council, Household battery recycling https://pre.hillingdon.gov.uk/recycling/household-battery-recycling (read 21 Dec 2026)",
+          "text": "Most household batteries (AA, AAA, C, D, 9V and coin button) go in battery recycling bins at libraries and other sites; lithium-ion batteries go to the waste and recycling centres. Batteries are not accepted in recycling bags.",
+          "match_terms": [
+            "battery",
+            "batteries",
+            "power bank",
+            "lithium",
+            "button cell",
+            "rechargeable"
+          ],
+          "impact_note": "Illustrative note only (not an LCA)."
+        },
+        {
+          "id": "HD2",
+          "citation": "Hillingdon Council, Small electricals recycling https://pre.hillingdon.gov.uk/recycling/small-electricals-recycling (read 21 Dec 2026)",
+          "text": "Cables and plugs, electric toothbrushes, phones, laptops, tablets and small appliances up to 25cm x 25cm go in the pink recycling bin at Hillingdon libraries. Lightbulbs, vapes and e-cigarettes are not accepted there.",
+          "match_terms": [
+            "charger",
+            "cable",
+            "electronic",
+            "e-waste",
+            "phone",
+            "laptop",
+            "tablet",
+            "toothbrush"
+          ],
+          "impact_note": "Illustrative note only (not an LCA)."
+        },
+        {
+          "id": "HD3",
+          "citation": "Hillingdon Council, Small electricals recycling https://pre.hillingdon.gov.uk/recycling/small-electricals-recycling (read 21 Dec 2026)",
+          "text": "Light bulbs are not accepted in the clear recycling bags or the library electricals bins. BinGate's safe advice: ask at a Hillingdon waste and recycling centre.",
+          "match_terms": [
+            "cfl",
+            "fluorescent",
+            "bulb",
+            "mercury"
+          ],
+          "impact_note": "Illustrative note only (not an LCA)."
+        },
+        {
+          "id": "HD0",
+          "citation": "Hillingdon Council, Household battery recycling https://pre.hillingdon.gov.uk/recycling/household-battery-recycling (read 21 Dec 2026)",
+          "text": "Batteries are not accepted in the clear recycling bags; household batteries go in library battery bins and electricals in the pink library bins.",
+          "match_terms": [],
+          "impact_note": "Illustrative note only (not an LCA)."
+        }
+      ]
+    }
+  },
+  "clarifications": {
+    "cup_pla_or_pet": {
+      "question": "Is the cup labeled PLA (compostable plastic) or #1 PET?",
+      "safe_fallback": "Not sure? Keep it out of the food waste caddy. Place it in general rubbish unless the label clearly shows #1 PET.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Labeled PLA / compostable plastic (#7)",
+          "descriptors": "verified pla #7"
+        },
+        {
+          "id": "B",
+          "label": "Labeled #1 PET or clear recyclable plastic",
+          "descriptors": "verified pet #1"
+        },
+        {
+          "id": "C",
+          "label": "Not sure / label unreadable",
+          "descriptors": ""
+        }
+      ]
+    },
+    "box_greasy": {
+      "question": "Is the pizza box greasy or food-soiled, or clean and dry?",
+      "safe_fallback": "If the box is greasy or you cannot tell, place it in general rubbish. Only clean, dry cardboard goes in the clear recycling bag.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Greasy or food-soiled",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "B",
+          "label": "Clean and dry",
+          "descriptors": "verified clean cardboard"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "packaging_layers": {
+      "question": "Is the package a single material or mixed layers?",
+      "safe_fallback": "Mixed or unsure packaging goes in general rubbish. Do not put it in the clear recycling bag.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Mixed layers (foil + plastic laminate)",
+          "descriptors": "verified mixed multi-material laminate"
+        },
+        {
+          "id": "B",
+          "label": "Single-material paper only",
+          "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "device_battery": {
+      "question": "Does the device contain a built-in rechargeable battery?",
+      "safe_fallback": "Devices with sealed or built-in batteries belong at a battery or electricals drop-off point (Drop-off). Never put them in a household cart.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Yes, built-in rechargeable battery",
+          "descriptors": "verified built-in battery"
+        },
+        {
+          "id": "B",
+          "label": "No battery, plain plastic only",
+          "descriptors": "verified plastic"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "cup_lining": {
+      "question": "Does the cup have a plastic or wax lining, or is it plain uncoated paper?",
+      "safe_fallback": "If unsure whether the cup is plastic-lined, place it in general rubbish.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Plastic-lined or wax-lined paper cup",
+          "descriptors": "verified plastic lined"
+        },
+        {
+          "id": "B",
+          "label": "Plain uncoated paper cup",
+          "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "bag_film_or_rigid": {
+      "question": "Is the bag stretchy plastic film, or a rigid plastic container?",
+      "safe_fallback": "Stretchy bags and film are not accepted in the clear recycling bag. Place them in general rubbish.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Stretchy plastic film or bag",
+          "descriptors": "verified film"
+        },
+        {
+          "id": "B",
+          "label": "Rigid plastic container",
+          "descriptors": "verified rigid #1 pet"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "carton_clean": {
+      "question": "Is the molded pulp carton clean and dry or soiled and wet?",
+      "safe_fallback": "If the molded pulp carton is soiled, place it in general rubbish. If unsure, keep it out of the clear recycling bag.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Clean and dry molded pulp",
+          "descriptors": "verified clean molded pulp"
+        },
+        {
+          "id": "B",
+          "label": "Soiled or wet",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "napkin_soiled": {
+      "question": "Is the napkin clean and dry or food-soiled?",
+      "safe_fallback": "In Hillingdon, paper kitchen towels go in the food waste caddy, so a food-soiled napkin can go there too. Never put it in the clear recycling bag.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Food-soiled or greasy",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "B",
+          "label": "Clean and dry",
+          "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "paper_clean_dry": {
+      "question": "Is the paper or cardboard clean and dry?",
+      "safe_fallback": "Wet, greasy or food-stained paper spoils a whole clear recycling bag load. If unsure, place it in general rubbish.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Clean and dry",
+          "descriptors": "verified clean paper verified clean cardboard"
+        },
+        {
+          "id": "B",
+          "label": "Wet, greasy or food-stained",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "container_empty": {
+      "question": "Is the container empty and rinsed?",
+      "safe_fallback": "Empty and rinse it before it goes in the clear recycling bag. If it still holds food or liquid and you cannot empty it, use general rubbish.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Empty and rinsed",
+          "descriptors": "empty rinsed clean recyclable"
+        },
+        {
+          "id": "B",
+          "label": "Still has food or liquid in it",
+          "descriptors": "verified food-soiled dirty"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "food_only": {
+      "question": "Is it just food, with no packaging, bag or plastic sticker?",
+      "safe_fallback": "Remove any packaging first. Food in packaging goes in general rubbish, never the food waste caddy.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Just food",
+          "descriptors": "organic compost food scraps vegetable scraps"
+        },
+        {
+          "id": "B",
+          "label": "Still in packaging",
+          "descriptors": "mixed multi-material wrapper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    }
+  },
+  "route_overrides": [
+    {
+      "match_terms": [
+        "vape",
+        "vapes",
+        "e-cigarette",
+        "e-cig"
+      ],
+      "path": "depot",
+      "citation": "Hillingdon Council, Small electricals recycling: items not accepted https://pre.hillingdon.gov.uk/recycling/small-electricals-recycling (read 21 Dec 2026)",
+      "text": "Hillingdon's small electricals page lists vapes and e-cigarettes as not accepted in the library electricals bins. BinGate's safe advice: never put them in a bag or bin; ask at a Hillingdon waste and recycling centre.",
+      "impact_note": "Illustrative note only (not an LCA). Batteries in vapes start fires in bin lorries."
+    },
+    {
+      "match_terms": [
+        "bulb",
+        "cfl",
+        "fluorescent",
+        "lightbulb"
+      ],
+      "path": "depot",
+      "citation": "Hillingdon Council, Small electricals recycling: items not accepted https://pre.hillingdon.gov.uk/recycling/small-electricals-recycling (read 21 Dec 2026)",
+      "text": "Light bulbs are not accepted in the clear recycling bags or the library electricals bins. BinGate's safe advice: ask at a Hillingdon waste and recycling centre.",
+      "impact_note": "Illustrative note only (not an LCA)."
+    },
+    {
+      "match_terms": [
+        "egg carton",
+        "molded pulp"
+      ],
+      "path": "recycling",
+      "citation": "Hillingdon Council, dry mixed recycling: cardboard accepted https://pre.hillingdon.gov.uk/recycling/dry-mixed-recycling (read 21 Dec 2026)",
+      "text": "Cardboard, including egg boxes, goes in the clear recycling bag in Hillingdon (not the food caddy).",
+      "impact_note": "Illustrative note only (not an LCA)."
+    },
+    {
+      "match_terms": [
+        "napkin",
+        "kitchen towel",
+        "paper towel"
+      ],
+      "path": "compost",
+      "citation": "Hillingdon Council, food waste: paper kitchen towels accepted https://pre.hillingdon.gov.uk/recycling/food-waste-recycling/4 (read 21 Dec 2026)",
+      "text": "Paper kitchen towels are accepted in Hillingdon's food waste caddy.",
+      "impact_note": "Illustrative note only (not an LCA)."
+    }
+  ],
+  "fallbacks": {
+    "hazard": "BinGate's safe advice: this may be hazardous (fuel, gas, chemicals, medicines or sharps). Never put it in any bag or bin. Ask at a Hillingdon waste and recycling centre; return medicines and sharps to a pharmacy.",
+    "depot": "Not sure? This might contain a battery or electronics. Keep it out of every bag and bin: use a library battery bin or the pink small-electricals bin.",
+    "unknown": "Not sure what this is. If it has a battery, plug or screen, use a library drop-off bin. Otherwise use general rubbish, never the clear recycling bag or food caddy.",
+    "generic": "Not sure? Keep it out of the clear recycling bag and food caddy so it cannot contaminate a whole load. Use general rubbish unless the label clearly says otherwise."
+  }
+}
