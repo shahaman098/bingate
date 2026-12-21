@@ -18,7 +18,7 @@ The build rules for this session say: **do not push, deploy, publish, sign up fo
 3. **Open Devpost draft / submission** for Arbiter Hacks V1 (`https://arbiter-hacks-v1.devpost.com/`) before 21 Dec 2026 05:00 UTC:
    - Repository URL: _to be added after step 1_
    - Written description: paste `DESCRIPTION.md`
-   - Screenshots: upload `screenshots/01`–`07`
+   - Screenshots: upload `screenshots/01`–`08`
    - Demo video: upload `demo/bingate-demo.mp4` (2–3 min; or upload to a video host and link)
    - Themes/tags where offered: Beginner Friendly, Machine Learning/AI, Open Ended
 4. **Read the official Devpost submission form rules at submission time** and confirm the fields match these artifacts (official rules page was unreadable during planning).

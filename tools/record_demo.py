@@ -34,7 +34,7 @@ SCENES = [
     ("S5_budget", "Loosen the error budget to zero point three five. The threshold drops to zero point six one seven, fifteen items are accepted, and one mis-sort appears. The trade-off is explicit, not hidden.", "budget"),
     ("S7_gateoff", "Turn the gate off and the PLA cup goes straight back to the wrong compost bin. The gate is doing the work.", "gateoff"),
     ("S8_swap", "Swap in the twenty twenty-seven rule pack file and every citation and route updates, with no code changes.", "swap"),
-    ("S9_try", "Now type anything. An empty aluminum can is accepted to the Blue Bin with its rule. A vape pen matches nothing BinGate knows, so it refuses to guess, names no bin, and says take it to the hazardous depot. Answer that it has a built-in battery, and it is accepted to the depot with a citation. BinGate: calibrated, honest about uncertainty, and checked by sixteen offline tests.", "try"),
+    ("S9_try", "Now type anything. A coke can is accepted to the Blue Bin with its rule. But a can full of cigarette butts is stopped: the contamination check will not risk a whole recycling load, and asks if it was emptied and rinsed. Say yes, and it is accepted. A petrol can never reaches any cart. BinGate: calibrated, honest about uncertainty, and checked by seventeen offline tests.", "try"),
 ]
 
 
@@ -178,17 +178,21 @@ def main() -> int:
                 page.select_option("#pack-select", "demo_municipality.json")
                 page.wait_for_function("document.querySelector('#pack-banner').textContent.includes('2026-demo-v1')")
                 page.evaluate("document.querySelector('.try-section').scrollIntoView({block:'start'})")
-                page.fill("#try-input", "empty aluminum can")
+                page.fill("#try-input", "coke can")
                 page.click("#try-form button[type=submit]")
                 page.wait_for_selector("#try-result .try-card.accepted")
-                sleep_until(start + min(dur * 0.22, 6.0))
+                sleep_until(start + min(dur * 0.15, 4.0))
                 page.fill("#try-input", "")
-                page.locator("#try-input").type("vape pen", delay=70)
+                page.locator("#try-input").type("can full of cigarette butts", delay=45)
                 page.click("#try-form button[type=submit]")
                 page.wait_for_selector("#try-result .try-card.abstained")
-                sleep_until(start + min(dur * 0.55, 15.0))
+                sleep_until(start + min(dur * 0.50, 13.0))
                 page.locator('#try-result [data-try-option="A"]').click()
                 page.wait_for_selector("#try-result .try-card.accepted")
+                sleep_until(start + min(dur * 0.68, 18.0))
+                page.fill("#try-input", "petrol can")
+                page.click("#try-form button[type=submit]")
+                page.wait_for_selector("#try-result .try-card.abstained")
             elif action == "swap":
                 page.evaluate("window.scrollTo(0, 0)")
                 page.locator("#gate-toggle").check()

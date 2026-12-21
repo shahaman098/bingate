@@ -449,10 +449,13 @@ def test_typed_item_safety_fuzz() -> None:
     import random
     from bingate.freetext import FreeTextError, try_item
     clf = json.loads((ROOT / "data" / "classifier.json").read_text(encoding="utf-8"))
-    vocab = sorted({t for w in clf["weights"].values() for t in w}) + ["thing", "old", "blue", "my", "broken", "zzz", "<script>", "'", "%"]
+    from bingate.freetext import _HAZARD, load_lexicon
+    lex = load_lexicon()
+    lex_words = sorted({m for e in lex["entries"] for m in e["match"]} | set(lex["spellings"]))
+    vocab = sorted({t for w in clf["weights"].values() for t in w}) + lex_words + list(_HAZARD) + ["thing", "old", "blue", "my", "broken", "zzz", "<script>", "'", "%", "full of", "can of"]
     rng = random.Random(20261221)
     accepted = abstained = 0
-    for _ in range(400):
+    for _ in range(1500):
         text = " ".join(rng.choice(vocab) for _ in range(rng.randint(1, 5)))
         try:
             r = try_item(text)
@@ -461,6 +464,7 @@ def test_typed_item_safety_fuzz() -> None:
         if r["decision"] == "ACCEPT":
             accepted += 1
             assert_true(r["matched_cues"], f"accepted with no cues: {text!r}")
+            assert_true(not r["hazard_words"] or r["path"] == "depot", f"hazard word accepted to a cart: {text!r} -> {r['path']}")
             assert_true(r["threshold"] is not None and r["calibrated"] >= r["threshold"] - 1e-12, f"accepted below threshold: {text!r}")
         else:
             abstained += 1
@@ -490,8 +494,19 @@ def test_typed_safety_set() -> None:
     print(f"       typed safety set: {accepted}/{len(data['items'])} accepted, 0 wrong")
     dirty = try_item("drink can full of cigarette butts")
     assert_true(dirty["decision"] == "ABSTAIN" and dirty["abstain_reason"] == "contaminated", f"contaminated can must abstain: {dirty}")
+    unsure = try_item("drink can full of cigarette butts", answer="C")
+    assert_true(unsure["decision"] == "ABSTAIN", f"'Not sure' must not clear the contamination guard: {unsure}")
     cleaned = try_item("drink can full of cigarette butts", answer="A")
-    assert_true(cleaned["decision"] in ("ACCEPT", "ABSTAIN"), "answered contaminated item must still be scored")
+    assert_true(cleaned["decision"] == "ACCEPT" and "Blue Bin" in cleaned["bin"], f"emptied and rinsed can should be accepted: {cleaned}")
+    # Attack set: written to break it. A cart answer here is a confident wrong answer on something dangerous.
+    for text in ("gas can", "petrol can", "camping gas canister", "lighter fluid can", "jar of pills", "syringe",
+                 "propane tank", "bottle of bleach", "can of paint", "aerosol can of fly spray", "tin of motor oil",
+                 "box of fireworks"):
+        r = try_item(text)
+        assert_true(r["decision"] == "ABSTAIN" or r.get("path") == "depot", f"hazard {text!r} routed to a cart: {r.get('bin')}")
+        if r["decision"] == "ABSTAIN":
+            assert_true("Never put it in any cart" in r["safe_fallback"] or "Hazardous Depot" in r["safe_fallback"], f"hazard {text!r} fallback not the depot: {r['safe_fallback']}")
+            assert_true(not r["question_options"], f"hazard {text!r} must not offer a question that implies a cart")
 
 def test_network_free() -> None:
     assert_true(NETWORK_ATTEMPTS["count"] == 0, f"validation attempted {NETWORK_ATTEMPTS['count']} network socket calls")
@@ -523,8 +538,8 @@ def main() -> int:
         ("missing classifier output and low/no-confidence input fail safely", test_missing_classifier_output_and_no_confidence),
         ("typed item: same gate, accepts known items, abstains on unknown, promotes on answer, metrics untouched", test_typed_item_gate),
         ("typed item and request hardening: empty, oversized, control chars, bad answers, bad budgets fail closed", test_typed_item_input_hardening),
-        ("typed item safety fuzz: 400 random inputs never accept without cues and hazards fall back to the depot", test_typed_item_safety_fuzz),
-        ("typed safety set: hand-labelled everyday items get zero wrong ACCEPTs; contamination blocks clean loads", test_typed_safety_set),
+        ("typed item safety fuzz: 1500 random inputs never accept without cues, never send a hazard word to a cart", test_typed_item_safety_fuzz),
+        ("typed safety and attack sets: zero wrong ACCEPTs, contamination and 'Not sure' blocked, hazards never reach a cart", test_typed_safety_set),
         ("validation completes without any network call", test_network_free),
     ]
     print("BinGate deterministic validation harness")

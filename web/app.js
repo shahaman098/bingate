@@ -123,8 +123,10 @@
   }
 
   let tryText = "";
+  let tryAnswer = null;
   async function runTry(text, answer) {
     tryText = text;
+    tryAnswer = answer || null;
     const out = $("try-result");
     out.classList.remove("hidden");
     out.innerHTML = `<p class="hint">Scoring...</p>`;
@@ -141,7 +143,8 @@
         out.innerHTML = `<p class="try-error" role="alert">${esc((data && data.error) || ("Server returned HTTP " + res.status))}. No bin advice is shown.</p>`;
         return;
       }
-      out.innerHTML = tryCardHtml(data);
+      out.innerHTML = tryCardHtml(data) + (controls.gateOn ? "" :
+        `<p class="hint">The basket gate is OFF for the comparison above; typed items always go through the gate.</p>`);
     } catch (err) {
       out.innerHTML = `<p class="try-error" role="alert">Local request failed: ${esc(err.message)}. No bin advice is shown.</p>`;
     }
@@ -174,7 +177,9 @@
       `<button type="button" class="btn btn-small" data-try-option="${esc(o.id)}">${esc(o.label)}</button>`).join("");
     const q = r.question && opts ? `<div class="try-question"><strong>${esc(r.question)}</strong><div class="question-options">${opts}</div></div>` : "";
     let conf = "";
-    if (r.abstain_reason === "contaminated") {
+    if (r.abstain_reason === "hazard") {
+      conf = `<div class="card-note">Hazard words override the classifier: no cart is offered, whatever the score.</div>`;
+    } else if (r.abstain_reason === "contaminated") {
       conf = `<div class="card-note">The gate alone would accept ${esc(r.top_confusable_bin)}; the contamination check stops it until you answer.</div>`;
     } else if (r.top_confusable_bin) {
       conf = r.confidence_gap >= 0.5
@@ -249,6 +254,7 @@
       $("pack-select").value = controls.pack;
       showApp();
       render();
+      if (tryText) runTry(tryText, tryAnswer);
     } catch (err) {
       showError("Local request failed: " + err.message);
     }
