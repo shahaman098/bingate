@@ -109,6 +109,23 @@
       </div>
     </section>
 
+    <section class="try-section" aria-label="Try your own item">
+      <h2>Try your own item</h2>
+      <p class="hint">Type anything. BinGate scores it with the same calibrated gate as the basket. It is never counted in the held-out results.</p>
+      <form id="try-form" class="try-form">
+        <input id="try-input" type="text" maxlength="160" autocomplete="off" placeholder="e.g. greasy pizza box" aria-label="Item to sort">
+        <button type="submit" class="btn btn-primary">Sort it</button>
+      </form>
+      <div id="try-examples" class="try-examples">
+        <button type="button" class="btn btn-small" data-example="empty aluminum can">empty aluminum can</button>
+        <button type="button" class="btn btn-small" data-example="compostable cup">compostable cup</button>
+        <button type="button" class="btn btn-small" data-example="vape pen">vape pen</button>
+        <button type="button" class="btn btn-small" data-example="greasy pizza box">greasy pizza box</button>
+        <button type="button" class="btn btn-small" data-example="lithium battery">lithium battery</button>
+      </div>
+      <div id="try-result" class="try-result hidden" aria-live="polite"></div>
+    </section>
+
     <section id="detail-panel" class="detail-panel hidden" aria-live="polite">
       <div class="detail-header">
         <h2 id="detail-title">Sort card</h2>

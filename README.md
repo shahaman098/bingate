@@ -66,14 +66,14 @@ Optional arguments: `--budget 0.35`, `--budget 0.15`, `--min-sample 30`, `--pack
 python3 validate.py
 ```
 
-Expected: 13 `[PASS]` lines and final lines:
+Expected: 16 `[PASS]` lines and final lines:
 
 ```
-13/13 checks passed; network socket attempts: 0
+16/16 checks passed; network socket attempts: 0
 ALL CHECKS PASSED
 ```
 
-The harness disables `socket.socket` before running any check, so it proves the validation itself completes without any network call. It checks fixture integrity/split counts, always-guess errors, gated accepted errors, abstentions, one-question resolutions, gate on/off, error-budget sensitivity, rule-pack swap and file edit, minimum-sample fallback, malformed/missing rule pack, missing classifier output and low/no-confidence input.
+The harness disables `socket.socket` before running any check, so it proves the validation itself completes without any network call. It checks fixture integrity/split counts, always-guess errors, gated accepted errors, abstentions, one-question resolutions, gate on/off, error-budget sensitivity, rule-pack swap and file edit, minimum-sample fallback, malformed/missing rule pack, missing classifier output and low/no-confidence input. Three more checks cover typed items: the same gate accepts known items and abstains on unknown ones, a clarifying answer promotes correctly, held-out counters never change; bad input (empty, oversized, control characters, unknown answers, invalid budgets) fails closed with HTTP 400/422 and no bin; and a seeded fuzz of 400 random inputs never accepts an item without a known cue and always sends a possible hazard to the depot.
 
 ## 5. Walk the demo path (about 2 minutes)
 
@@ -84,6 +84,8 @@ The harness disables `socket.socket` before running any check, so it proves the 
 5. **1:50–2:10 — Answer the question.** Click option **A. Labeled PLA / compostable plastic (#7)**. The card recomputes against the calibrated score and rule pack and promotes to green `ACCEPT` — **Grey Cart (Landfill)**, the exact local rule citation from the rule pack, and the illustrative impact note marked **ILLUSTRATIVE - NOT AN LCA**. Counters update (accepted `13/20`, abstentions `7/20`, resolved `1/8`). Clicking **Not sure / label unreadable (C)** does **not** clear the threshold, so the card stays `ABSTAIN` with its safe fallback. The **Answer all abstentions** button fills the fixture's matching labels and shows `8/8` resolved (at least 6 of 8 on the fixture).
 6. **2:10–2:35 — Budget change and gate-off proof.** Click **Reset demo** first (step 5's answer stays applied otherwise and gives 16/4), then change target error budget to `0.35` (type in the number box or drag the slider). Threshold moves to `0.617`, accepted `15/20`, mis-sorts `1/15`, abstentions `5/20`; the 20 fixture labels do not change. Set **Minimum held-out sample** to `30` to see the amber fallback banner and fixed conservative threshold `0.85` (set it back to `15`). In fallback mode the evidence card compares the fixed threshold's upper error bound honestly against the current budget (for example, at budget `0.15` it shows `upper error 0.242 > budget 0.15` and notes that this is the fixed fallback, not calibrated selection). Click **Reset demo**, then uncheck **Selective gate**: gate off shows raw always-guess routes, 20 accepted raw, 6/20 wrong; the PLA cup returns to the wrong **Green Cart (Organics)** routing.
 7. **2:35–2:45 — Rule-pack authority and close.** Pick **Riverton ... (2027-demo-v2-pilot) - demo_municipality_v2.json** in the rule-pack dropdown. The banner version changes, every citation updates to the 2027 revision, PLA's fixture route becomes the Green Cart pilot, and answering PLA option A promotes to ACCEPT Green Cart with citation `§2.4 - Green Cart pilot...` — all without code edits.
+
+8. **Try your own item.** In **Try your own item**, type anything (or click an example). A known item such as `empty aluminum can` gets `ACCEPT` with its bin and citation. `vape pen` matches no known material cue, so BinGate abstains, names no candidate bin and sends it to the Household Hazardous Depot as the safe fallback; answering "Yes, built-in rechargeable battery" promotes it to `ACCEPT` Household Hazardous Depot. Typed items use the current rule pack, budget and threshold, have no ground truth, and are never counted in the held-out results. The same endpoint is scriptable: `curl -s -X POST http://127.0.0.1:8000/api/try -d '{"text":"vape pen"}'`.
 
 To prove malformed/missing rule packs fail closed, run `python3 server.py --pack rule_packs/does_not_exist.json` (or open `http://127.0.0.1:8000/?pack=does_not_exist.json`). The page shows only a red error screen ("Rule pack failed to load. No bin advice is shown.") with the exact error and no cards, counters or bin advice. You can also copy `rule_packs/demo_municipality.json`, break its JSON or delete a path's `rules`, and select/reload it.
 
@@ -112,7 +114,8 @@ Reset control: the **Reset demo** button restores the default rule pack, budget 
 ## 7. Architecture and files
 
 ```
-server.py                  stdlib HTTP server + fail-closed JSON API (/api/state, /api/config)
+server.py                  stdlib HTTP server + fail-closed JSON API (/api/state, /api/config, /api/try)
+bingate/freetext.py        score a typed item with the same calibrated gate (never counted in metrics)
 web/                       single-page laptop UI (vanilla HTML/CSS/JS, inline SVG charts, no CDN)
 bingate/classifier.py      deterministic phrase-indicator linear softmax classifier
 bingate/rules.py           rule-pack loading/validation, citations, clarifications, route overrides
@@ -120,7 +123,7 @@ bingate/calibrator.py      fit-only bin edges + Laplace smoothing + weighted iso
 bingate/gate.py            Wilson upper bound, risk-coverage sweep, threshold selection, fallback
 bingate/engine.py          shared state builder for UI, report and validation
 bingate/report.py          `python3 -m bingate.report` CLI
-validate.py                offline deterministic validation harness (13 checks)
+validate.py                offline deterministic validation harness (16 checks)
 data/catalog.json          40 synthetic items: 20 fit + 20 held-out, truth paths, confusables
 data/classifier.json       editable classifier lexicon weights and temperature
 rule_packs/demo_municipality.json      editable illustrative demo rule pack (v1)

@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 from bingate.engine import CatalogError, ClassifierError, ROOT, RULE_DIR, build_state
+from bingate.freetext import FreeTextError, try_item
 from bingate.rules import RulePackError, list_rule_packs
 
 WEB_DIR = ROOT / "web"
@@ -81,6 +82,30 @@ def state_response(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
     """Fail-closed response builder shared by the HTTP handler and tests."""
     try:
         return 200, state_from_payload(payload)
+    except RulePackError as exc:
+        return 422, error_payload(str(exc), 422, "rule_pack")
+    except ClassifierError as exc:
+        return 422, error_payload(str(exc), 422, "classifier")
+    except CatalogError as exc:
+        return 422, error_payload(str(exc), 422, "catalog")
+    except (ValueError, TypeError) as exc:
+        return 400, error_payload(str(exc), 400, "request")
+    except Exception as exc:  # fail closed on unexpected errors too
+        return 500, error_payload(f"unexpected error: {exc}", 500, "internal")
+
+
+def try_response(payload: Dict[str, Any]) -> tuple[int, Dict[str, Any]]:
+    """Score a typed item with the current gate. Fails closed like state_response."""
+    try:
+        return 200, try_item(
+            payload.get("text"),
+            pack_file=payload.get("pack") or SERVER_CONFIG["default_pack"],
+            budget=payload.get("budget", 0.25),
+            min_sample=payload.get("min_sample", 15),
+            answer=payload.get("answer") or None,
+        )
+    except FreeTextError as exc:
+        return 400, error_payload(str(exc), 400, "request")
     except RulePackError as exc:
         return 422, error_payload(str(exc), 422, "rule_pack")
     except ClassifierError as exc:
@@ -162,6 +187,12 @@ class BinGateHandler(BaseHTTPRequestHandler):
                     payload[key] = qs[key][0]
             self._handle_state(payload)
             return
+        if path == "/api/try":
+            qs = urllib.parse.parse_qs(parsed.query)
+            payload = {k: qs[k][0] for k in ("text", "pack", "budget", "min_sample", "answer") if qs.get(k)}
+            status, body = try_response(payload)
+            self._send_json(status, body)
+            return
         if path == "/favicon.ico":
             self.send_response(204)
             self.end_headers()
@@ -170,7 +201,7 @@ class BinGateHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path != "/api/state":
+        if parsed.path not in ("/api/state", "/api/try"):
             self._send_json(404, {"ok": False, "error": "not found"})
             return
         try:
@@ -187,6 +218,10 @@ class BinGateHandler(BaseHTTPRequestHandler):
                 raise ValueError("request body must be a JSON object")
         except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as exc:
             self._send_json(400, error_payload(f"invalid JSON request: {exc}", 400, "request"))
+            return
+        if parsed.path == "/api/try":
+            status, body = try_response(payload)
+            self._send_json(status, body)
             return
         self._handle_state(payload)
 

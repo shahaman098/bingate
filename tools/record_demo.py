@@ -20,17 +20,18 @@ WORK = DEMO / "_work"
 EXE = os.environ.get("BINGATE_CHROME") or None  # None: Playwright uses its bundled Chromium
 URL = os.environ.get("BINGATE_URL", "http://127.0.0.1:8766/")
 NARRATE = os.environ.get("BINGATE_NARRATE", "narrate")
+SPEED = os.environ.get("BINGATE_SPEED", "1.1")
 
 SCENES = [
-    ("S0_open", "This is BinGate, a selective household sorting coach for apartment residents at a shared bin bank. Everything runs locally with no accounts, no network and no paid API keys. The catalog is a synthetic forty-item fixture, twenty fit and twenty held-out. The rule pack is illustrative for one fictional demo municipality, and impact notes are illustrative, not a verified life-cycle assessment.", "open"),
-    ("S1_basket", "On load, the held-out twenty-item basket is shown in two parallel columns. On the left, the always-guess classifier routes six of twenty items to the wrong bin, shown in red. One of them is the compostable PLA cold cup: the word compostable pushes it to the Green Cart, but local rules send PLA to landfill. On the right, the calibrated selective gate accepts twelve items in green with bin, citation and impact note, and abstains on eight in amber.", "basket"),
-    ("S2_charts", "Below the counters, the held-out reliability diagram compares observed accuracy with calibrated score per bin. Only the twenty fit items fitted the monotonic remap; the report prints its stored bin edges and counts. The risk-coverage sweep shows every calibrated threshold. Under the default budget of zero point two five, the selected threshold zero point eight six seven accepts twelve items with zero mis-sorts, eight abstentions, coverage sixty percent, and a ninety-five percent upper error bound of zero point two four two, below budget. Lower accuracy bound: zero point seven five eight.", "charts"),
-    ("S3_abstain", "Clicking the PLA cup opens its sort card. Because its calibrated score is below the threshold, the card is amber abstain, with no bin assigned. It shows the top confusable path, Green Cart compost, the confidence score and gap, exactly one clarifying question asking whether the cup is labeled PLA or number one PET, and a safe fallback instead of a bin.", "abstain"),
-    ("S4_answer", "Answering that the cup is labeled PLA recomputes the classifier with the verified material, recalibrates the score, and clears the threshold. The card promotes to accept with the Grey Cart landfill bin, the exact local rule citation from the rule pack, and the illustrative impact note marked not an LCA. The resolution counter updates. An unsure answer would not clear the threshold and the card would stay abstained with its safe fallback.", "answer"),
-    ("S5_budget", "Now change the target error budget to zero point three five. The selected threshold moves down to zero point six one seven, coverage rises to fifteen accepted items, one accepted mis-sort appears, and abstentions fall to five. The twenty fixture labels do not change.", "budget"),
-    ("S6_fallback", "Raising the minimum held-out sample above twenty switches to the documented fixed conservative fallback and says so on screen.", "fallback"),
-    ("S7_gateoff", "Now reset and toggle the gate off. The PLA cup returns to the raw wrong compost route, proving the gate and its threshold are data-derived.", "gateoff"),
-    ("S8_swap", "Finally, swapping the editable rule pack file changes visible citations and routes without code changes. The twenty twenty-seven pilot variant routes labeled PLA to the Green Cart with its own citation. BinGate: local classifier, fit-only calibration, held-out selective gate, one-question resolution, and an editable municipal rule pack. Reproducible offline from the README.", "swap"),
+    ("S0_open", "Shared bins get ruined by confident wrong guesses. BinGate is a sorting coach that knows when not to answer. It runs fully offline, with no accounts and no API keys. The forty-item catalog and the Riverton rule pack are synthetic demo data, and impact notes are illustrative, not a life-cycle assessment.", "open"),
+    ("S1_basket", "Here are twenty held-out items. On the left, an always-guess classifier puts six of twenty in the wrong bin, in red. One is the compostable PLA cup: the word compostable pushes it to the Green Cart, but local rules send PLA to landfill. On the right, BinGate's calibrated gate accepts twelve items in green, each with its bin, rule citation and impact note, and abstains on eight in amber.", "basket"),
+    ("S2_charts", "The calibration remap is fitted only on twenty separate fit items. At the default error budget of zero point two five, the gate picks threshold zero point eight six seven: twelve accepted, zero mis-sorts, and a ninety-five percent upper error bound of zero point two four two, inside the budget.", "charts"),
+    ("S3_abstain", "Open the PLA cup. Its calibrated score is below the threshold, so BinGate gives no bin. It shows the bin it is torn between, the confidence gap, one clarifying question, PLA or number one PET, and a safe fallback.", "abstain"),
+    ("S4_answer", "Answer that it is labeled PLA. The classifier re-scores with that fact, the calibrated score clears the threshold, and the card turns green: Grey Cart, with the exact local rule. An unsure answer would keep it abstained.", "answer"),
+    ("S5_budget", "Loosen the error budget to zero point three five. The threshold drops to zero point six one seven, fifteen items are accepted, and one mis-sort appears. The trade-off is explicit, not hidden.", "budget"),
+    ("S7_gateoff", "Turn the gate off and the PLA cup goes straight back to the wrong compost bin. The gate is doing the work.", "gateoff"),
+    ("S8_swap", "Swap in the twenty twenty-seven rule pack file and every citation and route updates, with no code changes.", "swap"),
+    ("S9_try", "Now type anything. An empty aluminum can is accepted to the Blue Bin with its rule. A vape pen matches nothing BinGate knows, so it refuses to guess, names no bin, and says take it to the hazardous depot. Answer that it has a built-in battery, and it is accepted to the depot with a citation. BinGate: calibrated, honest about uncertainty, and checked by sixteen offline tests.", "try"),
 ]
 
 
@@ -60,7 +61,7 @@ def main() -> int:
     for idx, (name, text, action) in enumerate(SCENES):
         raw = WORK / f"{idx:02d}_{name}.raw.wav"
         wav = WORK / f"{idx:02d}_{name}.wav"
-        subprocess.run([NARRATE, text, "-o", str(raw)], check=True)
+        subprocess.run([NARRATE, text, "-o", str(raw), "--speed", SPEED], check=True)
         # Normalize to 44100 Hz mono WAV so concat demuxing keeps exact durations.
         sh(["ffmpeg", "-y", "-i", str(raw), "-ar", "44100", "-ac", "1", str(wav)])
         seg_paths.append(wav)
@@ -169,6 +170,22 @@ def main() -> int:
                 page.wait_for_selector("#detail-panel:not(.hidden)")
                 page.wait_for_timeout(400)
                 page.evaluate("document.querySelector('#detail-panel').scrollIntoView({block:'start'})")
+            elif action == "try":
+                page.evaluate("window.scrollTo(0, 0)")
+                page.select_option("#pack-select", "demo_municipality.json")
+                page.wait_for_function("document.querySelector('#pack-banner').textContent.includes('2026-demo-v1')")
+                page.evaluate("document.querySelector('.try-section').scrollIntoView({block:'start'})")
+                page.fill("#try-input", "empty aluminum can")
+                page.click("#try-form button[type=submit]")
+                page.wait_for_selector("#try-result .try-card.accepted")
+                sleep_until(start + min(dur * 0.22, 6.0))
+                page.fill("#try-input", "")
+                page.locator("#try-input").type("vape pen", delay=70)
+                page.click("#try-form button[type=submit]")
+                page.wait_for_selector("#try-result .try-card.abstained")
+                sleep_until(start + min(dur * 0.55, 15.0))
+                page.locator('#try-result [data-try-option="A"]').click()
+                page.wait_for_selector("#try-result .try-card.accepted")
             elif action == "swap":
                 page.evaluate("window.scrollTo(0, 0)")
                 page.locator("#gate-toggle").check()

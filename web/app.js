@@ -45,6 +45,7 @@
     fillPackSelect($("pack-select"), config.rule_packs || [], controls.pack);
     fillPackSelect($("error-pack-select"), config.rule_packs || [], controls.pack);
     bindControls();
+    bindTry();
     await loadState();
   }
 
@@ -118,6 +119,83 @@
       if (!btn || !selectedId) return;
       answers[selectedId] = btn.getAttribute("data-option");
       loadState();
+    });
+  }
+
+  let tryText = "";
+  async function runTry(text, answer) {
+    tryText = text;
+    const out = $("try-result");
+    out.classList.remove("hidden");
+    out.innerHTML = `<p class="hint">Scoring...</p>`;
+    try {
+      const res = await fetch("/api/try", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ text, answer: answer || null, pack: controls.pack, budget: controls.budget, min_sample: controls.minSample }),
+      });
+      let data = null;
+      try { data = await res.json(); } catch (_) { data = null; }
+      if (!res.ok || !data || !data.ok) {
+        out.innerHTML = `<p class="try-error" role="alert">${esc((data && data.error) || ("Server returned HTTP " + res.status))}. No bin advice is shown.</p>`;
+        return;
+      }
+      out.innerHTML = tryCardHtml(data);
+    } catch (err) {
+      out.innerHTML = `<p class="try-error" role="alert">Local request failed: ${esc(err.message)}. No bin advice is shown.</p>`;
+    }
+  }
+
+  function cueList(cues) {
+    const parts = Object.entries(cues || {}).map(([p, hits]) => `${esc(p)}: ${hits.map(esc).join(", ")}`);
+    return parts.length ? parts.join(" &middot; ") : "none";
+  }
+
+  function tryCardHtml(r) {
+    const thr = r.threshold == null ? "none" : fmt(r.threshold, 3);
+    const answered = r.answer ? `<div class="card-note">Answered: ${esc(r.answer.option_label)}</div>` : "";
+    const hasCues = Object.keys(r.matched_cues || {}).length > 0;
+    const rawLine = hasCues
+      ? `raw ${esc(r.raw_top_path)} ${fmt(r.raw_top_conf, 3)}, next ${esc(r.second_path)} ${fmt(r.second_conf, 3)}`
+      : "raw scores flat (no cues), so no candidate bin";
+    const meta = `<div class="card-meta">calibrated ${fmt(r.calibrated, 3)} vs threshold ${thr} &middot; ${rawLine}</div>
+      <div class="card-meta">words the model used: ${cueList(r.matched_cues)}</div>`;
+    if (r.decision === "ACCEPT") {
+      return `<div class="try-card accepted">
+        <div class="card-line"><span class="status-pill status-accept">ACCEPT</span><span class="card-bin">${esc(r.bin)}</span></div>
+        <div class="card-name">${esc(r.text)}</div>${answered}${meta}
+        <div class="card-note">${esc(r.citation)}</div>
+        <div class="card-note"><span class="impact-tag">Illustrative, not LCA</span>${esc(r.impact_note)}</div>
+        <p class="hint">${esc(r.note)}</p></div>`;
+    }
+    const opts = (r.question_options || []).map((o) =>
+      `<button type="button" class="btn btn-small" data-try-option="${esc(o.id)}">${esc(o.label)}</button>`).join("");
+    const q = r.question && opts ? `<div class="try-question"><strong>${esc(r.question)}</strong><div class="question-options">${opts}</div></div>` : "";
+    const conf = r.top_confusable_bin ? `<div class="card-note">Torn between ${esc(r.top_confusable_bin)} and ${esc(r.next_bin)} (gap ${fmt(r.confidence_gap, 3)})</div>` : "";
+    return `<div class="try-card abstained">
+      <div class="card-line"><span class="status-pill status-abstain">ABSTAIN</span><span class="card-bin">no bin given</span></div>
+      <div class="card-name">${esc(r.text)}</div>${answered}
+      <div class="card-note">${esc(r.reason_text)}</div>${conf}${meta}
+      <div class="card-note safe-fallback"><strong>Safe fallback:</strong> ${esc(r.safe_fallback)}</div>
+      ${q}<p class="hint">${esc(r.note)}</p></div>`;
+  }
+
+  function bindTry() {
+    $("try-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runTry($("try-input").value, null);
+    });
+    $("try-examples").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-example]");
+      if (!b) return;
+      $("try-input").value = b.getAttribute("data-example");
+      runTry($("try-input").value, null);
+    });
+    $("try-result").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-try-option]");
+      if (!b) return;
+      runTry(tryText, b.getAttribute("data-try-option"));
     });
   }
 
@@ -219,7 +297,10 @@
     $("c-threshold-sub").textContent = g.fallback_active
       ? `fixed conservative fallback (min sample ${g.min_sample})`
       : (g.selected_threshold == null ? `no threshold meets budget ${fmt(g.budget, 2)}` : `calibrated score (budget ${fmt(g.budget, 2)})`);
-    if (g.accepted > 0) {
+    if (!state.gate_on) {
+      $("c-evidence").textContent = `gate off: no error bound applies`;
+      $("c-evidence-sub").textContent = `every item is routed by the raw always-guess classifier; ${c.mis_sorts}/${c.accepted} land in the wrong bin`;
+    } else if (g.accepted > 0) {
       if (g.fallback_active) {
         const withinBudget = g.error_upper_bound <= g.budget + 1e-12;
         $("c-evidence").textContent = `upper error ${fmt(g.error_upper_bound, 3)} ${withinBudget ? "<=" : ">"} budget ${fmt(g.budget, 2)}`;

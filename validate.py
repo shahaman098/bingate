@@ -396,6 +396,80 @@ def test_missing_classifier_output_and_no_confidence() -> None:
     assert_true(cal < state["gate"]["selected_threshold"], "no-confidence score must be below threshold")
 
 
+
+def test_typed_item_gate() -> None:
+    from bingate.freetext import try_item
+    base = build_state()["counters"]
+    for text, bin_name in (("empty aluminum can", "Blue Bin"), ("lithium battery", "Hazardous Depot"), ("clean glass jar", "Blue Bin")):
+        r = try_item(text)
+        assert_true(r["decision"] == "ACCEPT" and bin_name in r["bin"], f"{text!r} should ACCEPT to {bin_name}, got {r['decision']} {r.get('bin')}")
+        assert_true(r["citation"] and r["impact_note"], f"{text!r} accepted card lacks citation/impact note")
+        assert_true(r["calibrated"] >= r["threshold"] - 1e-12, f"{text!r} accepted below threshold")
+        assert_true(r["scored_in_metrics"] is False, "typed items must not be scored in metrics")
+    unknown = try_item("vape pen")
+    assert_true(unknown["decision"] == "ABSTAIN" and unknown["abstain_reason"] == "no_known_cues", f"unknown item must abstain: {unknown}")
+    assert_true("bin" not in unknown and unknown["top_confusable_bin"] is None, "no-cue abstain must not name a candidate bin")
+    assert_true("Hazardous Depot" in unknown["safe_fallback"], "device-like unknown must fall back to the depot")
+    promoted = try_item("vape pen", answer="A")
+    assert_true(promoted["decision"] == "ACCEPT" and "Hazardous Depot" in promoted["bin"], f"battery answer should promote to depot: {promoted}")
+    cup = try_item("compostable cup")
+    assert_true(cup["decision"] == "ABSTAIN" and cup["question"], "compostable cup should abstain with a question")
+    assert_true(build_state()["counters"] == base, "typed items changed held-out counters")
+
+
+def test_typed_item_input_hardening() -> None:
+    from bingate.freetext import FreeTextError, try_item
+    for bad in (None, "", "   ", "\t\n", 5, ["cup"], "x" * 161):
+        try:
+            try_item(bad)
+            raise AssertionError(f"bad input {bad!r} should be rejected")
+        except FreeTextError:
+            pass
+    r = try_item("  glass\x00\x07 jar\n ")
+    assert_true(r["text"] == "glass jar", f"control characters not stripped: {r['text']!r}")
+    try:
+        try_item("compostable cup", answer="Z")
+        raise AssertionError("unknown answer option should be rejected")
+    except FreeTextError:
+        pass
+    for payload, want in (({"text": ""}, 400), ({"text": "cup", "budget": "abc"}, 400), ({"text": "cup", "budget": 0}, 400),
+                          ({"text": "cup", "budget": float("nan")}, 400), ({"text": "cup", "pack": "definitely_missing_pack.json"}, 422)):
+        status, body = bingate_server.try_response(payload)
+        assert_true(status == want and body["ok"] is False and body["no_advice"] is True, f"{payload} -> {status} {body}")
+        assert_true("bin" not in body, f"fail-closed body leaked a bin: {body}")
+    for budget in ("abc", -1, 0, 1.5, float("inf"), float("nan"), None):
+        status, body = bingate_server.state_response({"budget": budget})
+        assert_true(status == 400 and body["no_advice"] is True, f"budget {budget!r} -> {status}")
+
+
+def test_typed_item_safety_fuzz() -> None:
+    import random
+    from bingate.freetext import FreeTextError, try_item
+    clf = json.loads((ROOT / "data" / "classifier.json").read_text(encoding="utf-8"))
+    vocab = sorted({t for w in clf["weights"].values() for t in w}) + ["thing", "old", "blue", "my", "broken", "zzz", "<script>", "'", "%"]
+    rng = random.Random(20261221)
+    accepted = abstained = 0
+    for _ in range(400):
+        text = " ".join(rng.choice(vocab) for _ in range(rng.randint(1, 5)))
+        try:
+            r = try_item(text)
+        except FreeTextError:
+            continue
+        if r["decision"] == "ACCEPT":
+            accepted += 1
+            assert_true(r["matched_cues"], f"accepted with no cues: {text!r}")
+            assert_true(r["threshold"] is not None and r["calibrated"] >= r["threshold"] - 1e-12, f"accepted below threshold: {text!r}")
+        else:
+            abstained += 1
+            assert_true("bin" not in r and r["safe_fallback"], f"abstain without safe fallback or with a bin: {text!r}")
+            cands = {r["raw_top_path"], r["second_path"]} & set(r["matched_cues"])
+            if "depot" in cands:
+                assert_true("Hazardous Depot" in r["safe_fallback"], f"hazard candidate not sent to depot: {text!r}")
+    assert_true(accepted > 0 and abstained > 0, f"fuzz did not exercise both outcomes ({accepted}/{abstained})")
+    strict = try_item("lithium battery", budget=0.05)
+    assert_true(strict["decision"] == "ABSTAIN" and strict["abstain_reason"] == "no_threshold", "budget with no threshold must abstain typed items")
+
+
 def test_network_free() -> None:
     assert_true(NETWORK_ATTEMPTS["count"] == 0, f"validation attempted {NETWORK_ATTEMPTS['count']} network socket calls")
     # Sanity: the guard itself is active (then restore the counter for reporting).
@@ -424,6 +498,9 @@ def main() -> int:
         ("minimum-sample fallback switches to fixed conservative threshold", test_min_sample_fallback),
         ("malformed and missing rule pack fail closed with no bin advice", test_malformed_and_missing_rule_pack),
         ("missing classifier output and low/no-confidence input fail safely", test_missing_classifier_output_and_no_confidence),
+        ("typed item: same gate, accepts known items, abstains on unknown, promotes on answer, metrics untouched", test_typed_item_gate),
+        ("typed item and request hardening: empty, oversized, control chars, bad answers, bad budgets fail closed", test_typed_item_input_hardening),
+        ("typed item safety fuzz: 400 random inputs never accept without cues and hazards fall back to the depot", test_typed_item_safety_fuzz),
         ("validation completes without any network call", test_network_free),
     ]
     print("BinGate deterministic validation harness")

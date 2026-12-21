@@ -8,7 +8,9 @@ BinGate adds a calibrated selective gate. A local deterministic text/material cl
 
 Answering the PLA cup question ("Is the cup labeled PLA or #1 PET?") recomputes the classifier and calibrated score; it promotes the card to ACCEPT only if it clears the selected threshold, otherwise the card stays abstained with its safe fallback. Moving the error budget moves the threshold, coverage and abstention count. Setting the minimum held-out sample above 20 switches to a documented fixed conservative fallback and says so on screen. Toggling the gate off restores the raw wrong compost routing for the PLA cup. Swapping the editable rule-pack JSON file changes citations and routes with no code edits, and a malformed or missing rule pack fails closed with no bin advice.
 
-Everything is local and offline: Python standard-library server, vanilla browser UI, inline SVG charts, no accounts, no network calls, no paid APIs. A deterministic validation command runs 13 checks with sockets disabled.
+Judges can also type any item. BinGate scores it with the same gate: an empty aluminum can is accepted to the Blue Bin with its rule, while "vape pen" matches no material it knows, so it refuses to guess, names no bin, and sends it to the hazardous depot as the safe fallback. Answering "Yes, built-in rechargeable battery" promotes it to the depot with a citation. Typed items are never counted in the held-out results.
+
+Everything is local and offline: Python standard-library server, vanilla browser UI, inline SVG charts, no accounts, no network calls, no paid APIs. A deterministic validation command runs 16 checks with sockets disabled, including a seeded fuzz of 400 random typed inputs.
 
 ## What is mocked / illustrative
 

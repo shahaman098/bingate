@@ -1,0 +1,181 @@
+"""Score an item the resident types in, with the same calibrated gate.
+
+The typed item has no ground truth, so it never enters any held-out metric.
+It reuses the threshold and calibration remap selected for the current
+rule pack, budget and minimum sample, so the judge sees the same gate that
+produced the 20-item results, applied to an item it has never seen.
+
+Safety rules on top of the gate (fail closed):
+- No known material cue in the text: always ABSTAIN, never guess.
+- No threshold meets the budget: always ABSTAIN.
+- When hazardous drop-off is the top or second candidate on an ABSTAIN, the
+  safe fallback sends the item to the depot, never to a cart.
+"""
+from __future__ import annotations
+
+import re
+import unicodedata
+from typing import Any, Dict, List, Optional
+
+from .calibrator import calibrated_score
+from .classifier import classify
+from .engine import RULE_DIR, build_state, resolve_pack_path
+from .rules import load_rule_pack, resolve_card, routed_path
+
+MAX_TEXT_LEN = 160
+_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+
+# Which clarifying question fits a typed item, checked in order.
+_CLARIFY_HINTS = [
+    ("device_battery", ("battery", "batteries", "vape", "e-cig", "phone", "laptop", "tablet", "toy",
+                        "electronic", "power bank", "charger", "headphones", "earbuds", "watch", "device")),
+    ("cup_lining", ("paper cup", "coffee cup", "takeaway cup", "takeout cup")),
+    ("cup_pla_or_pet", ("cup", "pla", "bioplastic")),
+    ("box_greasy", ("pizza", "greasy", "oily")),
+    ("napkin_soiled", ("napkin", "tissue", "paper towel", "kitchen roll")),
+    ("carton_clean", ("carton",)),
+    ("bag_film_or_rigid", ("bag", "film", "wrap", "cling")),
+    ("packaging_layers", ("pouch", "packaging", "wrapper", "sachet", "blister", "crisp packet")),
+]
+
+DEPOT_FALLBACK = (
+    "Not sure? This might contain a battery or electronics. Keep it out of every cart "
+    "and take it to the Household Hazardous Depot."
+)
+UNKNOWN_FALLBACK = (
+    "Not sure what this is. If it has a battery, plug or screen, take it to the Household "
+    "Hazardous Depot. Otherwise use the Grey Cart (Landfill), never the Blue Bin or Green Cart."
+)
+GENERIC_FALLBACK = (
+    "Not sure? Keep it out of the Blue Bin and Green Cart so it cannot contaminate a whole load. "
+    "Use the Grey Cart (Landfill) unless the label clearly says otherwise."
+)
+
+
+class FreeTextError(ValueError):
+    pass
+
+
+def clean_text(raw: Any) -> str:
+    if raw is None:
+        raise FreeTextError("type an item to sort")
+    if not isinstance(raw, str):
+        raise FreeTextError("item text must be a string")
+    text = unicodedata.normalize("NFKC", raw)
+    text = _CONTROL.sub(" ", text)
+    text = " ".join(text.split())
+    if not text:
+        raise FreeTextError("type an item to sort")
+    if len(text) > MAX_TEXT_LEN:
+        raise FreeTextError(f"item text must be {MAX_TEXT_LEN} characters or fewer")
+    return text
+
+
+def _has_word(text_lower: str, phrase: str) -> bool:
+    return re.search(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])", text_lower) is not None
+
+
+def _clarify_key(text_lower: str, pack: Dict[str, Any]) -> Optional[str]:
+    for key, hints in _CLARIFY_HINTS:
+        if key in pack["clarifications"] and any(_has_word(text_lower, h) for h in hints):
+            return key
+    return None
+
+
+def _decide(classifier: Dict[str, Any], item: Dict[str, Any], extra: str,
+            calibration: Dict[str, Any], threshold: Optional[float]) -> Dict[str, Any]:
+    raw = classify(classifier, item, extra)
+    cal = calibrated_score(raw["top_conf"], calibration)
+    cues = {p: hits for p, hits in raw["matched_features"].items() if hits}
+    if not cues:
+        reason = "no_known_cues"
+    elif threshold is None:
+        reason = "no_threshold"
+    elif cal >= float(threshold) - 1e-12:
+        reason = None
+    else:
+        reason = "below_threshold"
+    return {"raw": raw, "calibrated": round(float(cal), 6), "cues": cues, "abstain_reason": reason}
+
+
+def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min_sample: Any = 15,
+             answer: Optional[str] = None, rule_dir=RULE_DIR) -> Dict[str, Any]:
+    clean = clean_text(text)
+    state = build_state(pack_file=pack_file, budget=budget, min_sample=min_sample,
+                        gate_on=True, answers={}, rule_dir=rule_dir)
+    pack = load_rule_pack(resolve_pack_path(pack_file, rule_dir))
+    from .engine import CLASSIFIER_PATH  # local import keeps the module graph flat
+    from .classifier import load_classifier
+    classifier = load_classifier(CLASSIFIER_PATH)
+    calibration = state["calibration"]
+    threshold = state["gate"]["selected_threshold"]
+
+    item: Dict[str, Any] = {"id": "typed", "name": clean, "descriptors": "", "material": "",
+                            "label": "", "condition": ""}
+    lower = clean.lower()
+    key = _clarify_key(lower, pack)
+    clar = pack["clarifications"].get(key) if key else None
+
+    extra = ""
+    answer_info = None
+    if answer and clar:
+        opt = next((o for o in clar["options"] if o["id"] == str(answer)), None)
+        if opt is None:
+            raise FreeTextError("unknown answer option for this question")
+        extra = opt["descriptors"]
+        answer_info = {"option_id": opt["id"], "option_label": opt["label"]}
+
+    d = _decide(classifier, item, extra, calibration, threshold)
+    raw = d["raw"]
+    result: Dict[str, Any] = {
+        "ok": True,
+        "text": clean,
+        "threshold": threshold,
+        "fallback_active": state["gate"]["fallback_active"],
+        "budget": state["budget"],
+        "raw_top_path": raw["top_path"],
+        "raw_top_conf": raw["top_conf"],
+        "second_path": raw["second_path"],
+        "second_conf": raw["second_conf"],
+        "confidence_gap": raw["gap"],
+        "calibrated": d["calibrated"],
+        "matched_cues": d["cues"],
+        "answer": answer_info,
+        "scored_in_metrics": False,
+        "note": "Typed items have no ground truth and are never counted in the held-out results.",
+    }
+    if d["abstain_reason"] is None:
+        path = routed_path(item, raw["top_path"], pack, extra)
+        card = resolve_card(item, path, pack, extra)
+        result.update({"decision": "ACCEPT", "path": path, "bin": card["bin"],
+                       "citation": card["citation"], "impact_note": card["impact_note"],
+                       "impact_disclaimer": card["impact_disclaimer"]})
+        return result
+
+    # With no cues the softmax is flat, so the ranked paths mean nothing.
+    top_two = {raw["top_path"], raw["second_path"]} & set(d["cues"])
+    if "depot" in top_two or key == "device_battery":
+        fallback = DEPOT_FALLBACK
+    elif not d["cues"]:
+        fallback = UNKNOWN_FALLBACK
+    elif clar:
+        fallback = clar["safe_fallback"]
+    else:
+        fallback = GENERIC_FALLBACK
+    reasons = {
+        "no_known_cues": "None of the words match a material BinGate knows, so it will not guess.",
+        "no_threshold": "No calibrated threshold meets this error budget, so the gate accepts nothing.",
+        "below_threshold": f"Calibrated score {d['calibrated']:.3f} is below the threshold {float(threshold or 0):.3f}.",
+    }
+    options: List[Dict[str, str]] = [{"id": o["id"], "label": o["label"]} for o in clar["options"]] if clar else []
+    result.update({
+        "decision": "ABSTAIN",
+        "abstain_reason": d["abstain_reason"],
+        "reason_text": reasons[d["abstain_reason"]],
+        "top_confusable_bin": pack["paths"][raw["top_path"]]["bin"] if d["cues"] else None,
+        "next_bin": pack["paths"][raw["second_path"]]["bin"] if d["cues"] and raw["second_path"] else None,
+        "question": clar["question"] if clar else None,
+        "question_options": options if not answer_info else [],
+        "safe_fallback": fallback,
+    })
+    return result
