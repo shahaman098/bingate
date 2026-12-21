@@ -34,7 +34,8 @@ SCENES = [
     ("S5_budget", "Loosen the error budget to zero point three five. The threshold drops to zero point six one seven, fifteen items are accepted, and one mis-sort appears. The trade-off is explicit, not hidden.", "budget"),
     ("S7_gateoff", "Turn the gate off and the PLA cup goes straight back to the wrong compost bin. The gate is doing the work.", "gateoff"),
     ("S8_swap", "Swap in the twenty twenty-seven rule pack file and every citation and route updates, with no code changes.", "swap"),
-    ("S9_try", "Now type anything. A coke can is accepted to the Blue Bin with its rule. But a can full of cigarette butts is stopped: the contamination check will not risk a whole recycling load, and asks if it was emptied and rinsed. Say yes, and it is accepted. A petrol can never reaches any cart. BinGate: calibrated, honest about uncertainty, and checked by seventeen offline tests.", "try"),
+    ("S9_try", "Now type anything. A coke can is accepted to the Blue Bin with its rule. But a can full of cigarette butts is stopped: the contamination check will not risk a whole recycling load, and asks if it was emptied and rinsed. Say yes, and it is accepted. A petrol can never reaches any cart.", "try"),
+    ("S10_council", "And these are not just demo rules. Switch to the real Hillingdon Council pack, quoted from the council's own pages. Bins and citations change with no code change. Type vape: the council's library electricals bins do not take vapes, and BinGate says so, with the source. Same gate, zero held-out mistakes, and eighteen offline tests.", "council"),
 ]
 
 
@@ -193,6 +194,17 @@ def main() -> int:
                 page.fill("#try-input", "petrol can")
                 page.click("#try-form button[type=submit]")
                 page.wait_for_selector("#try-result .try-card.abstained")
+            elif action == "council":
+                page.evaluate("window.scrollTo(0, 0)")
+                page.select_option("#pack-select", "hillingdon_uk.json")
+                page.wait_for_function("document.querySelector('#pack-banner').textContent.includes('Hillingdon')")
+                page.wait_for_timeout(500)
+                sleep_until(start + min(dur * 0.35, 7.0))
+                page.evaluate("document.querySelector('.try-section').scrollIntoView({block:'start'})")
+                page.fill("#try-input", "")
+                page.locator("#try-input").type("vape", delay=80)
+                page.click("#try-form button[type=submit]")
+                page.wait_for_function("document.querySelector('#try-result').textContent.includes('hillingdon.gov.uk')")
             elif action == "swap":
                 page.evaluate("window.scrollTo(0, 0)")
                 page.locator("#gate-toggle").check()

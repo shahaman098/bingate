@@ -169,6 +169,7 @@
       return `<div class="try-card accepted">
         <div class="card-line"><span class="status-pill status-accept">ACCEPT</span><span class="card-bin">${esc(r.bin)}</span></div>
         <div class="card-name">${esc(r.text)}</div>${answered}${meta}
+        ${r.rule_text ? `<div class="try-rule"><strong>Rule:</strong> ${esc(r.rule_text)}</div>` : ""}
         <div class="card-note">${esc(r.citation)}</div>
         <div class="card-note"><span class="impact-tag">Illustrative, not LCA</span>${esc(r.impact_note)}</div>
         <p class="hint">${esc(r.note)}</p></div>`;

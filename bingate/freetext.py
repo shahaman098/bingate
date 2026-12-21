@@ -258,7 +258,7 @@ def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min
         path = routed_path(item, raw["top_path"], pack, extra)
         card = resolve_card(item, path, pack, extra)
         result.update({"decision": "ACCEPT", "path": path, "bin": card["bin"],
-                       "citation": card["citation"], "impact_note": card["impact_note"],
+                       "citation": card["citation"], "rule_text": card.get("rule_text", ""), "impact_note": card["impact_note"],
                        "impact_disclaimer": card["impact_disclaimer"]})
         return result
 
