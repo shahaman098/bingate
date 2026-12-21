@@ -77,6 +77,24 @@ def learned(budgets=(0.15, 0.25), min_n=30):
         a = [(c, y) for c, y in st if th is not None and c[2] > 0 and c[1] >= th]; k = sum(c[0] != y for c, y in a)
         bound = f"{upper(k, len(a)):.3f}" if a else "n/a"
         print(f"  budget {budget}: gate answers {len(a)} ({len(a)/len(te):.1%}), wrong {k} ({k/max(len(a),1):.1%}), 95% upper {bound}")
+        # Whole-stream outcome. Items the gate holds back get BinGate's fallback, modelled pessimistically:
+        # the drop-off if a hazard word or battery/electronics cue was seen, otherwise general rubbish
+        # (no clarifying question answered).
+        def outcome(final, truth):
+            return {"contaminants into recycling/food bins": final in ("recycling", "compost") and final != truth,
+                    "recyclables or food sent elsewhere": truth in ("recycling", "compost") and final not in ("recycling", "compost"),
+                    "drop-off items put in a bin": truth == "depot" and final != "depot"}
+        tot_ag, tot_bg = collections.Counter(), collections.Counter()
+        for (c, y), r in zip(st, te):
+            if th is not None and c[2] > 0 and c[1] >= th:
+                final = c[0]
+            else:
+                tr_ = try_item(r["text"])
+                final = "depot" if tr_.get("abstain_reason") == "hazard" or (tr_.get("raw_top_path") == "depot" and tr_.get("matched_cues", {}).get("depot")) else "landfill"
+            tot_bg.update({k: int(v) for k, v in outcome(final, y).items()})
+            tot_ag.update({k: int(v) for k, v in outcome(c[0], y).items()})
+        for key in tot_ag:
+            print(f"    {key}: always-answer {tot_ag[key]}, BinGate {tot_bg[key]}")
 
 
 if __name__ == "__main__":

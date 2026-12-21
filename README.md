@@ -7,7 +7,7 @@ One confident wrong item can spoil a whole recycling load. BinGate answers only 
 - **Fewer wrong bins, with proof.** On 20 held-out items an always-answering classifier puts 6 in the wrong bin. BinGate accepts 12 with **0 wrong**, and shows a 95% upper bound on its error (0.242) inside the budget you set (0.25).
 - **"Not sure" becomes an answer.** Every item it holds back gets one question ("Is the cup labelled PLA or #1 PET?"). Answering it resolves **8 of 8** held-out abstentions.
 - **Real council rules.** Ships with the London Borough of Hillingdon's rules from the council's own pages (clear recycling bag, food caddy, library battery and electricals bins), every rule linked to its source. Swap the JSON pack for another council, no code change.
-- **Tested on real data.** On 1,837 real City of Toronto items, an always-answering sorter is wrong 62.5% of the time. When BinGate's model does not fit Toronto's rules, its gate refuses to answer; once it learns from Toronto's own labels, it answers 41 of 460 untouched items with **0 wrong** (see "Real-data stress test").
+- **Tested on real data.** On 1,837 real City of Toronto items, an always-answering sorter is wrong 62.5% of the time. When BinGate's model does not fit Toronto's rules, its gate refuses to answer; once it learns from Toronto's own labels, it answers 41 of 460 untouched items with **0 wrong** and puts **0 contaminants** in the recycling or food bins, against 24 for always answering (trade-offs in "Real-data stress test").
 - **You set the risk.** Move the error budget and watch the threshold, coverage and mistakes change live on a risk-coverage curve.
 - **Safe by default.** Hazards (petrol, gas, medicines, sharps) never reach a bin; a contamination check stops "a can full of cigarette butts" from going in recycling. 18 offline checks, including a 1,500-input fuzz, enforce all of it.
 
@@ -36,6 +36,8 @@ To check BinGate outside its own demo data, `python3 tools/real_city_test.py` ru
 - Recalibrated the BinGate way (threshold chosen on half of Toronto's items, checked on the other half), the gate finds **no threshold it can defend and answers nothing**, instead of being wrong 63% of the time.
 
 - Given the city's own labels, it works: BinGate learns Toronto's words from 918 items, picks its threshold on 459 more, and is tested on 460 it never saw. Always answering is wrong on **37%** of them. At a 0.15 error budget the gate answers 41 (9%) with **0 wrong** (95% upper bound 0.086); at a 0.25 budget it answers 61% with 23.6% wrong, still under the budget.
+
+- **Contamination, the outcome that matters.** On those 460 untouched items, always answering puts **24** wrong items into the recycling or food bins; BinGate at a 0.15 budget puts **0**. The trade-off is stated, not hidden: in a pessimistic model where nobody answers BinGate's question and every held-back item without a hazard or battery cue goes to general rubbish, 129 recyclable or food items miss their bin (always answering: 73) and 85 drop-off items end up in a bin (always answering: 64). The clarifying question exists to win those back; this test does not count it.
 
 The third line is the point of BinGate: when the model does not fit a city, the gate says so instead of guessing. It also shows what a real deployment needs: a council pack plus that council's labelled items to calibrate on, which is exactly the swap BinGate is built for.
 
