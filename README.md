@@ -10,7 +10,7 @@
 
 You're standing at the bins with a cup that says "compostable". Food waste? Recycling? Rubbish?
 
-Ask most sorting apps and you'll get a confident answer. Sometimes it's confidently wrong, and one wrong item can spoil a load that everyone else sorted properly.
+Plenty of sorting tools will give you a confident answer. Sometimes it's confidently wrong, and one wrong item can spoil a load that everyone else sorted properly.
 
 **BinGate does what a helpful neighbour would do. If it's sure, it tells you the bin and shows you the rule. If it isn't, it asks you one question.**
 
@@ -76,7 +76,7 @@ Things like petrol, medicines and needles skip all of that. They never go to a h
 
 ## The problem, and how I'd measure success
 
-BinGate is aimed at shared bins in flats and student halls. ReLondon's [Tackling contamination](https://relondon.gov.uk/wp-content/uploads/2022/04/LWARB-Tackling-contamination_2022.pdf) report (2022) lists rejected loads among the costs councils face. It also found that about 80% of contaminating households changed what they did once they got feedback. A good answer at the moment you're holding the item could help.
+BinGate is aimed at shared bins in flats and student halls. ReLondon's [Tackling contamination](https://relondon.gov.uk/wp-content/uploads/2022/04/LWARB-Tackling-contamination_2022.pdf) report (2022) lists rejected loads among the costs councils face. In its two-borough pilot, about 80% of contaminating households changed what they did after getting feedback, in up to three stages. A good answer at the moment you're holding the item could help.
 
 I'd measure four things:
 
