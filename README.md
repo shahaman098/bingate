@@ -26,6 +26,18 @@ Source: https://relondon.gov.uk/wp-content/uploads/2022/04/LWARB-Tackling-contam
 
 ---
 
+## Real-data stress test: 1,837 City of Toronto items
+
+To check BinGate outside its own demo data, `python3 tools/real_city_test.py` runs the typed-item gate on the City of Toronto's open Waste Wizard data (1,837 real items, each with the city's own bin; Open Government Licence - Toronto). BinGate was never developed against it, and Toronto's rules differ from the demo rules (Toronto takes polystyrene in its Blue Bin and sends kettles and hair dryers to garbage).
+
+- An always-answering sorter is wrong on **62.5%** of them.
+- BinGate as shipped answers only **10%** and is wrong on **25%** of those: about 2.5 times fewer wrong answers, but above its own budget, because its calibration came from the demo catalog, not Toronto.
+- Recalibrated the BinGate way (threshold chosen on half of Toronto's items, checked on the other half), the gate finds **no threshold it can defend and answers nothing**, instead of being wrong 63% of the time.
+
+That last line is the point of BinGate: when the model does not fit a city, the gate says so instead of guessing. It also shows what a real deployment needs: a council pack plus that council's labelled items to calibrate on, which is exactly the swap BinGate is built for.
+
+---
+
 ## 1. Requirements and install
 
 - Python 3.10 or newer (tested with Python 3.14.8 on macOS; only the standard library is used).

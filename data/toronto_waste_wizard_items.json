@@ -1,0 +1,7355 @@
+{
+"source": "City of Toronto, Waste Wizard lookup table (open data, 2023-11-27 JSON), https://open.toronto.ca/dataset/waste-wizard-lookup-table/",
+"licence": "Contains information licensed under the Open Government Licence - Toronto",
+"derived": "Item name (first synonym) and bin mapped to BinGate paths: Blue Bin->recycling, Green Bin->compost, Garbage Bin->landfill, HHW/Electronic Waste/Depot->depot. Oversized, Not Accepted, Yard Waste, Metal and Christmas Tree rows dropped.",
+"items": [
+{
+"text": "aerosol cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "spray paint cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum burner liner",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum pie plate",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum plate",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum roasting pan",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum roasting tray",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum tray",
+"truth_path": "recycling"
+},
+{
+"text": "appliance boxes",
+"truth_path": "recycling"
+},
+{
+"text": "aseptic cartons",
+"truth_path": "recycling"
+},
+{
+"text": "Tetra Pak containers",
+"truth_path": "recycling"
+},
+{
+"text": "baby food glass jar",
+"truth_path": "recycling"
+},
+{
+"text": "beer bottles",
+"truth_path": "recycling"
+},
+{
+"text": "beer cans",
+"truth_path": "recycling"
+},
+{
+"text": "biscuit tin",
+"truth_path": "recycling"
+},
+{
+"text": "cookie tin",
+"truth_path": "recycling"
+},
+{
+"text": "Rubbermaid plastic food containers",
+"truth_path": "recycling"
+},
+{
+"text": "Tupperware",
+"truth_path": "recycling"
+},
+{
+"text": "books",
+"truth_path": "recycling"
+},
+{
+"text": "Bristol boards",
+"truth_path": "recycling"
+},
+{
+"text": "candy metal tins",
+"truth_path": "recycling"
+},
+{
+"text": "mint metal tins",
+"truth_path": "recycling"
+},
+{
+"text": "cardstock",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard boxes (unwaxed)",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard nut cans",
+"truth_path": "recycling"
+},
+{
+"text": "paper takeout burger boxes (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "sales receipts (matte paper)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic CD",
+"truth_path": "recycling"
+},
+{
+"text": "electric toothbrushes (with non-removable batteries)",
+"truth_path": "depot"
+},
+{
+"text": "cereal boxes",
+"truth_path": "recycling"
+},
+{
+"text": "cigarette packages",
+"truth_path": "recycling"
+},
+{
+"text": "cleaning spray bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic food tubs",
+"truth_path": "recycling"
+},
+{
+"text": "plastic clamshell containers",
+"truth_path": "recycling"
+},
+{
+"text": "plastic produce container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bakery container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic berry containers",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cake container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic fruit container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic salad container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic sprout container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic strawberry container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic take out food containers",
+"truth_path": "recycling"
+},
+{
+"text": "plastic tomato container",
+"truth_path": "recycling"
+},
+{
+"text": "plastic dip containers",
+"truth_path": "recycling"
+},
+{
+"text": "plastic hummus containers",
+"truth_path": "recycling"
+},
+{
+"text": "clear plastic recycling bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic coffee cup lid (non-black)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cup lid",
+"truth_path": "recycling"
+},
+{
+"text": "paper coffee cup sleeves",
+"truth_path": "recycling"
+},
+{
+"text": "computer paper",
+"truth_path": "recycling"
+},
+{
+"text": "fax paper",
+"truth_path": "recycling"
+},
+{
+"text": "construction paper",
+"truth_path": "recycling"
+},
+{
+"text": "plastic contact lens case",
+"truth_path": "landfill"
+},
+{
+"text": "cover stock",
+"truth_path": "recycling"
+},
+{
+"text": "cracker boxes",
+"truth_path": "recycling"
+},
+{
+"text": "plastic dry cleaning bags",
+"truth_path": "recycling"
+},
+{
+"text": "polyethylene dry cleaning bags",
+"truth_path": "recycling"
+},
+{
+"text": "paper CD",
+"truth_path": "recycling"
+},
+{
+"text": "foam packaging (from electronics",
+"truth_path": "recycling"
+},
+{
+"text": "projectors (e.g. digital, multimedia, video)",
+"truth_path": "depot"
+},
+{
+"text": "paper file folders",
+"truth_path": "recycling"
+},
+{
+"text": "fish can",
+"truth_path": "recycling"
+},
+{
+"text": "salmon cans",
+"truth_path": "recycling"
+},
+{
+"text": "sardines cans",
+"truth_path": "recycling"
+},
+{
+"text": "foam egg cartons",
+"truth_path": "recycling"
+},
+{
+"text": "polystyrene foam plates",
+"truth_path": "recycling"
+},
+{
+"text": "Styrofoam cups",
+"truth_path": "recycling"
+},
+{
+"text": "foam meat",
+"truth_path": "recycling"
+},
+{
+"text": "foam trays (non-black)",
+"truth_path": "recycling"
+},
+{
+"text": "food cans",
+"truth_path": "recycling"
+},
+{
+"text": "pasta sauce cans",
+"truth_path": "recycling"
+},
+{
+"text": "soup cans",
+"truth_path": "recycling"
+},
+{
+"text": "steel cans",
+"truth_path": "recycling"
+},
+{
+"text": "tomato sauce cans",
+"truth_path": "recycling"
+},
+{
+"text": "frozen juice containers",
+"truth_path": "recycling"
+},
+{
+"text": "gable top containers",
+"truth_path": "recycling"
+},
+{
+"text": "glass bottles",
+"truth_path": "recycling"
+},
+{
+"text": "glass carboy",
+"truth_path": "recycling"
+},
+{
+"text": "glass cooking oil bottles",
+"truth_path": "recycling"
+},
+{
+"text": "glass home brewing bottles",
+"truth_path": "recycling"
+},
+{
+"text": "glass containers",
+"truth_path": "recycling"
+},
+{
+"text": "glass jars",
+"truth_path": "recycling"
+},
+{
+"text": "glass perfume bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "glass vitamin bottles",
+"truth_path": "recycling"
+},
+{
+"text": "glass prescription bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "glass wine making bottles",
+"truth_path": "recycling"
+},
+{
+"text": "glossy paper",
+"truth_path": "recycling"
+},
+{
+"text": "drones with audio",
+"truth_path": "depot"
+},
+{
+"text": "hairspray cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "mousse cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "hardcover books",
+"truth_path": "recycling"
+},
+{
+"text": "index cards",
+"truth_path": "recycling"
+},
+{
+"text": "juice boxes",
+"truth_path": "recycling"
+},
+{
+"text": "juice cartons",
+"truth_path": "recycling"
+},
+{
+"text": "kraft paper",
+"truth_path": "recycling"
+},
+{
+"text": "alcohol bottles",
+"truth_path": "recycling"
+},
+{
+"text": "liquor bottles",
+"truth_path": "recycling"
+},
+{
+"text": "spirit bottles",
+"truth_path": "recycling"
+},
+{
+"text": "Mason jars",
+"truth_path": "recycling"
+},
+{
+"text": "plastic laundry detergent measuring cup",
+"truth_path": "recycling"
+},
+{
+"text": "Mason jar lids",
+"truth_path": "recycling"
+},
+{
+"text": "metal lids (from jar",
+"truth_path": "recycling"
+},
+{
+"text": "metal paint can lids",
+"truth_path": "recycling"
+},
+{
+"text": "empty paint cans (metal)",
+"truth_path": "recycling"
+},
+{
+"text": "milk bags (outer)",
+"truth_path": "recycling"
+},
+{
+"text": "almond milk cartons",
+"truth_path": "recycling"
+},
+{
+"text": "milk cartons",
+"truth_path": "recycling"
+},
+{
+"text": "soy milk cartons",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained fertilizer)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained mulch)",
+"truth_path": "recycling"
+},
+{
+"text": "Nalgene water bottles",
+"truth_path": "recycling"
+},
+{
+"text": "newsprint",
+"truth_path": "recycling"
+},
+{
+"text": "novels",
+"truth_path": "recycling"
+},
+{
+"text": "electric razors",
+"truth_path": "depot"
+},
+{
+"text": "corrugated cardboard (unwaxed)",
+"truth_path": "recycling"
+},
+{
+"text": "packing paper",
+"truth_path": "recycling"
+},
+{
+"text": "paper",
+"truth_path": "recycling"
+},
+{
+"text": "paper gift tags",
+"truth_path": "recycling"
+},
+{
+"text": "paper greeting cards",
+"truth_path": "recycling"
+},
+{
+"text": "paper lottery tickets",
+"truth_path": "recycling"
+},
+{
+"text": "paper post cards",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around paper towels)",
+"truth_path": "recycling"
+},
+{
+"text": "paper bags (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "paper tubes",
+"truth_path": "recycling"
+},
+{
+"text": "paper envelopes",
+"truth_path": "recycling"
+},
+{
+"text": "pasta boxes",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained manure)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained peat moss)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained road salt)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained soil)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained compost)",
+"truth_path": "recycling"
+},
+{
+"text": "PETE #1 containers",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard produce baskets",
+"truth_path": "recycling"
+},
+{
+"text": "phone books",
+"truth_path": "recycling"
+},
+{
+"text": "telephone directory books",
+"truth_path": "recycling"
+},
+{
+"text": "pizza boxes (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (soft and stretchy)",
+"truth_path": "recycling"
+},
+{
+"text": "polyethylene plastic bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic mesh fruit basket",
+"truth_path": "recycling"
+},
+{
+"text": "plastic berry baskets",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bleach bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic carboy",
+"truth_path": "recycling"
+},
+{
+"text": "plastic chocolate trays",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cracker trays",
+"truth_path": "recycling"
+},
+{
+"text": "plastic coin wrapper",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cookie trays",
+"truth_path": "recycling"
+},
+{
+"text": "disposable plastic cups",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cups",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cutlery",
+"truth_path": "recycling"
+},
+{
+"text": "plastic forks",
+"truth_path": "recycling"
+},
+{
+"text": "plastic knife",
+"truth_path": "recycling"
+},
+{
+"text": "plastic spoons",
+"truth_path": "recycling"
+},
+{
+"text": "plastic detergent bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic egg cartons",
+"truth_path": "recycling"
+},
+{
+"text": "plastic envelopes (around greeting cards)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic flower pots",
+"truth_path": "recycling"
+},
+{
+"text": "plastic plant pots",
+"truth_path": "recycling"
+},
+{
+"text": "plastic food jar lids",
+"truth_path": "recycling"
+},
+{
+"text": "plastic food tub lids",
+"truth_path": "recycling"
+},
+{
+"text": "plastic fruit baskets",
+"truth_path": "recycling"
+},
+{
+"text": "plastic cosmetic bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "paper report covers (Duotang)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic hanging baskets",
+"truth_path": "recycling"
+},
+{
+"text": "plastic jugs",
+"truth_path": "recycling"
+},
+{
+"text": "plastic beverage containers",
+"truth_path": "recycling"
+},
+{
+"text": "plastic juice bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic lotion bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic moisturizer bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic mouthwash bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around catalogue)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic flyer bag",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around magazine)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic newspaper bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic perfume bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic spray bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic medication vials (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic pill bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic plant trays",
+"truth_path": "recycling"
+},
+{
+"text": "disposable plastic plates",
+"truth_path": "recycling"
+},
+{
+"text": "plastic plates",
+"truth_path": "recycling"
+},
+{
+"text": "PET bottles",
+"truth_path": "recycling"
+},
+{
+"text": "PETE bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic pop bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic soda bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable barbecue sauce bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable condiment bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable salad dressing bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable soya sauce bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic shampoo bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic mailing",
+"truth_path": "recycling"
+},
+{
+"text": "plastic soap bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable food bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable ketchup bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable mayonnaise bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic squeezable mustard bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic sunscreen bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic medicine bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic prescription bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic vitamin bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic drink bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic reusable water bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic water bottles",
+"truth_path": "recycling"
+},
+{
+"text": "extruded polystyrene (foam insulation)",
+"truth_path": "depot"
+},
+{
+"text": "foam clamshell",
+"truth_path": "recycling"
+},
+{
+"text": "block",
+"truth_path": "recycling"
+},
+{
+"text": "Styrofoam packaging (used to protect",
+"truth_path": "recycling"
+},
+{
+"text": "polystyrene foam food packaging",
+"truth_path": "recycling"
+},
+{
+"text": "Styrofoam clamshell",
+"truth_path": "recycling"
+},
+{
+"text": "paper hanging file folders",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum can",
+"truth_path": "recycling"
+},
+{
+"text": "beverage can",
+"truth_path": "recycling"
+},
+{
+"text": "pop can",
+"truth_path": "recycling"
+},
+{
+"text": "soda can",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around pop cans)",
+"truth_path": "recycling"
+},
+{
+"text": "paper Post-it notes",
+"truth_path": "recycling"
+},
+{
+"text": "paper sticky notes",
+"truth_path": "recycling"
+},
+{
+"text": "poster boards",
+"truth_path": "recycling"
+},
+{
+"text": "Pringles cans",
+"truth_path": "recycling"
+},
+{
+"text": "printed paper",
+"truth_path": "recycling"
+},
+{
+"text": "paper potato bags",
+"truth_path": "recycling"
+},
+{
+"text": "shaving cream",
+"truth_path": "recycling"
+},
+{
+"text": "flashlights (with non-removable batteries)",
+"truth_path": "depot"
+},
+{
+"text": "shoe boxes",
+"truth_path": "recycling"
+},
+{
+"text": "paperback books",
+"truth_path": "recycling"
+},
+{
+"text": "soft cover books",
+"truth_path": "recycling"
+},
+{
+"text": "soup cartons",
+"truth_path": "recycling"
+},
+{
+"text": "sour cream tubs",
+"truth_path": "recycling"
+},
+{
+"text": "foam cups",
+"truth_path": "recycling"
+},
+{
+"text": "expanded polystyrene (EPS) foam packaging",
+"truth_path": "recycling"
+},
+{
+"text": "rigid polystyrene cups",
+"truth_path": "recycling"
+},
+{
+"text": "rollerblades",
+"truth_path": "landfill"
+},
+{
+"text": "takeout foam coffee cups",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around feminine hygiene products)",
+"truth_path": "recycling"
+},
+{
+"text": "molded plastic packaging",
+"truth_path": "recycling"
+},
+{
+"text": "thermoform packaging",
+"truth_path": "recycling"
+},
+{
+"text": "Kleenex boxes",
+"truth_path": "recycling"
+},
+{
+"text": "tissue boxes",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around napkins)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around toilet paper)",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard rolls (from toilet paper, paper towels)",
+"truth_path": "recycling"
+},
+{
+"text": "toilet paper tubes",
+"truth_path": "recycling"
+},
+{
+"text": "tuna cans",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard (unwaxed)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around pop bottles)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around water bottles)",
+"truth_path": "recycling"
+},
+{
+"text": "antifreeze container",
+"truth_path": "depot"
+},
+{
+"text": "windshield washer fluid bottle (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "wine bottles",
+"truth_path": "recycling"
+},
+{
+"text": "fine paper",
+"truth_path": "recycling"
+},
+{
+"text": "lined paper",
+"truth_path": "recycling"
+},
+{
+"text": "writing paper",
+"truth_path": "recycling"
+},
+{
+"text": "card stock",
+"truth_path": "recycling"
+},
+{
+"text": "plastic overwrap (around diapers)",
+"truth_path": "recycling"
+},
+{
+"text": "Ferrero Rocher plastic containers",
+"truth_path": "recycling"
+},
+{
+"text": "hard plastic meat trays",
+"truth_path": "recycling"
+},
+{
+"text": "paper business cards",
+"truth_path": "recycling"
+},
+{
+"text": "pasteboards",
+"truth_path": "recycling"
+},
+{
+"text": "PETE 1 packaging",
+"truth_path": "recycling"
+},
+{
+"text": "plastic handles on cardboard produce baskets",
+"truth_path": "recycling"
+},
+{
+"text": "polycarbonate food containers",
+"truth_path": "recycling"
+},
+{
+"text": "posters (unlaminated)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained sand)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bags (contained triple mix)",
+"truth_path": "recycling"
+},
+{
+"text": "boxboard",
+"truth_path": "recycling"
+},
+{
+"text": "coffee cans",
+"truth_path": "recycling"
+},
+{
+"text": "HDPE bottle",
+"truth_path": "recycling"
+},
+{
+"text": "plastic knives",
+"truth_path": "recycling"
+},
+{
+"text": "wine cartons",
+"truth_path": "recycling"
+},
+{
+"text": "aluminum bottles",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard cans",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard coffee cans",
+"truth_path": "recycling"
+},
+{
+"text": "cottage cheese tubs",
+"truth_path": "recycling"
+},
+{
+"text": "glass medication bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "margarine tubs",
+"truth_path": "recycling"
+},
+{
+"text": "metal baby bottles",
+"truth_path": "recycling"
+},
+{
+"text": "metal reusable bottles",
+"truth_path": "recycling"
+},
+{
+"text": "metal cooking oil containers",
+"truth_path": "recycling"
+},
+{
+"text": "metal mugs (without any plastic)",
+"truth_path": "recycling"
+},
+{
+"text": "metal water bottles",
+"truth_path": "recycling"
+},
+{
+"text": "Pillsbury dough cans",
+"truth_path": "recycling"
+},
+{
+"text": "plastic baby bottles",
+"truth_path": "recycling"
+},
+{
+"text": "plastic ice cream tubs",
+"truth_path": "recycling"
+},
+{
+"text": "plastic jars",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard potato chips containers",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard powdered drink mix cans",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard refrigerated dough containers",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve butter plastic containers",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve creamer plastic containers",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve fruit cups",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve jam plastic containers",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve milk plastic containers",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve peanut butter plastic containers",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve pudding cups",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve yogurt cups",
+"truth_path": "recycling"
+},
+{
+"text": "spiral cardboard cans",
+"truth_path": "recycling"
+},
+{
+"text": "stainless steel bottles",
+"truth_path": "recycling"
+},
+{
+"text": "yogurt tubs",
+"truth_path": "recycling"
+},
+{
+"text": "brown kraft paper bags (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "molded paper berry",
+"truth_path": "compost"
+},
+{
+"text": "paper egg cartons",
+"truth_path": "recycling"
+},
+{
+"text": "paper take-out coffee trays",
+"truth_path": "recycling"
+},
+{
+"text": "used cooking oil",
+"truth_path": "compost"
+},
+{
+"text": "catalogues",
+"truth_path": "recycling"
+},
+{
+"text": "flyers",
+"truth_path": "recycling"
+},
+{
+"text": "junk mail",
+"truth_path": "recycling"
+},
+{
+"text": "magazines",
+"truth_path": "recycling"
+},
+{
+"text": "newspapers",
+"truth_path": "recycling"
+},
+{
+"text": "non-addressed mail",
+"truth_path": "recycling"
+},
+{
+"text": "calendars (paper only)",
+"truth_path": "recycling"
+},
+{
+"text": "daytimers (paper only)",
+"truth_path": "recycling"
+},
+{
+"text": "diary (paper only)",
+"truth_path": "recycling"
+},
+{
+"text": "gift wrapping paper (non-metallic)",
+"truth_path": "recycling"
+},
+{
+"text": "manual",
+"truth_path": "recycling"
+},
+{
+"text": "notebooks",
+"truth_path": "recycling"
+},
+{
+"text": "paper envelopes with plastic windows",
+"truth_path": "recycling"
+},
+{
+"text": "paper gift bags",
+"truth_path": "recycling"
+},
+{
+"text": "paper gift boxes",
+"truth_path": "recycling"
+},
+{
+"text": "spiral bound books",
+"truth_path": "recycling"
+},
+{
+"text": "wrapping paper (tissue)",
+"truth_path": "recycling"
+},
+{
+"text": "workbooks",
+"truth_path": "recycling"
+},
+{
+"text": "paper sugar bags",
+"truth_path": "recycling"
+},
+{
+"text": "frozen vegetable bags (soft & stretchy)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bread bags (non-foil)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bulk food bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic grocery bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic produce bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic retail bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic sandwich bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic shopping bags",
+"truth_path": "recycling"
+},
+{
+"text": "polyethylene bags",
+"truth_path": "recycling"
+},
+{
+"text": "reclosable plastic bags (not stand-up pouch type)",
+"truth_path": "recycling"
+},
+{
+"text": "resealable plastic bags (not stand-up pouch type)",
+"truth_path": "recycling"
+},
+{
+"text": "Ziploc bags",
+"truth_path": "recycling"
+},
+{
+"text": "Ziploc freezer bags",
+"truth_path": "recycling"
+},
+{
+"text": "Ziploc sandwich bags",
+"truth_path": "recycling"
+},
+{
+"text": "plastic buckets",
+"truth_path": "recycling"
+},
+{
+"text": "plastic pails (<20 L)",
+"truth_path": "recycling"
+},
+{
+"text": "shredded confidential documents",
+"truth_path": "recycling"
+},
+{
+"text": "shredded paper",
+"truth_path": "recycling"
+},
+{
+"text": "paper straw (with wax",
+"truth_path": "landfill"
+},
+{
+"text": "tea light holders (aluminum or other material))",
+"truth_path": "landfill"
+},
+{
+"text": "15 litre water cooler bottle",
+"truth_path": "recycling"
+},
+{
+"text": "18 litre water cooler bottle",
+"truth_path": "recycling"
+},
+{
+"text": "5 gallon water cooler bottle",
+"truth_path": "recycling"
+},
+{
+"text": "8 litre water cooler bottle",
+"truth_path": "recycling"
+},
+{
+"text": "laundry detergent boxes (unwaxed)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic water cooler bottle",
+"truth_path": "recycling"
+},
+{
+"text": "plastic water cooler jug",
+"truth_path": "recycling"
+},
+{
+"text": "hand sanitizer containers (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard tubes",
+"truth_path": "recycling"
+},
+{
+"text": "Chinet paper plates",
+"truth_path": "recycling"
+},
+{
+"text": "security cameras",
+"truth_path": "depot"
+},
+{
+"text": "paper plates (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "flea collar",
+"truth_path": "depot"
+},
+{
+"text": "musical",
+"truth_path": "depot"
+},
+{
+"text": "whipped",
+"truth_path": "recycling"
+},
+{
+"text": "paper takeout fries boxes (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "paper takeout containers (unsoiled)",
+"truth_path": "recycling"
+},
+{
+"text": "frozen fruit bags (soft & stretchy)",
+"truth_path": "recycling"
+},
+{
+"text": "milk bags (inner)",
+"truth_path": "recycling"
+},
+{
+"text": "broken glass jars",
+"truth_path": "recycling"
+},
+{
+"text": "broken glass bottles",
+"truth_path": "recycling"
+},
+{
+"text": "detergent boxes (unwaxed)",
+"truth_path": "recycling"
+},
+{
+"text": "dish detergent boxes (unwaxed)",
+"truth_path": "recycling"
+},
+{
+"text": "cookie boxes",
+"truth_path": "recycling"
+},
+{
+"text": "doors",
+"truth_path": "depot"
+},
+{
+"text": "wooden doors",
+"truth_path": "depot"
+},
+{
+"text": "closet doors",
+"truth_path": "depot"
+},
+{
+"text": "wooden garage doors",
+"truth_path": "depot"
+},
+{
+"text": "folding wooden door",
+"truth_path": "depot"
+},
+{
+"text": "metal doors",
+"truth_path": "depot"
+},
+{
+"text": "aluminum doors",
+"truth_path": "depot"
+},
+{
+"text": "metal garage doors",
+"truth_path": "depot"
+},
+{
+"text": "screen door",
+"truth_path": "depot"
+},
+{
+"text": "patio doors",
+"truth_path": "depot"
+},
+{
+"text": "glass door",
+"truth_path": "depot"
+},
+{
+"text": "shower doors",
+"truth_path": "depot"
+},
+{
+"text": "window frames",
+"truth_path": "depot"
+},
+{
+"text": "window glass (intact)",
+"truth_path": "depot"
+},
+{
+"text": "window shutters",
+"truth_path": "depot"
+},
+{
+"text": "wood flooring",
+"truth_path": "depot"
+},
+{
+"text": "parquet flooring",
+"truth_path": "depot"
+},
+{
+"text": "tiles",
+"truth_path": "depot"
+},
+{
+"text": "ceramic tiles",
+"truth_path": "depot"
+},
+{
+"text": "porcelain tiles",
+"truth_path": "depot"
+},
+{
+"text": "slate tiles",
+"truth_path": "depot"
+},
+{
+"text": "floor tiles",
+"truth_path": "depot"
+},
+{
+"text": "rice cookers",
+"truth_path": "depot"
+},
+{
+"text": "bathtub",
+"truth_path": "depot"
+},
+{
+"text": "yoga mats",
+"truth_path": "landfill"
+},
+{
+"text": "construction waste",
+"truth_path": "depot"
+},
+{
+"text": "banana",
+"truth_path": "compost"
+},
+{
+"text": "shower (dismantled)",
+"truth_path": "depot"
+},
+{
+"text": "fiberglass shower stall",
+"truth_path": "depot"
+},
+{
+"text": "shower insert",
+"truth_path": "depot"
+},
+{
+"text": "metal shower enclosure",
+"truth_path": "depot"
+},
+{
+"text": "shower walls",
+"truth_path": "depot"
+},
+{
+"text": "jacuzzi",
+"truth_path": "depot"
+},
+{
+"text": "vanity (non-metal)",
+"truth_path": "depot"
+},
+{
+"text": "counter top",
+"truth_path": "depot"
+},
+{
+"text": "countertop",
+"truth_path": "depot"
+},
+{
+"text": "kitchen cabinet",
+"truth_path": "depot"
+},
+{
+"text": "kitchen cupboards",
+"truth_path": "depot"
+},
+{
+"text": "lumber",
+"truth_path": "depot"
+},
+{
+"text": "wood",
+"truth_path": "depot"
+},
+{
+"text": "skids",
+"truth_path": "depot"
+},
+{
+"text": "pressure treated wood",
+"truth_path": "depot"
+},
+{
+"text": "ceiling tiles",
+"truth_path": "depot"
+},
+{
+"text": "wood panelling",
+"truth_path": "depot"
+},
+{
+"text": "plywood",
+"truth_path": "depot"
+},
+{
+"text": "fencing",
+"truth_path": "depot"
+},
+{
+"text": "baseboards",
+"truth_path": "depot"
+},
+{
+"text": "quarter rounds",
+"truth_path": "depot"
+},
+{
+"text": "plastic baseboard",
+"truth_path": "depot"
+},
+{
+"text": "particle board",
+"truth_path": "depot"
+},
+{
+"text": "particleboard",
+"truth_path": "depot"
+},
+{
+"text": "chipboard",
+"truth_path": "depot"
+},
+{
+"text": "Masonite",
+"truth_path": "depot"
+},
+{
+"text": "aluminum siding",
+"truth_path": "depot"
+},
+{
+"text": "vinyl siding",
+"truth_path": "depot"
+},
+{
+"text": "shingles",
+"truth_path": "depot"
+},
+{
+"text": "roof shingles",
+"truth_path": "depot"
+},
+{
+"text": "saw dust",
+"truth_path": "depot"
+},
+{
+"text": "sawdust",
+"truth_path": "depot"
+},
+{
+"text": "gazebo",
+"truth_path": "depot"
+},
+{
+"text": "awning",
+"truth_path": "depot"
+},
+{
+"text": "garage door opener motor",
+"truth_path": "depot"
+},
+{
+"text": "garage door rails",
+"truth_path": "depot"
+},
+{
+"text": "handheld point-of-sale (POS) terminals",
+"truth_path": "depot"
+},
+{
+"text": "fiberglass",
+"truth_path": "depot"
+},
+{
+"text": "pink fibre glass",
+"truth_path": "depot"
+},
+{
+"text": "ductile foam sheets",
+"truth_path": "depot"
+},
+{
+"text": "polystyrene rigid insulation",
+"truth_path": "depot"
+},
+{
+"text": "Styrofoam insulation",
+"truth_path": "depot"
+},
+{
+"text": "eavestrough",
+"truth_path": "depot"
+},
+{
+"text": "downspout",
+"truth_path": "depot"
+},
+{
+"text": "drywall",
+"truth_path": "depot"
+},
+{
+"text": "gyp rock",
+"truth_path": "depot"
+},
+{
+"text": "gyprock",
+"truth_path": "depot"
+},
+{
+"text": "plaster",
+"truth_path": "depot"
+},
+{
+"text": "car seat",
+"truth_path": "depot"
+},
+{
+"text": "x-ray plate",
+"truth_path": "depot"
+},
+{
+"text": "pool tarp",
+"truth_path": "depot"
+},
+{
+"text": "pool cover",
+"truth_path": "depot"
+},
+{
+"text": "pool liner",
+"truth_path": "depot"
+},
+{
+"text": "vinyl pool liner",
+"truth_path": "depot"
+},
+{
+"text": "hot tub cover",
+"truth_path": "depot"
+},
+{
+"text": "pool blanket",
+"truth_path": "depot"
+},
+{
+"text": "windsurf board",
+"truth_path": "depot"
+},
+{
+"text": "computer charging cables",
+"truth_path": "depot"
+},
+{
+"text": "hard hats",
+"truth_path": "landfill"
+},
+{
+"text": "menstrual pad (fabric, reusable)",
+"truth_path": "landfill"
+},
+{
+"text": "railroad ties",
+"truth_path": "depot"
+},
+{
+"text": "tires (passenger vehicle tires)",
+"truth_path": "depot"
+},
+{
+"text": "passenger vehicle tires",
+"truth_path": "depot"
+},
+{
+"text": "carton pull tabs",
+"truth_path": "landfill"
+},
+{
+"text": "small truck tires",
+"truth_path": "depot"
+},
+{
+"text": "used cooking oil",
+"truth_path": "depot"
+},
+{
+"text": "deep fryer oil",
+"truth_path": "depot"
+},
+{
+"text": "TV remote controls",
+"truth_path": "depot"
+},
+{
+"text": "hot tubs",
+"truth_path": "depot"
+},
+{
+"text": "telephone answering machines",
+"truth_path": "depot"
+},
+{
+"text": "Blu-ray players",
+"truth_path": "depot"
+},
+{
+"text": "cameras (analog",
+"truth_path": "depot"
+},
+{
+"text": "audio",
+"truth_path": "depot"
+},
+{
+"text": "baby monitors",
+"truth_path": "depot"
+},
+{
+"text": "cell phones",
+"truth_path": "depot"
+},
+{
+"text": "cell phone cases",
+"truth_path": "landfill"
+},
+{
+"text": "handheld video game systems",
+"truth_path": "depot"
+},
+{
+"text": "karaoke machines",
+"truth_path": "depot"
+},
+{
+"text": "smartphones",
+"truth_path": "depot"
+},
+{
+"text": "CD (Compact Disc) players",
+"truth_path": "depot"
+},
+{
+"text": "Bluetooth adapters",
+"truth_path": "depot"
+},
+{
+"text": "computers (desktop",
+"truth_path": "depot"
+},
+{
+"text": "digital media (e.g. MP3) players",
+"truth_path": "depot"
+},
+{
+"text": "electronic metronomes",
+"truth_path": "depot"
+},
+{
+"text": "desktop",
+"truth_path": "depot"
+},
+{
+"text": "microphones (wired",
+"truth_path": "depot"
+},
+{
+"text": "computer speakers",
+"truth_path": "depot"
+},
+{
+"text": "computer accessories",
+"truth_path": "depot"
+},
+{
+"text": "computer keyboards",
+"truth_path": "depot"
+},
+{
+"text": "computer mouse",
+"truth_path": "depot"
+},
+{
+"text": "speakers",
+"truth_path": "depot"
+},
+{
+"text": "disk drives (internal",
+"truth_path": "depot"
+},
+{
+"text": "e-book readers",
+"truth_path": "depot"
+},
+{
+"text": "ethernet cables",
+"truth_path": "depot"
+},
+{
+"text": "Kindle",
+"truth_path": "depot"
+},
+{
+"text": "Kobo",
+"truth_path": "depot"
+},
+{
+"text": "electrical power bars",
+"truth_path": "landfill"
+},
+{
+"text": "personal video recorders (PVR)",
+"truth_path": "depot"
+},
+{
+"text": "audio equalizers",
+"truth_path": "depot"
+},
+{
+"text": "fax",
+"truth_path": "depot"
+},
+{
+"text": "electric",
+"truth_path": "depot"
+},
+{
+"text": "electronic keyboards",
+"truth_path": "depot"
+},
+{
+"text": "computer notebooks",
+"truth_path": "depot"
+},
+{
+"text": "floor polish",
+"truth_path": "depot"
+},
+{
+"text": "computer internal parts",
+"truth_path": "depot"
+},
+{
+"text": "laptops",
+"truth_path": "depot"
+},
+{
+"text": "label",
+"truth_path": "depot"
+},
+{
+"text": "hands-free accessories",
+"truth_path": "depot"
+},
+{
+"text": "modems",
+"truth_path": "depot"
+},
+{
+"text": "digital video recorders (DVR)",
+"truth_path": "depot"
+},
+{
+"text": "computer monitors (CRT, LED, LCD etc.)",
+"truth_path": "depot"
+},
+{
+"text": "pagers",
+"truth_path": "depot"
+},
+{
+"text": "musical instruments with built-in electronics",
+"truth_path": "depot"
+},
+{
+"text": "Personal Digital Assistant (PDA)",
+"truth_path": "depot"
+},
+{
+"text": "digital photo frames",
+"truth_path": "depot"
+},
+{
+"text": "photocopiers",
+"truth_path": "depot"
+},
+{
+"text": "Xerox copiers",
+"truth_path": "depot"
+},
+{
+"text": "pedal boards",
+"truth_path": "depot"
+},
+{
+"text": "preamplifiers",
+"truth_path": "depot"
+},
+{
+"text": "printers",
+"truth_path": "depot"
+},
+{
+"text": "radios",
+"truth_path": "depot"
+},
+{
+"text": "amplifiers",
+"truth_path": "depot"
+},
+{
+"text": "receivers",
+"truth_path": "depot"
+},
+{
+"text": "electronic tuners",
+"truth_path": "depot"
+},
+{
+"text": "stereos",
+"truth_path": "depot"
+},
+{
+"text": "smart glasses",
+"truth_path": "depot"
+},
+{
+"text": "small satellite dishes",
+"truth_path": "depot"
+},
+{
+"text": "phones",
+"truth_path": "depot"
+},
+{
+"text": "telephones",
+"truth_path": "depot"
+},
+{
+"text": "turntables",
+"truth_path": "depot"
+},
+{
+"text": "televisions",
+"truth_path": "depot"
+},
+{
+"text": "tablets",
+"truth_path": "depot"
+},
+{
+"text": "synthesizers",
+"truth_path": "depot"
+},
+{
+"text": "electronic typewriters",
+"truth_path": "depot"
+},
+{
+"text": "DVD (Digital Versatile Disc) players",
+"truth_path": "depot"
+},
+{
+"text": "digital visualizers",
+"truth_path": "depot"
+},
+{
+"text": "VCR (Video Cassette Recorder) players",
+"truth_path": "depot"
+},
+{
+"text": "video cameras",
+"truth_path": "depot"
+},
+{
+"text": "adding machine (with battery and",
+"truth_path": "depot"
+},
+{
+"text": "hard drives",
+"truth_path": "depot"
+},
+{
+"text": "Walkmans",
+"truth_path": "depot"
+},
+{
+"text": "ash (cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "briquette (cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "drinking glass (broken)",
+"truth_path": "landfill"
+},
+{
+"text": "broken plate",
+"truth_path": "landfill"
+},
+{
+"text": "broken window glass",
+"truth_path": "landfill"
+},
+{
+"text": "broken wine glass",
+"truth_path": "landfill"
+},
+{
+"text": "cardboard barrel",
+"truth_path": "landfill"
+},
+{
+"text": "broken ceramic dish",
+"truth_path": "landfill"
+},
+{
+"text": "Christmas bulbs",
+"truth_path": "landfill"
+},
+{
+"text": "dead chipmunk",
+"truth_path": "landfill"
+},
+{
+"text": "cigarette (extinguished and cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "cigarette butt (extinguished and cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "coffee",
+"truth_path": "landfill"
+},
+{
+"text": "headsets (wired",
+"truth_path": "depot"
+},
+{
+"text": "condoms",
+"truth_path": "landfill"
+},
+{
+"text": "Durex condoms",
+"truth_path": "landfill"
+},
+{
+"text": "smart watches",
+"truth_path": "depot"
+},
+{
+"text": "sound mixers",
+"truth_path": "depot"
+},
+{
+"text": "Trojan condoms",
+"truth_path": "landfill"
+},
+{
+"text": "dental floss boxes",
+"truth_path": "landfill"
+},
+{
+"text": "digital",
+"truth_path": "landfill"
+},
+{
+"text": "paint remover",
+"truth_path": "depot"
+},
+{
+"text": "moth balls",
+"truth_path": "depot"
+},
+{
+"text": "BBQ ashes (cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "charcoal (cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "fireplace ashes (cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic sticky",
+"truth_path": "landfill"
+},
+{
+"text": "fireworks (used",
+"truth_path": "landfill"
+},
+{
+"text": "plants (artificial)",
+"truth_path": "landfill"
+},
+{
+"text": "flowers (artificial)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic plant",
+"truth_path": "landfill"
+},
+{
+"text": "silk flowers",
+"truth_path": "landfill"
+},
+{
+"text": "silk plants",
+"truth_path": "landfill"
+},
+{
+"text": "disposable gloves",
+"truth_path": "landfill"
+},
+{
+"text": "latex gloves",
+"truth_path": "landfill"
+},
+{
+"text": "rubber gloves",
+"truth_path": "landfill"
+},
+{
+"text": "Bic lighter (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "lighter (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic mattress bags",
+"truth_path": "landfill"
+},
+{
+"text": "small mirror",
+"truth_path": "landfill"
+},
+{
+"text": "broken mirror",
+"truth_path": "landfill"
+},
+{
+"text": "plastic kitty",
+"truth_path": "landfill"
+},
+{
+"text": "plastic kitty",
+"truth_path": "landfill"
+},
+{
+"text": "roofing tar cans (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "roofing tar metal pails (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "shower curtains",
+"truth_path": "landfill"
+},
+{
+"text": "shower liner",
+"truth_path": "landfill"
+},
+{
+"text": "sparklers (used",
+"truth_path": "landfill"
+},
+{
+"text": "holiday lights",
+"truth_path": "landfill"
+},
+{
+"text": "portable digital player docking stations",
+"truth_path": "depot"
+},
+{
+"text": "string lights",
+"truth_path": "landfill"
+},
+{
+"text": "tobacco",
+"truth_path": "landfill"
+},
+{
+"text": "Zippo lighter (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "12-pack plastic rings",
+"truth_path": "landfill"
+},
+{
+"text": "6-pack plastic rings",
+"truth_path": "landfill"
+},
+{
+"text": "ABS pipe",
+"truth_path": "landfill"
+},
+{
+"text": "Acrylite",
+"truth_path": "landfill"
+},
+{
+"text": "air filter",
+"truth_path": "landfill"
+},
+{
+"text": "alarm clock",
+"truth_path": "landfill"
+},
+{
+"text": "aluminum foil",
+"truth_path": "landfill"
+},
+{
+"text": "animal hair",
+"truth_path": "landfill"
+},
+{
+"text": "ant trap (used)",
+"truth_path": "landfill"
+},
+{
+"text": "antiperspirant",
+"truth_path": "landfill"
+},
+{
+"text": "anti-static sheets",
+"truth_path": "landfill"
+},
+{
+"text": "aquarium sand",
+"truth_path": "landfill"
+},
+{
+"text": "audio cassette tapes",
+"truth_path": "landfill"
+},
+{
+"text": "baby powder",
+"truth_path": "landfill"
+},
+{
+"text": "baby wipes",
+"truth_path": "landfill"
+},
+{
+"text": "balloons",
+"truth_path": "landfill"
+},
+{
+"text": "bamboo cutlery",
+"truth_path": "landfill"
+},
+{
+"text": "bamboo cup",
+"truth_path": "landfill"
+},
+{
+"text": "bathroom scale",
+"truth_path": "landfill"
+},
+{
+"text": "battery charger",
+"truth_path": "landfill"
+},
+{
+"text": "BBQ skewers",
+"truth_path": "landfill"
+},
+{
+"text": "beer bottle caps",
+"truth_path": "landfill"
+},
+{
+"text": "beer caps",
+"truth_path": "landfill"
+},
+{
+"text": "Betamax",
+"truth_path": "landfill"
+},
+{
+"text": "electric guitars",
+"truth_path": "depot"
+},
+{
+"text": "beverage pouch",
+"truth_path": "landfill"
+},
+{
+"text": "bicycle inner tube",
+"truth_path": "landfill"
+},
+{
+"text": "bike tires",
+"truth_path": "landfill"
+},
+{
+"text": "biodegradable plastic",
+"truth_path": "landfill"
+},
+{
+"text": "bird cage",
+"truth_path": "landfill"
+},
+{
+"text": "black plastic bags",
+"truth_path": "landfill"
+},
+{
+"text": "black plastics",
+"truth_path": "landfill"
+},
+{
+"text": "blister packaging (contained gum and lozenges)",
+"truth_path": "landfill"
+},
+{
+"text": "blueprint",
+"truth_path": "landfill"
+},
+{
+"text": "blueprint paper",
+"truth_path": "landfill"
+},
+{
+"text": "Bounce dryer sheets",
+"truth_path": "landfill"
+},
+{
+"text": "bows",
+"truth_path": "landfill"
+},
+{
+"text": "bread bag tag",
+"truth_path": "landfill"
+},
+{
+"text": "Brita filter",
+"truth_path": "landfill"
+},
+{
+"text": "bubble envelope",
+"truth_path": "landfill"
+},
+{
+"text": "bubble wrap",
+"truth_path": "landfill"
+},
+{
+"text": "bubbled plastic packaging",
+"truth_path": "landfill"
+},
+{
+"text": "bubblewrap",
+"truth_path": "landfill"
+},
+{
+"text": "burlap",
+"truth_path": "landfill"
+},
+{
+"text": "burlap bag",
+"truth_path": "landfill"
+},
+{
+"text": "butcher paper (for wrapping meat)",
+"truth_path": "landfill"
+},
+{
+"text": "butter wrapper",
+"truth_path": "landfill"
+},
+{
+"text": "calculators (with battery and",
+"truth_path": "depot"
+},
+{
+"text": "camera lens",
+"truth_path": "landfill"
+},
+{
+"text": "candle wax",
+"truth_path": "landfill"
+},
+{
+"text": "candy wrappers",
+"truth_path": "landfill"
+},
+{
+"text": "Capri Sun pouch",
+"truth_path": "landfill"
+},
+{
+"text": "carbon monoxide alarms",
+"truth_path": "landfill"
+},
+{
+"text": "carbon paper",
+"truth_path": "landfill"
+},
+{
+"text": "carbon tissue",
+"truth_path": "landfill"
+},
+{
+"text": "carbon water filter",
+"truth_path": "landfill"
+},
+{
+"text": "carbonic paper",
+"truth_path": "landfill"
+},
+{
+"text": "card deck",
+"truth_path": "landfill"
+},
+{
+"text": "caulking tube (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "cellophane",
+"truth_path": "landfill"
+},
+{
+"text": "chain",
+"truth_path": "landfill"
+},
+{
+"text": "chalk",
+"truth_path": "landfill"
+},
+{
+"text": "cheese slice wrapper",
+"truth_path": "landfill"
+},
+{
+"text": "cheese wrap",
+"truth_path": "landfill"
+},
+{
+"text": "chewing gum",
+"truth_path": "landfill"
+},
+{
+"text": "chocolate box pad",
+"truth_path": "landfill"
+},
+{
+"text": "chocolate wrappers",
+"truth_path": "landfill"
+},
+{
+"text": "chopsticks",
+"truth_path": "landfill"
+},
+{
+"text": "citronella candle",
+"truth_path": "landfill"
+},
+{
+"text": "clay flower pot",
+"truth_path": "landfill"
+},
+{
+"text": "clay planter",
+"truth_path": "landfill"
+},
+{
+"text": "cleaning pads",
+"truth_path": "landfill"
+},
+{
+"text": "cleansing sheets",
+"truth_path": "landfill"
+},
+{
+"text": "mesh bag (contained clementines)",
+"truth_path": "landfill"
+},
+{
+"text": "wooden crate (contained clementines)",
+"truth_path": "landfill"
+},
+{
+"text": "Cling wrap",
+"truth_path": "landfill"
+},
+{
+"text": "clock",
+"truth_path": "landfill"
+},
+{
+"text": "clock radios",
+"truth_path": "depot"
+},
+{
+"text": "thermostat",
+"truth_path": "landfill"
+},
+{
+"text": "clothes hangers",
+"truth_path": "landfill"
+},
+{
+"text": "coat hangers",
+"truth_path": "landfill"
+},
+{
+"text": "coaxial cable",
+"truth_path": "depot"
+},
+{
+"text": "coffee bag (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "programmable thermostat",
+"truth_path": "landfill"
+},
+{
+"text": "plastic coffee cup lid (black)",
+"truth_path": "landfill"
+},
+{
+"text": "coffee pods",
+"truth_path": "landfill"
+},
+{
+"text": "clothes iron",
+"truth_path": "landfill"
+},
+{
+"text": "vase (broken)",
+"truth_path": "landfill"
+},
+{
+"text": "compostable coffee cups",
+"truth_path": "landfill"
+},
+{
+"text": "compostable cutlery",
+"truth_path": "landfill"
+},
+{
+"text": "compostable plastic",
+"truth_path": "landfill"
+},
+{
+"text": "computer discs",
+"truth_path": "landfill"
+},
+{
+"text": "cookie bag",
+"truth_path": "landfill"
+},
+{
+"text": "cord",
+"truth_path": "landfill"
+},
+{
+"text": "cosmetic pad",
+"truth_path": "landfill"
+},
+{
+"text": "cotton ball",
+"truth_path": "landfill"
+},
+{
+"text": "cotton buds",
+"truth_path": "landfill"
+},
+{
+"text": "fabric reusable bags (cloth, cotton, nylon, polyester etc.)",
+"truth_path": "landfill"
+},
+{
+"text": "cotton swab",
+"truth_path": "landfill"
+},
+{
+"text": "cotton-tipped swab",
+"truth_path": "landfill"
+},
+{
+"text": "credit card",
+"truth_path": "landfill"
+},
+{
+"text": "crystal kitty",
+"truth_path": "landfill"
+},
+{
+"text": "debit card",
+"truth_path": "landfill"
+},
+{
+"text": "deck of playing cards",
+"truth_path": "landfill"
+},
+{
+"text": "dental floss",
+"truth_path": "landfill"
+},
+{
+"text": "dentures",
+"truth_path": "landfill"
+},
+{
+"text": "deodorant",
+"truth_path": "landfill"
+},
+{
+"text": "detergent box (waxed)",
+"truth_path": "landfill"
+},
+{
+"text": "diabetic test strips",
+"truth_path": "landfill"
+},
+{
+"text": "diaper wipes",
+"truth_path": "landfill"
+},
+{
+"text": "dish detergent box (waxed)",
+"truth_path": "landfill"
+},
+{
+"text": "disposable cleaning sheet",
+"truth_path": "landfill"
+},
+{
+"text": "disposable coffee cup",
+"truth_path": "landfill"
+},
+{
+"text": "disposable hot beverage cup",
+"truth_path": "landfill"
+},
+{
+"text": "disposable mop sheet",
+"truth_path": "landfill"
+},
+{
+"text": "disposable razor",
+"truth_path": "landfill"
+},
+{
+"text": "Dixie cup",
+"truth_path": "landfill"
+},
+{
+"text": "dog hair",
+"truth_path": "landfill"
+},
+{
+"text": "dog strangling vine",
+"truth_path": "landfill"
+},
+{
+"text": "doll",
+"truth_path": "landfill"
+},
+{
+"text": "Downy dryer sheets",
+"truth_path": "landfill"
+},
+{
+"text": "drop cloth",
+"truth_path": "landfill"
+},
+{
+"text": "drop sheet",
+"truth_path": "landfill"
+},
+{
+"text": "dryer lint",
+"truth_path": "landfill"
+},
+{
+"text": "dryer sheets",
+"truth_path": "landfill"
+},
+{
+"text": "drywall compound (dried)",
+"truth_path": "landfill"
+},
+{
+"text": "duct tape",
+"truth_path": "landfill"
+},
+{
+"text": "duster",
+"truth_path": "landfill"
+},
+{
+"text": "DVDs",
+"truth_path": "landfill"
+},
+{
+"text": "ear cleaner",
+"truth_path": "landfill"
+},
+{
+"text": "ear plugs",
+"truth_path": "landfill"
+},
+{
+"text": "ear swab",
+"truth_path": "landfill"
+},
+{
+"text": "elastic band",
+"truth_path": "landfill"
+},
+{
+"text": "electric heating pad",
+"truth_path": "landfill"
+},
+{
+"text": "electric stove burner",
+"truth_path": "landfill"
+},
+{
+"text": "electrical tape",
+"truth_path": "landfill"
+},
+{
+"text": "electrical wire",
+"truth_path": "landfill"
+},
+{
+"text": "electronic cables",
+"truth_path": "depot"
+},
+{
+"text": "stove top element",
+"truth_path": "landfill"
+},
+{
+"text": "emery board",
+"truth_path": "landfill"
+},
+{
+"text": "metal tube (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "extension cords",
+"truth_path": "landfill"
+},
+{
+"text": "fabric softener sheet",
+"truth_path": "landfill"
+},
+{
+"text": "face wipes",
+"truth_path": "landfill"
+},
+{
+"text": "facial cleansing cloths",
+"truth_path": "landfill"
+},
+{
+"text": "false teeth",
+"truth_path": "landfill"
+},
+{
+"text": "fastener",
+"truth_path": "landfill"
+},
+{
+"text": "fibre optic cable",
+"truth_path": "depot"
+},
+{
+"text": "handheld satellite radio receivers",
+"truth_path": "depot"
+},
+{
+"text": "flashlights (with removable batteries)",
+"truth_path": "landfill"
+},
+{
+"text": "Fleecy dryer sheets",
+"truth_path": "landfill"
+},
+{
+"text": "flood light bulbs",
+"truth_path": "landfill"
+},
+{
+"text": "floppy disc",
+"truth_path": "landfill"
+},
+{
+"text": "polyethylene (soft, flexible) foam",
+"truth_path": "landfill"
+},
+{
+"text": "floral foam",
+"truth_path": "landfill"
+},
+{
+"text": "florists wire",
+"truth_path": "landfill"
+},
+{
+"text": "foam (black)",
+"truth_path": "landfill"
+},
+{
+"text": "hardened spray foam",
+"truth_path": "landfill"
+},
+{
+"text": "foam core board",
+"truth_path": "landfill"
+},
+{
+"text": "foam ear plugs",
+"truth_path": "landfill"
+},
+{
+"text": "Styrofoam peanuts",
+"truth_path": "landfill"
+},
+{
+"text": "polyurethane (soft, flexible) packaging foam",
+"truth_path": "landfill"
+},
+{
+"text": "foam pool noodles",
+"truth_path": "landfill"
+},
+{
+"text": "food wrap",
+"truth_path": "landfill"
+},
+{
+"text": "freezer paper",
+"truth_path": "landfill"
+},
+{
+"text": "frozen food box",
+"truth_path": "landfill"
+},
+{
+"text": "frozen fruit bag (stand-up pouch)",
+"truth_path": "landfill"
+},
+{
+"text": "frozen vegetable bag (stand-up pouch)",
+"truth_path": "landfill"
+},
+{
+"text": "fruit juice pouch",
+"truth_path": "landfill"
+},
+{
+"text": "fur",
+"truth_path": "landfill"
+},
+{
+"text": "furnace filter",
+"truth_path": "landfill"
+},
+{
+"text": "fuse",
+"truth_path": "landfill"
+},
+{
+"text": "garage door opener",
+"truth_path": "landfill"
+},
+{
+"text": "garburator",
+"truth_path": "landfill"
+},
+{
+"text": "garden gloves",
+"truth_path": "landfill"
+},
+{
+"text": "garden hose",
+"truth_path": "landfill"
+},
+{
+"text": "garden sprinkler",
+"truth_path": "landfill"
+},
+{
+"text": "garlic mustard plant",
+"truth_path": "landfill"
+},
+{
+"text": "giant hogweed",
+"truth_path": "landfill"
+},
+{
+"text": "air freshener spray cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "glass scale",
+"truth_path": "landfill"
+},
+{
+"text": "glow stick",
+"truth_path": "landfill"
+},
+{
+"text": "glucometer",
+"truth_path": "landfill"
+},
+{
+"text": "glucose meter",
+"truth_path": "landfill"
+},
+{
+"text": "glue bottle (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "glue stick (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "granola bar wrapper",
+"truth_path": "landfill"
+},
+{
+"text": "hair",
+"truth_path": "landfill"
+},
+{
+"text": "hair brush",
+"truth_path": "landfill"
+},
+{
+"text": "hair comb",
+"truth_path": "landfill"
+},
+{
+"text": "hair rollers",
+"truth_path": "landfill"
+},
+{
+"text": "halogen light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "headphones",
+"truth_path": "depot"
+},
+{
+"text": "earphones",
+"truth_path": "landfill"
+},
+{
+"text": "earbuds",
+"truth_path": "landfill"
+},
+{
+"text": "helmet",
+"truth_path": "landfill"
+},
+{
+"text": "hemp fabric",
+"truth_path": "landfill"
+},
+{
+"text": "hemp rope",
+"truth_path": "landfill"
+},
+{
+"text": "hose",
+"truth_path": "landfill"
+},
+{
+"text": "hot drink paper cup",
+"truth_path": "landfill"
+},
+{
+"text": "hot water bottle",
+"truth_path": "landfill"
+},
+{
+"text": "human hair",
+"truth_path": "landfill"
+},
+{
+"text": "ice salt",
+"truth_path": "landfill"
+},
+{
+"text": "incandescent light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "inhaler (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "inner tube",
+"truth_path": "landfill"
+},
+{
+"text": "Instapak foam packaging",
+"truth_path": "landfill"
+},
+{
+"text": "invasive plant",
+"truth_path": "landfill"
+},
+{
+"text": "juice drink pouch",
+"truth_path": "landfill"
+},
+{
+"text": "polyvinyl chloride (PVC, #3) plastic",
+"truth_path": "landfill"
+},
+{
+"text": "Lysol biodegradable wipes",
+"truth_path": "landfill"
+},
+{
+"text": "Keurig coffee pods (K-cup pods)",
+"truth_path": "landfill"
+},
+{
+"text": "kitchen scale",
+"truth_path": "landfill"
+},
+{
+"text": "kitty",
+"truth_path": "landfill"
+},
+{
+"text": "Kool-Aid Jammer",
+"truth_path": "landfill"
+},
+{
+"text": "label",
+"truth_path": "landfill"
+},
+{
+"text": "laminated paper",
+"truth_path": "landfill"
+},
+{
+"text": "laundry detergent box (waxed)",
+"truth_path": "landfill"
+},
+{
+"text": "lava rock (cooled)",
+"truth_path": "landfill"
+},
+{
+"text": "vehicle headlight bulbs",
+"truth_path": "depot"
+},
+{
+"text": "light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "lawn signs (advertising, graduation etc.)",
+"truth_path": "landfill"
+},
+{
+"text": "LED (light-emitting diode)light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "lollipop stick",
+"truth_path": "landfill"
+},
+{
+"text": "LP (long playing) record",
+"truth_path": "landfill"
+},
+{
+"text": "Lucite",
+"truth_path": "landfill"
+},
+{
+"text": "luncheon meat wrap",
+"truth_path": "landfill"
+},
+{
+"text": "makeup pad",
+"truth_path": "landfill"
+},
+{
+"text": "makeup removing cloths",
+"truth_path": "landfill"
+},
+{
+"text": "makeup wipes",
+"truth_path": "landfill"
+},
+{
+"text": "mesh bag (contained mandarins)",
+"truth_path": "landfill"
+},
+{
+"text": "masking tape",
+"truth_path": "landfill"
+},
+{
+"text": "meat",
+"truth_path": "landfill"
+},
+{
+"text": "bowling balls",
+"truth_path": "landfill"
+},
+{
+"text": "meat wrap",
+"truth_path": "landfill"
+},
+{
+"text": "menstrual cup",
+"truth_path": "landfill"
+},
+{
+"text": "mesh produce bag",
+"truth_path": "landfill"
+},
+{
+"text": "floor register",
+"truth_path": "landfill"
+},
+{
+"text": "floor vent",
+"truth_path": "landfill"
+},
+{
+"text": "metal hanger",
+"truth_path": "landfill"
+},
+{
+"text": "metal scale",
+"truth_path": "landfill"
+},
+{
+"text": "metallic gift wrapping paper",
+"truth_path": "landfill"
+},
+{
+"text": "Metropass",
+"truth_path": "landfill"
+},
+{
+"text": "microwave tray",
+"truth_path": "landfill"
+},
+{
+"text": "milk bag tag",
+"truth_path": "landfill"
+},
+{
+"text": "routers",
+"truth_path": "depot"
+},
+{
+"text": "musical keyboard",
+"truth_path": "landfill"
+},
+{
+"text": "Mylar paper",
+"truth_path": "landfill"
+},
+{
+"text": "Mylar polyester film",
+"truth_path": "landfill"
+},
+{
+"text": "finger nails",
+"truth_path": "landfill"
+},
+{
+"text": "toe nails",
+"truth_path": "landfill"
+},
+{
+"text": "nail clippings",
+"truth_path": "landfill"
+},
+{
+"text": "Nespresso coffee pods",
+"truth_path": "landfill"
+},
+{
+"text": "small appliances",
+"truth_path": "landfill"
+},
+{
+"text": "nylon",
+"truth_path": "landfill"
+},
+{
+"text": "toothpaste box",
+"truth_path": "landfill"
+},
+{
+"text": "nylon tea bags",
+"truth_path": "compost"
+},
+{
+"text": "nylons",
+"truth_path": "landfill"
+},
+{
+"text": "mesh bag (contained onions)",
+"truth_path": "landfill"
+},
+{
+"text": "mesh bag (contained oranges)",
+"truth_path": "landfill"
+},
+{
+"text": "oven food tray",
+"truth_path": "landfill"
+},
+{
+"text": "plastic overhead sheet",
+"truth_path": "landfill"
+},
+{
+"text": "soft foam packing sheets",
+"truth_path": "landfill"
+},
+{
+"text": "plastic report covers",
+"truth_path": "landfill"
+},
+{
+"text": "paint brush",
+"truth_path": "landfill"
+},
+{
+"text": "paintbrush",
+"truth_path": "landfill"
+},
+{
+"text": "painters tape",
+"truth_path": "landfill"
+},
+{
+"text": "pantyhose",
+"truth_path": "landfill"
+},
+{
+"text": "paper chip bag",
+"truth_path": "landfill"
+},
+{
+"text": "paper coffee cups",
+"truth_path": "landfill"
+},
+{
+"text": "paper envelope with fibre cushioning",
+"truth_path": "landfill"
+},
+{
+"text": "parchment paper",
+"truth_path": "landfill"
+},
+{
+"text": "party decorations",
+"truth_path": "landfill"
+},
+{
+"text": "pasta bag",
+"truth_path": "landfill"
+},
+{
+"text": "Perspex",
+"truth_path": "landfill"
+},
+{
+"text": "pet food bag",
+"truth_path": "landfill"
+},
+{
+"text": "pet fur",
+"truth_path": "landfill"
+},
+{
+"text": "pet hair",
+"truth_path": "landfill"
+},
+{
+"text": "PEX pipe",
+"truth_path": "landfill"
+},
+{
+"text": "photos",
+"truth_path": "landfill"
+},
+{
+"text": "photo film",
+"truth_path": "landfill"
+},
+{
+"text": "photo negatives",
+"truth_path": "landfill"
+},
+{
+"text": "photographs",
+"truth_path": "landfill"
+},
+{
+"text": "photographic paper",
+"truth_path": "landfill"
+},
+{
+"text": "picture",
+"truth_path": "landfill"
+},
+{
+"text": "picture negatives",
+"truth_path": "landfill"
+},
+{
+"text": "pill blister pack",
+"truth_path": "landfill"
+},
+{
+"text": "plastic (black)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic barrel",
+"truth_path": "landfill"
+},
+{
+"text": "plastic liner bag (from cereal box)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic liner (from cookie tray)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic liner bag (from cracker box)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic driveway sealant container (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic driveway tar container (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic food wrap",
+"truth_path": "landfill"
+},
+{
+"text": "plastic frozen food tray",
+"truth_path": "landfill"
+},
+{
+"text": "plastic gift card",
+"truth_path": "landfill"
+},
+{
+"text": "plastic hand cream tube",
+"truth_path": "landfill"
+},
+{
+"text": "plastic hanger",
+"truth_path": "landfill"
+},
+{
+"text": "plastic light switch cover",
+"truth_path": "landfill"
+},
+{
+"text": "plastic lotion tube",
+"truth_path": "landfill"
+},
+{
+"text": "plastic makeup tube",
+"truth_path": "landfill"
+},
+{
+"text": "plastic mesh bag",
+"truth_path": "landfill"
+},
+{
+"text": "plastic netting bag (for fruits)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic paint pails",
+"truth_path": "recycling"
+},
+{
+"text": "plastic paint trays (non-black, empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic paint tray liners (non-black, empty)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic pipe",
+"truth_path": "landfill"
+},
+{
+"text": "plastic piping",
+"truth_path": "landfill"
+},
+{
+"text": "plastic reusable bags",
+"truth_path": "landfill"
+},
+{
+"text": "plastic seal (from margarine container)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic seal (from cottage chese container)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic seal (from yogurt container)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic shampoo tube",
+"truth_path": "landfill"
+},
+{
+"text": "single-use disposable cameras",
+"truth_path": "depot"
+},
+{
+"text": "plastic shovel",
+"truth_path": "landfill"
+},
+{
+"text": "plastic snow shovel",
+"truth_path": "landfill"
+},
+{
+"text": "plastic stir stick",
+"truth_path": "landfill"
+},
+{
+"text": "plastic straw",
+"truth_path": "landfill"
+},
+{
+"text": "plastic sunblock tube",
+"truth_path": "landfill"
+},
+{
+"text": "plastic sunscreen tube",
+"truth_path": "landfill"
+},
+{
+"text": "plastic table cloth",
+"truth_path": "landfill"
+},
+{
+"text": "plastic tag",
+"truth_path": "landfill"
+},
+{
+"text": "plastic tampon applicator",
+"truth_path": "landfill"
+},
+{
+"text": "playing cards",
+"truth_path": "landfill"
+},
+{
+"text": "Plexiglas",
+"truth_path": "landfill"
+},
+{
+"text": "Plexiglass",
+"truth_path": "landfill"
+},
+{
+"text": "poison ivy",
+"truth_path": "landfill"
+},
+{
+"text": "poisonous plant",
+"truth_path": "landfill"
+},
+{
+"text": "polyester film",
+"truth_path": "landfill"
+},
+{
+"text": "plastic file folders",
+"truth_path": "landfill"
+},
+{
+"text": "polyethylene plastic sheet",
+"truth_path": "landfill"
+},
+{
+"text": "pool noodles",
+"truth_path": "landfill"
+},
+{
+"text": "laminated poster",
+"truth_path": "landfill"
+},
+{
+"text": "light strips",
+"truth_path": "landfill"
+},
+{
+"text": "pot scrubber",
+"truth_path": "landfill"
+},
+{
+"text": "potato chip bags",
+"truth_path": "landfill"
+},
+{
+"text": "puffer (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "PVC pipe",
+"truth_path": "landfill"
+},
+{
+"text": "label sheets",
+"truth_path": "landfill"
+},
+{
+"text": "Q-tip",
+"truth_path": "landfill"
+},
+{
+"text": "razor blades",
+"truth_path": "landfill"
+},
+{
+"text": "sales receipts (shiny",
+"truth_path": "landfill"
+},
+{
+"text": "refrigerator water filter",
+"truth_path": "landfill"
+},
+{
+"text": "remote controls NOT supplied or used with IT",
+"truth_path": "landfill"
+},
+{
+"text": "retort pouch",
+"truth_path": "landfill"
+},
+{
+"text": "reusable grocery",
+"truth_path": "landfill"
+},
+{
+"text": "fitness trackers",
+"truth_path": "depot"
+},
+{
+"text": "ribbon",
+"truth_path": "landfill"
+},
+{
+"text": "rice bag",
+"truth_path": "landfill"
+},
+{
+"text": "road salt",
+"truth_path": "landfill"
+},
+{
+"text": "rock salt",
+"truth_path": "landfill"
+},
+{
+"text": "rope",
+"truth_path": "landfill"
+},
+{
+"text": "rubber band",
+"truth_path": "landfill"
+},
+{
+"text": "rubber dropper lid",
+"truth_path": "landfill"
+},
+{
+"text": "rubber hose",
+"truth_path": "landfill"
+},
+{
+"text": "rubber inner tube",
+"truth_path": "landfill"
+},
+{
+"text": "rubber sheet",
+"truth_path": "landfill"
+},
+{
+"text": "sandwich wrap",
+"truth_path": "landfill"
+},
+{
+"text": "Saran wrap",
+"truth_path": "landfill"
+},
+{
+"text": "scotch tape",
+"truth_path": "landfill"
+},
+{
+"text": "scouring pad",
+"truth_path": "landfill"
+},
+{
+"text": "sex toy (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "shrink wrap",
+"truth_path": "landfill"
+},
+{
+"text": "silage wrap",
+"truth_path": "landfill"
+},
+{
+"text": "silica gel kitty",
+"truth_path": "landfill"
+},
+{
+"text": "silicone-based kitty",
+"truth_path": "landfill"
+},
+{
+"text": "silk tea bags",
+"truth_path": "compost"
+},
+{
+"text": "skewers",
+"truth_path": "landfill"
+},
+{
+"text": "slide projection carousel",
+"truth_path": "landfill"
+},
+{
+"text": "smoke alarms",
+"truth_path": "landfill"
+},
+{
+"text": "smoke alarms",
+"truth_path": "depot"
+},
+{
+"text": "soap",
+"truth_path": "landfill"
+},
+{
+"text": "soap refill pouch",
+"truth_path": "landfill"
+},
+{
+"text": "plug-in air fresheners (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "SOS pad",
+"truth_path": "landfill"
+},
+{
+"text": "spark plug",
+"truth_path": "landfill"
+},
+{
+"text": "sponge",
+"truth_path": "landfill"
+},
+{
+"text": "metal spoons",
+"truth_path": "landfill"
+},
+{
+"text": "squeeze tube",
+"truth_path": "landfill"
+},
+{
+"text": "stand-up pouch",
+"truth_path": "landfill"
+},
+{
+"text": "staples",
+"truth_path": "landfill"
+},
+{
+"text": "Starbucks coffee cup (disposable)",
+"truth_path": "landfill"
+},
+{
+"text": "static sheets",
+"truth_path": "landfill"
+},
+{
+"text": "steel wool",
+"truth_path": "landfill"
+},
+{
+"text": "fruit stickers",
+"truth_path": "landfill"
+},
+{
+"text": "stickers",
+"truth_path": "landfill"
+},
+{
+"text": "stretch wrap",
+"truth_path": "landfill"
+},
+{
+"text": "string",
+"truth_path": "landfill"
+},
+{
+"text": "stuffed animals",
+"truth_path": "landfill"
+},
+{
+"text": "sugarcane plate",
+"truth_path": "landfill"
+},
+{
+"text": "Swiffer sheets",
+"truth_path": "landfill"
+},
+{
+"text": "takeout paper coffee cup",
+"truth_path": "landfill"
+},
+{
+"text": "talcum powder",
+"truth_path": "landfill"
+},
+{
+"text": "tape",
+"truth_path": "landfill"
+},
+{
+"text": "tape dispenser",
+"truth_path": "landfill"
+},
+{
+"text": "tarp",
+"truth_path": "landfill"
+},
+{
+"text": "Tassimo coffee pod",
+"truth_path": "landfill"
+},
+{
+"text": "strapping tape",
+"truth_path": "landfill"
+},
+{
+"text": "laptop battery",
+"truth_path": "depot"
+},
+{
+"text": "tent",
+"truth_path": "landfill"
+},
+{
+"text": "thread",
+"truth_path": "landfill"
+},
+{
+"text": "Tim Hortons coffee cup (disposable)",
+"truth_path": "landfill"
+},
+{
+"text": "tin foil",
+"truth_path": "landfill"
+},
+{
+"text": "toilet seat (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "toothbrushes (manual)",
+"truth_path": "landfill"
+},
+{
+"text": "toothpaste tube",
+"truth_path": "landfill"
+},
+{
+"text": "toothpick",
+"truth_path": "landfill"
+},
+{
+"text": "towelettes",
+"truth_path": "landfill"
+},
+{
+"text": "Treegator bag",
+"truth_path": "landfill"
+},
+{
+"text": "trophy",
+"truth_path": "landfill"
+},
+{
+"text": "remote controls supplied or used with IT",
+"truth_path": "depot"
+},
+{
+"text": "twine",
+"truth_path": "landfill"
+},
+{
+"text": "twist tie",
+"truth_path": "landfill"
+},
+{
+"text": "tea bag wrappers",
+"truth_path": "landfill"
+},
+{
+"text": "engine oil",
+"truth_path": "depot"
+},
+{
+"text": "vacuum cleaner bag",
+"truth_path": "landfill"
+},
+{
+"text": "vacuum contents",
+"truth_path": "landfill"
+},
+{
+"text": "vacuum sealed plastic wrap",
+"truth_path": "landfill"
+},
+{
+"text": "vape pens",
+"truth_path": "landfill"
+},
+{
+"text": "portable vaporizers",
+"truth_path": "landfill"
+},
+{
+"text": "vapour barrier",
+"truth_path": "landfill"
+},
+{
+"text": "Ventolin inhaler (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "VHS (Video Home System) video tapes",
+"truth_path": "landfill"
+},
+{
+"text": "vibrators (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "nickel metal hydride (Ni-MH) battery",
+"truth_path": "depot"
+},
+{
+"text": "video game",
+"truth_path": "landfill"
+},
+{
+"text": "vinyl hose",
+"truth_path": "landfill"
+},
+{
+"text": "vinyl plastic bags",
+"truth_path": "landfill"
+},
+{
+"text": "vinyl table cloth",
+"truth_path": "landfill"
+},
+{
+"text": "wallpaper",
+"truth_path": "landfill"
+},
+{
+"text": "water bed bladder",
+"truth_path": "landfill"
+},
+{
+"text": "water filter",
+"truth_path": "landfill"
+},
+{
+"text": "wax board",
+"truth_path": "landfill"
+},
+{
+"text": "wax coated coffee cup",
+"truth_path": "landfill"
+},
+{
+"text": "wax lined coffee cup",
+"truth_path": "landfill"
+},
+{
+"text": "cardboard boxes (waxed)",
+"truth_path": "landfill"
+},
+{
+"text": "wax paper",
+"truth_path": "landfill"
+},
+{
+"text": "Wet-Naps",
+"truth_path": "landfill"
+},
+{
+"text": "wet wipes",
+"truth_path": "landfill"
+},
+{
+"text": "wipes",
+"truth_path": "landfill"
+},
+{
+"text": "wire",
+"truth_path": "landfill"
+},
+{
+"text": "wire hanger",
+"truth_path": "landfill"
+},
+{
+"text": "wiring",
+"truth_path": "landfill"
+},
+{
+"text": "wooden basket",
+"truth_path": "landfill"
+},
+{
+"text": "wooden chopstick",
+"truth_path": "landfill"
+},
+{
+"text": "wooden crate",
+"truth_path": "landfill"
+},
+{
+"text": "wooden fruit basket",
+"truth_path": "landfill"
+},
+{
+"text": "wooden hanger",
+"truth_path": "landfill"
+},
+{
+"text": "wooden skewers",
+"truth_path": "landfill"
+},
+{
+"text": "work gloves",
+"truth_path": "landfill"
+},
+{
+"text": "x-ray image",
+"truth_path": "landfill"
+},
+{
+"text": "yogurt tube",
+"truth_path": "landfill"
+},
+{
+"text": "bolts",
+"truth_path": "landfill"
+},
+{
+"text": "can opener",
+"truth_path": "landfill"
+},
+{
+"text": "carving knife",
+"truth_path": "landfill"
+},
+{
+"text": "carving knives",
+"truth_path": "landfill"
+},
+{
+"text": "metal fork",
+"truth_path": "landfill"
+},
+{
+"text": "metal knife",
+"truth_path": "landfill"
+},
+{
+"text": "metal knives",
+"truth_path": "landfill"
+},
+{
+"text": "nail",
+"truth_path": "landfill"
+},
+{
+"text": "nuts (for tool",
+"truth_path": "landfill"
+},
+{
+"text": "paring knife",
+"truth_path": "landfill"
+},
+{
+"text": "screw",
+"truth_path": "landfill"
+},
+{
+"text": "art and craft materials",
+"truth_path": "landfill"
+},
+{
+"text": "art supplies",
+"truth_path": "landfill"
+},
+{
+"text": "backpack",
+"truth_path": "landfill"
+},
+{
+"text": "baking trays",
+"truth_path": "landfill"
+},
+{
+"text": "beads (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "bed sheets",
+"truth_path": "landfill"
+},
+{
+"text": "bedding",
+"truth_path": "landfill"
+},
+{
+"text": "binder",
+"truth_path": "landfill"
+},
+{
+"text": "blender",
+"truth_path": "landfill"
+},
+{
+"text": "blinds",
+"truth_path": "landfill"
+},
+{
+"text": "blow dryer",
+"truth_path": "landfill"
+},
+{
+"text": "board game",
+"truth_path": "landfill"
+},
+{
+"text": "book bag",
+"truth_path": "landfill"
+},
+{
+"text": "bookbinder",
+"truth_path": "landfill"
+},
+{
+"text": "boots",
+"truth_path": "landfill"
+},
+{
+"text": "boxers",
+"truth_path": "landfill"
+},
+{
+"text": "buttons",
+"truth_path": "landfill"
+},
+{
+"text": "camera battery",
+"truth_path": "depot"
+},
+{
+"text": "ceramic dishes",
+"truth_path": "landfill"
+},
+{
+"text": "cerlox binding",
+"truth_path": "landfill"
+},
+{
+"text": "china",
+"truth_path": "landfill"
+},
+{
+"text": "chisels",
+"truth_path": "landfill"
+},
+{
+"text": "electronic white boards",
+"truth_path": "depot"
+},
+{
+"text": "Christmas tree ornament",
+"truth_path": "landfill"
+},
+{
+"text": "clipboard",
+"truth_path": "landfill"
+},
+{
+"text": "cloth napkin",
+"truth_path": "landfill"
+},
+{
+"text": "clothes",
+"truth_path": "landfill"
+},
+{
+"text": "clothes peg",
+"truth_path": "landfill"
+},
+{
+"text": "clothes pin",
+"truth_path": "landfill"
+},
+{
+"text": "clothing",
+"truth_path": "landfill"
+},
+{
+"text": "coat",
+"truth_path": "landfill"
+},
+{
+"text": "coffee makers",
+"truth_path": "landfill"
+},
+{
+"text": "comb binding",
+"truth_path": "landfill"
+},
+{
+"text": "compact discs (CDs)",
+"truth_path": "landfill"
+},
+{
+"text": "corkboard",
+"truth_path": "landfill"
+},
+{
+"text": "costume",
+"truth_path": "landfill"
+},
+{
+"text": "costume jewellery",
+"truth_path": "landfill"
+},
+{
+"text": "crafts",
+"truth_path": "landfill"
+},
+{
+"text": "crayons",
+"truth_path": "landfill"
+},
+{
+"text": "cuff links",
+"truth_path": "landfill"
+},
+{
+"text": "cups (reusable)",
+"truth_path": "landfill"
+},
+{
+"text": "curling iron",
+"truth_path": "landfill"
+},
+{
+"text": "curtain rod",
+"truth_path": "landfill"
+},
+{
+"text": "curtains",
+"truth_path": "landfill"
+},
+{
+"text": "cushions",
+"truth_path": "landfill"
+},
+{
+"text": "cutting board",
+"truth_path": "landfill"
+},
+{
+"text": "decorations",
+"truth_path": "landfill"
+},
+{
+"text": "dishes (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "drapes",
+"truth_path": "landfill"
+},
+{
+"text": "dresses",
+"truth_path": "landfill"
+},
+{
+"text": "drills",
+"truth_path": "landfill"
+},
+{
+"text": "drinking glasses",
+"truth_path": "landfill"
+},
+{
+"text": "drum (musical)",
+"truth_path": "landfill"
+},
+{
+"text": "duvet",
+"truth_path": "landfill"
+},
+{
+"text": "earrings",
+"truth_path": "landfill"
+},
+{
+"text": "earthenware",
+"truth_path": "landfill"
+},
+{
+"text": "electric can opener",
+"truth_path": "landfill"
+},
+{
+"text": "electric razors",
+"truth_path": "landfill"
+},
+{
+"text": "electric toothbrushes (with removable batteries)",
+"truth_path": "landfill"
+},
+{
+"text": "eraser",
+"truth_path": "landfill"
+},
+{
+"text": "eye glasses",
+"truth_path": "landfill"
+},
+{
+"text": "eyeglasses",
+"truth_path": "landfill"
+},
+{
+"text": "eyewear",
+"truth_path": "landfill"
+},
+{
+"text": "feather (artificial)",
+"truth_path": "landfill"
+},
+{
+"text": "feather (real)",
+"truth_path": "landfill"
+},
+{
+"text": "fabric",
+"truth_path": "landfill"
+},
+{
+"text": "flags",
+"truth_path": "landfill"
+},
+{
+"text": "flatware",
+"truth_path": "landfill"
+},
+{
+"text": "flatware tray",
+"truth_path": "landfill"
+},
+{
+"text": "floor lamp",
+"truth_path": "landfill"
+},
+{
+"text": "food processor",
+"truth_path": "landfill"
+},
+{
+"text": "footwear",
+"truth_path": "landfill"
+},
+{
+"text": "frying pans (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "garland (artificial)",
+"truth_path": "landfill"
+},
+{
+"text": "glass dishes",
+"truth_path": "landfill"
+},
+{
+"text": "goose down duvet",
+"truth_path": "landfill"
+},
+{
+"text": "hair dryer",
+"truth_path": "landfill"
+},
+{
+"text": "hammers",
+"truth_path": "landfill"
+},
+{
+"text": "hand bags",
+"truth_path": "landfill"
+},
+{
+"text": "hats",
+"truth_path": "landfill"
+},
+{
+"text": "hearing aid",
+"truth_path": "landfill"
+},
+{
+"text": "holiday decorations",
+"truth_path": "landfill"
+},
+{
+"text": "housewares",
+"truth_path": "landfill"
+},
+{
+"text": "indoor grill",
+"truth_path": "landfill"
+},
+{
+"text": "musical instruments (non-electronic)",
+"truth_path": "landfill"
+},
+{
+"text": "jacket",
+"truth_path": "landfill"
+},
+{
+"text": "jeans",
+"truth_path": "landfill"
+},
+{
+"text": "jewellery",
+"truth_path": "landfill"
+},
+{
+"text": "jewelry",
+"truth_path": "landfill"
+},
+{
+"text": "juicer",
+"truth_path": "landfill"
+},
+{
+"text": "electric kettle",
+"truth_path": "landfill"
+},
+{
+"text": "keys",
+"truth_path": "landfill"
+},
+{
+"text": "kitchen utensil",
+"truth_path": "landfill"
+},
+{
+"text": "lamp",
+"truth_path": "landfill"
+},
+{
+"text": "landscape fabric",
+"truth_path": "landfill"
+},
+{
+"text": "life jacket",
+"truth_path": "landfill"
+},
+{
+"text": "light fixture",
+"truth_path": "landfill"
+},
+{
+"text": "linens",
+"truth_path": "landfill"
+},
+{
+"text": "power tool battery",
+"truth_path": "depot"
+},
+{
+"text": "magnet",
+"truth_path": "landfill"
+},
+{
+"text": "manual typewriter",
+"truth_path": "landfill"
+},
+{
+"text": "marker",
+"truth_path": "landfill"
+},
+{
+"text": "marker pen",
+"truth_path": "landfill"
+},
+{
+"text": "marking pens",
+"truth_path": "landfill"
+},
+{
+"text": "corrugated cardboard (waxed)",
+"truth_path": "landfill"
+},
+{
+"text": "matches (used",
+"truth_path": "landfill"
+},
+{
+"text": "mechanical pencil",
+"truth_path": "landfill"
+},
+{
+"text": "cookware (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "metal cutlery",
+"truth_path": "landfill"
+},
+{
+"text": "microfibre cloth",
+"truth_path": "landfill"
+},
+{
+"text": "modelling clay",
+"truth_path": "landfill"
+},
+{
+"text": "mugs",
+"truth_path": "landfill"
+},
+{
+"text": "necklace",
+"truth_path": "landfill"
+},
+{
+"text": "disposable feminine hygiene products",
+"truth_path": "compost"
+},
+{
+"text": "pants",
+"truth_path": "landfill"
+},
+{
+"text": "paper shredder",
+"truth_path": "landfill"
+},
+{
+"text": "pens",
+"truth_path": "landfill"
+},
+{
+"text": "pencils",
+"truth_path": "landfill"
+},
+{
+"text": "photo frame",
+"truth_path": "landfill"
+},
+{
+"text": "foil-lined paper",
+"truth_path": "landfill"
+},
+{
+"text": "picture frame",
+"truth_path": "landfill"
+},
+{
+"text": "pillow",
+"truth_path": "landfill"
+},
+{
+"text": "plastic cooler",
+"truth_path": "landfill"
+},
+{
+"text": "plastic cutting board",
+"truth_path": "landfill"
+},
+{
+"text": "plastic dish rack",
+"truth_path": "landfill"
+},
+{
+"text": "plastic dumbbell",
+"truth_path": "landfill"
+},
+{
+"text": "smart pens",
+"truth_path": "depot"
+},
+{
+"text": "plasticine",
+"truth_path": "landfill"
+},
+{
+"text": "plates (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "Play-Doh",
+"truth_path": "landfill"
+},
+{
+"text": "playdough",
+"truth_path": "landfill"
+},
+{
+"text": "pliers",
+"truth_path": "landfill"
+},
+{
+"text": "popcorn maker",
+"truth_path": "landfill"
+},
+{
+"text": "cooking pots",
+"truth_path": "landfill"
+},
+{
+"text": "pottery",
+"truth_path": "landfill"
+},
+{
+"text": "power tools (with removable batteries)",
+"truth_path": "landfill"
+},
+{
+"text": "purse",
+"truth_path": "landfill"
+},
+{
+"text": "puzzle",
+"truth_path": "landfill"
+},
+{
+"text": "quilt",
+"truth_path": "landfill"
+},
+{
+"text": "rags",
+"truth_path": "landfill"
+},
+{
+"text": "rings",
+"truth_path": "landfill"
+},
+{
+"text": "runners",
+"truth_path": "landfill"
+},
+{
+"text": "sand-filled weight",
+"truth_path": "landfill"
+},
+{
+"text": "sand bag",
+"truth_path": "landfill"
+},
+{
+"text": "sandals",
+"truth_path": "landfill"
+},
+{
+"text": "sander",
+"truth_path": "landfill"
+},
+{
+"text": "saw",
+"truth_path": "landfill"
+},
+{
+"text": "scarf",
+"truth_path": "landfill"
+},
+{
+"text": "sports balls (soccer, basketball, volleyball etc.)",
+"truth_path": "landfill"
+},
+{
+"text": "school bag",
+"truth_path": "landfill"
+},
+{
+"text": "scissors",
+"truth_path": "landfill"
+},
+{
+"text": "screwdriver",
+"truth_path": "landfill"
+},
+{
+"text": "sequins",
+"truth_path": "landfill"
+},
+{
+"text": "shirts",
+"truth_path": "landfill"
+},
+{
+"text": "shoes",
+"truth_path": "landfill"
+},
+{
+"text": "skirts",
+"truth_path": "landfill"
+},
+{
+"text": "small electric appliance",
+"truth_path": "landfill"
+},
+{
+"text": "small household appliance",
+"truth_path": "landfill"
+},
+{
+"text": "sneakers",
+"truth_path": "landfill"
+},
+{
+"text": "solar garden lamp",
+"truth_path": "landfill"
+},
+{
+"text": "solar garden light",
+"truth_path": "landfill"
+},
+{
+"text": "solar lamp",
+"truth_path": "landfill"
+},
+{
+"text": "spun wool",
+"truth_path": "landfill"
+},
+{
+"text": "stapler",
+"truth_path": "landfill"
+},
+{
+"text": "stoneware",
+"truth_path": "landfill"
+},
+{
+"text": "sunglasses",
+"truth_path": "landfill"
+},
+{
+"text": "surelox binding",
+"truth_path": "landfill"
+},
+{
+"text": "sweater",
+"truth_path": "landfill"
+},
+{
+"text": "table cloth",
+"truth_path": "landfill"
+},
+{
+"text": "tablecloth",
+"truth_path": "landfill"
+},
+{
+"text": "tableware",
+"truth_path": "landfill"
+},
+{
+"text": "non-stick",
+"truth_path": "landfill"
+},
+{
+"text": "textiles",
+"truth_path": "landfill"
+},
+{
+"text": "threads",
+"truth_path": "landfill"
+},
+{
+"text": "skates (ice, hockey, figure, roller)",
+"truth_path": "landfill"
+},
+{
+"text": "tie clips",
+"truth_path": "landfill"
+},
+{
+"text": "tinsel",
+"truth_path": "landfill"
+},
+{
+"text": "toaster",
+"truth_path": "landfill"
+},
+{
+"text": "toaster oven",
+"truth_path": "landfill"
+},
+{
+"text": "tools (manual)",
+"truth_path": "landfill"
+},
+{
+"text": "towels",
+"truth_path": "landfill"
+},
+{
+"text": "toys (any material), plastic toys",
+"truth_path": "landfill"
+},
+{
+"text": "umbrella",
+"truth_path": "landfill"
+},
+{
+"text": "underwear",
+"truth_path": "landfill"
+},
+{
+"text": "vase (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "white noise machines",
+"truth_path": "depot"
+},
+{
+"text": "walking aid",
+"truth_path": "landfill"
+},
+{
+"text": "watch",
+"truth_path": "landfill"
+},
+{
+"text": "window covering",
+"truth_path": "landfill"
+},
+{
+"text": "wine corks (natural and synthetic",
+"truth_path": "landfill"
+},
+{
+"text": "wooden cutting board",
+"truth_path": "landfill"
+},
+{
+"text": "wooden pencil",
+"truth_path": "landfill"
+},
+{
+"text": "wooden popsicle stick",
+"truth_path": "landfill"
+},
+{
+"text": "wreath (artificial)",
+"truth_path": "landfill"
+},
+{
+"text": "wrench",
+"truth_path": "landfill"
+},
+{
+"text": "writing instruments",
+"truth_path": "landfill"
+},
+{
+"text": "yarn",
+"truth_path": "landfill"
+},
+{
+"text": "zipper",
+"truth_path": "landfill"
+},
+{
+"text": "brown plastic Swiss Chalet takeout containers",
+"truth_path": "recycling"
+},
+{
+"text": "printer ink",
+"truth_path": "depot"
+},
+{
+"text": "plastic pizza tabletop holder",
+"truth_path": "landfill"
+},
+{
+"text": "shoe",
+"truth_path": "landfill"
+},
+{
+"text": "shoelaces",
+"truth_path": "landfill"
+},
+{
+"text": "disposable absorbent pad",
+"truth_path": "landfill"
+},
+{
+"text": "bandage",
+"truth_path": "landfill"
+},
+{
+"text": "Band-Aid",
+"truth_path": "landfill"
+},
+{
+"text": "cast (e.g. from broken foot)",
+"truth_path": "landfill"
+},
+{
+"text": "catheter",
+"truth_path": "landfill"
+},
+{
+"text": "catheter bag",
+"truth_path": "landfill"
+},
+{
+"text": "catheter line",
+"truth_path": "landfill"
+},
+{
+"text": "colostomy bag",
+"truth_path": "landfill"
+},
+{
+"text": "dialysis bag",
+"truth_path": "landfill"
+},
+{
+"text": "dialysis tube",
+"truth_path": "landfill"
+},
+{
+"text": "dialysis waste",
+"truth_path": "landfill"
+},
+{
+"text": "disposable apron (healthcare)",
+"truth_path": "landfill"
+},
+{
+"text": "disposable gown (healthcare)",
+"truth_path": "landfill"
+},
+{
+"text": "disposable face mask",
+"truth_path": "landfill"
+},
+{
+"text": "disposable pad (healthcare)",
+"truth_path": "landfill"
+},
+{
+"text": "disposable sheet (healthcare)",
+"truth_path": "landfill"
+},
+{
+"text": "gastric tube",
+"truth_path": "landfill"
+},
+{
+"text": "gauze",
+"truth_path": "landfill"
+},
+{
+"text": "intravenous bag",
+"truth_path": "landfill"
+},
+{
+"text": "intravenous tubing",
+"truth_path": "landfill"
+},
+{
+"text": "plastic air pillows (used for packaging",
+"truth_path": "landfill"
+},
+{
+"text": "plastic inflatable pillows",
+"truth_path": "landfill"
+},
+{
+"text": "nasal tube",
+"truth_path": "landfill"
+},
+{
+"text": "soiled dressing (healthcare)",
+"truth_path": "landfill"
+},
+{
+"text": "splint (to support broken bone)",
+"truth_path": "landfill"
+},
+{
+"text": "dead rodent",
+"truth_path": "landfill"
+},
+{
+"text": "dead bird",
+"truth_path": "landfill"
+},
+{
+"text": "dead mouse",
+"truth_path": "landfill"
+},
+{
+"text": "dead rat",
+"truth_path": "landfill"
+},
+{
+"text": "mug (broken)",
+"truth_path": "landfill"
+},
+{
+"text": "adult diapers",
+"truth_path": "compost"
+},
+{
+"text": "almonds",
+"truth_path": "compost"
+},
+{
+"text": "animal bedding (organic)",
+"truth_path": "compost"
+},
+{
+"text": "animal droppings",
+"truth_path": "compost"
+},
+{
+"text": "baked good",
+"truth_path": "compost"
+},
+{
+"text": "baking ingredient",
+"truth_path": "compost"
+},
+{
+"text": "baking supplies",
+"truth_path": "compost"
+},
+{
+"text": "barbecue",
+"truth_path": "recycling"
+},
+{
+"text": "beef",
+"truth_path": "compost"
+},
+{
+"text": "bird feed",
+"truth_path": "compost"
+},
+{
+"text": "bird seed",
+"truth_path": "compost"
+},
+{
+"text": "bivalves",
+"truth_path": "compost"
+},
+{
+"text": "fish bones",
+"truth_path": "compost"
+},
+{
+"text": "meat bones",
+"truth_path": "compost"
+},
+{
+"text": "bread",
+"truth_path": "compost"
+},
+{
+"text": "brie cheese",
+"truth_path": "compost"
+},
+{
+"text": "brown kraft paper bags (food-soiled)",
+"truth_path": "compost"
+},
+{
+"text": "bun",
+"truth_path": "compost"
+},
+{
+"text": "burger",
+"truth_path": "compost"
+},
+{
+"text": "butter",
+"truth_path": "compost"
+},
+{
+"text": "cactus (including soil)",
+"truth_path": "compost"
+},
+{
+"text": "cake",
+"truth_path": "compost"
+},
+{
+"text": "candy",
+"truth_path": "compost"
+},
+{
+"text": "candy cane",
+"truth_path": "compost"
+},
+{
+"text": "cartilage",
+"truth_path": "compost"
+},
+{
+"text": "cashews",
+"truth_path": "compost"
+},
+{
+"text": "cat food",
+"truth_path": "compost"
+},
+{
+"text": "cellulose-lined paper bag",
+"truth_path": "compost"
+},
+{
+"text": "cereal",
+"truth_path": "compost"
+},
+{
+"text": "cheese",
+"truth_path": "compost"
+},
+{
+"text": "chicken",
+"truth_path": "compost"
+},
+{
+"text": "chicory",
+"truth_path": "compost"
+},
+{
+"text": "molded paper berry",
+"truth_path": "recycling"
+},
+{
+"text": "Chinet paper plates",
+"truth_path": "compost"
+},
+{
+"text": "chocolate",
+"truth_path": "compost"
+},
+{
+"text": "clam",
+"truth_path": "compost"
+},
+{
+"text": "clay kitty",
+"truth_path": "compost"
+},
+{
+"text": "clay pet litter",
+"truth_path": "compost"
+},
+{
+"text": "coconuts",
+"truth_path": "compost"
+},
+{
+"text": "coffee grounds",
+"truth_path": "compost"
+},
+{
+"text": "condiments",
+"truth_path": "compost"
+},
+{
+"text": "cookie",
+"truth_path": "compost"
+},
+{
+"text": "corn bread",
+"truth_path": "compost"
+},
+{
+"text": "corn cob",
+"truth_path": "compost"
+},
+{
+"text": "corn husk",
+"truth_path": "compost"
+},
+{
+"text": "cornmeal",
+"truth_path": "compost"
+},
+{
+"text": "couscous",
+"truth_path": "compost"
+},
+{
+"text": "crab",
+"truth_path": "compost"
+},
+{
+"text": "cream",
+"truth_path": "compost"
+},
+{
+"text": "crust",
+"truth_path": "compost"
+},
+{
+"text": "cupcake",
+"truth_path": "compost"
+},
+{
+"text": "paper cupcake cups",
+"truth_path": "compost"
+},
+{
+"text": "curd",
+"truth_path": "compost"
+},
+{
+"text": "cut flowers",
+"truth_path": "compost"
+},
+{
+"text": "dairy product",
+"truth_path": "compost"
+},
+{
+"text": "indoor plant",
+"truth_path": "compost"
+},
+{
+"text": "Depends diapers",
+"truth_path": "compost"
+},
+{
+"text": "dessert",
+"truth_path": "compost"
+},
+{
+"text": "diapers",
+"truth_path": "compost"
+},
+{
+"text": "diaper Genie bag",
+"truth_path": "compost"
+},
+{
+"text": "dips",
+"truth_path": "compost"
+},
+{
+"text": "dog bones",
+"truth_path": "compost"
+},
+{
+"text": "dog food",
+"truth_path": "compost"
+},
+{
+"text": "dog poo",
+"truth_path": "compost"
+},
+{
+"text": "dog poop",
+"truth_path": "compost"
+},
+{
+"text": "dog treat",
+"truth_path": "compost"
+},
+{
+"text": "dough",
+"truth_path": "compost"
+},
+{
+"text": "dried flowers",
+"truth_path": "compost"
+},
+{
+"text": "dried fruit",
+"truth_path": "compost"
+},
+{
+"text": "eggs",
+"truth_path": "compost"
+},
+{
+"text": "eggshells",
+"truth_path": "compost"
+},
+{
+"text": "boxes (from tissues)",
+"truth_path": "recycling"
+},
+{
+"text": "stone paper",
+"truth_path": "landfill"
+},
+{
+"text": "scanners",
+"truth_path": "depot"
+},
+{
+"text": "fish (raw and cooked)",
+"truth_path": "compost"
+},
+{
+"text": "flour",
+"truth_path": "compost"
+},
+{
+"text": "flowers (real)",
+"truth_path": "compost"
+},
+{
+"text": "flower bouquet",
+"truth_path": "compost"
+},
+{
+"text": "food",
+"truth_path": "compost"
+},
+{
+"text": "food scraps",
+"truth_path": "compost"
+},
+{
+"text": "food waste",
+"truth_path": "compost"
+},
+{
+"text": "french fries",
+"truth_path": "compost"
+},
+{
+"text": "fries",
+"truth_path": "compost"
+},
+{
+"text": "paper takeout fries boxes (food soiled)",
+"truth_path": "compost"
+},
+{
+"text": "fruit",
+"truth_path": "compost"
+},
+{
+"text": "fruit core",
+"truth_path": "compost"
+},
+{
+"text": "fruit peels",
+"truth_path": "compost"
+},
+{
+"text": "fruit pit",
+"truth_path": "compost"
+},
+{
+"text": "fruit stone",
+"truth_path": "compost"
+},
+{
+"text": "grains",
+"truth_path": "compost"
+},
+{
+"text": "gravy",
+"truth_path": "compost"
+},
+{
+"text": "food grease",
+"truth_path": "depot"
+},
+{
+"text": "gristle",
+"truth_path": "compost"
+},
+{
+"text": "gruel",
+"truth_path": "compost"
+},
+{
+"text": "ham",
+"truth_path": "compost"
+},
+{
+"text": "herbs",
+"truth_path": "compost"
+},
+{
+"text": "honey",
+"truth_path": "compost"
+},
+{
+"text": "houseplants",
+"truth_path": "compost"
+},
+{
+"text": "ice cream",
+"truth_path": "compost"
+},
+{
+"text": "paper ice cream boxes",
+"truth_path": "landfill"
+},
+{
+"text": "incontinence pad",
+"truth_path": "compost"
+},
+{
+"text": "jam",
+"truth_path": "compost"
+},
+{
+"text": "jelly",
+"truth_path": "compost"
+},
+{
+"text": "kasha",
+"truth_path": "compost"
+},
+{
+"text": "kernels",
+"truth_path": "compost"
+},
+{
+"text": "kitty",
+"truth_path": "compost"
+},
+{
+"text": "Kleenex",
+"truth_path": "compost"
+},
+{
+"text": "kraft",
+"truth_path": "compost"
+},
+{
+"text": "lard",
+"truth_path": "compost"
+},
+{
+"text": "food leftovers",
+"truth_path": "compost"
+},
+{
+"text": "lettuce",
+"truth_path": "compost"
+},
+{
+"text": "lobster",
+"truth_path": "compost"
+},
+{
+"text": "loose leaf tea",
+"truth_path": "compost"
+},
+{
+"text": "margarine",
+"truth_path": "compost"
+},
+{
+"text": "maxi pads",
+"truth_path": "compost"
+},
+{
+"text": "mayonnaise",
+"truth_path": "compost"
+},
+{
+"text": "meat (raw and cooked)",
+"truth_path": "compost"
+},
+{
+"text": "Miracle Whip",
+"truth_path": "compost"
+},
+{
+"text": "molluscs",
+"truth_path": "compost"
+},
+{
+"text": "mozzarella",
+"truth_path": "compost"
+},
+{
+"text": "muffins",
+"truth_path": "compost"
+},
+{
+"text": "shards",
+"truth_path": "landfill"
+},
+{
+"text": "paper muffin cups",
+"truth_path": "compost"
+},
+{
+"text": "mussels",
+"truth_path": "compost"
+},
+{
+"text": "noodles",
+"truth_path": "compost"
+},
+{
+"text": "nut shells",
+"truth_path": "compost"
+},
+{
+"text": "nuts",
+"truth_path": "compost"
+},
+{
+"text": "oatmeal",
+"truth_path": "compost"
+},
+{
+"text": "oats",
+"truth_path": "compost"
+},
+{
+"text": "orzo",
+"truth_path": "compost"
+},
+{
+"text": "oyster",
+"truth_path": "compost"
+},
+{
+"text": "Pampers",
+"truth_path": "compost"
+},
+{
+"text": "paper bags (food-soiled)",
+"truth_path": "compost"
+},
+{
+"text": "paper coffee filter",
+"truth_path": "compost"
+},
+{
+"text": "paper flour bags",
+"truth_path": "recycling"
+},
+{
+"text": "paper takeout burger boxes (food-soiled)",
+"truth_path": "compost"
+},
+{
+"text": "paper straw (without wax",
+"truth_path": "compost"
+},
+{
+"text": "paper napkins",
+"truth_path": "compost"
+},
+{
+"text": "paper plates (food-soiled)",
+"truth_path": "compost"
+},
+{
+"text": "paper popcorn bag",
+"truth_path": "compost"
+},
+{
+"text": "paper takeout containers (food soiled)",
+"truth_path": "compost"
+},
+{
+"text": "paper towels",
+"truth_path": "compost"
+},
+{
+"text": "pasta",
+"truth_path": "compost"
+},
+{
+"text": "pastry",
+"truth_path": "compost"
+},
+{
+"text": "peanut butter",
+"truth_path": "compost"
+},
+{
+"text": "peanuts",
+"truth_path": "compost"
+},
+{
+"text": "pecans",
+"truth_path": "compost"
+},
+{
+"text": "pencil shavings",
+"truth_path": "compost"
+},
+{
+"text": "phone charging cables",
+"truth_path": "depot"
+},
+{
+"text": "pet food",
+"truth_path": "compost"
+},
+{
+"text": "pet litter",
+"truth_path": "compost"
+},
+{
+"text": "pet waste",
+"truth_path": "compost"
+},
+{
+"text": "pie",
+"truth_path": "compost"
+},
+{
+"text": "pistachios",
+"truth_path": "compost"
+},
+{
+"text": "pizza",
+"truth_path": "compost"
+},
+{
+"text": "pizza boxes (food-soiled)",
+"truth_path": "compost"
+},
+{
+"text": "plate scrapings",
+"truth_path": "compost"
+},
+{
+"text": "popcorn",
+"truth_path": "compost"
+},
+{
+"text": "pork",
+"truth_path": "compost"
+},
+{
+"text": "porridge",
+"truth_path": "compost"
+},
+{
+"text": "indoor potted plant",
+"truth_path": "compost"
+},
+{
+"text": "potting soil",
+"truth_path": "compost"
+},
+{
+"text": "poultry",
+"truth_path": "compost"
+},
+{
+"text": "produce",
+"truth_path": "compost"
+},
+{
+"text": "pudding",
+"truth_path": "compost"
+},
+{
+"text": "Pull-ups",
+"truth_path": "compost"
+},
+{
+"text": "puppy training pad (paper)",
+"truth_path": "compost"
+},
+{
+"text": "rawhide chews",
+"truth_path": "compost"
+},
+{
+"text": "rice",
+"truth_path": "compost"
+},
+{
+"text": "rinds",
+"truth_path": "compost"
+},
+{
+"text": "salad",
+"truth_path": "compost"
+},
+{
+"text": "salad dressing",
+"truth_path": "compost"
+},
+{
+"text": "sanitary liners (feminine",
+"truth_path": "compost"
+},
+{
+"text": "sanitary napkins (feminine",
+"truth_path": "compost"
+},
+{
+"text": "sauce",
+"truth_path": "compost"
+},
+{
+"text": "scallops",
+"truth_path": "compost"
+},
+{
+"text": "sea shells",
+"truth_path": "compost"
+},
+{
+"text": "seafood",
+"truth_path": "compost"
+},
+{
+"text": "seafood shells",
+"truth_path": "compost"
+},
+{
+"text": "seeds",
+"truth_path": "compost"
+},
+{
+"text": "semolina",
+"truth_path": "compost"
+},
+{
+"text": "paper serviettes",
+"truth_path": "compost"
+},
+{
+"text": "shellfish",
+"truth_path": "compost"
+},
+{
+"text": "shortening",
+"truth_path": "compost"
+},
+{
+"text": "shrimp",
+"truth_path": "compost"
+},
+{
+"text": "snacks",
+"truth_path": "compost"
+},
+{
+"text": "snails",
+"truth_path": "compost"
+},
+{
+"text": "sour cream",
+"truth_path": "compost"
+},
+{
+"text": "spelt",
+"truth_path": "compost"
+},
+{
+"text": "spices",
+"truth_path": "compost"
+},
+{
+"text": "spread",
+"truth_path": "compost"
+},
+{
+"text": "steak",
+"truth_path": "compost"
+},
+{
+"text": "sugar",
+"truth_path": "compost"
+},
+{
+"text": "sweets",
+"truth_path": "compost"
+},
+{
+"text": "syrup",
+"truth_path": "compost"
+},
+{
+"text": "Tampax tampons",
+"truth_path": "compost"
+},
+{
+"text": "tampons",
+"truth_path": "compost"
+},
+{
+"text": "tart",
+"truth_path": "compost"
+},
+{
+"text": "tea",
+"truth_path": "compost"
+},
+{
+"text": "paper tea bags",
+"truth_path": "compost"
+},
+{
+"text": "tea leaves",
+"truth_path": "compost"
+},
+{
+"text": "disposable menstrual pads",
+"truth_path": "compost"
+},
+{
+"text": "facial tissues",
+"truth_path": "compost"
+},
+{
+"text": "vegetables",
+"truth_path": "compost"
+},
+{
+"text": "vegetable peels",
+"truth_path": "compost"
+},
+{
+"text": "veggies",
+"truth_path": "compost"
+},
+{
+"text": "wheat",
+"truth_path": "compost"
+},
+{
+"text": "yogurt",
+"truth_path": "compost"
+},
+{
+"text": "windshield washer fluid",
+"truth_path": "depot"
+},
+{
+"text": "ant trap (unused)",
+"truth_path": "depot"
+},
+{
+"text": "caulk",
+"truth_path": "depot"
+},
+{
+"text": "caulking tube (not empty)",
+"truth_path": "depot"
+},
+{
+"text": "drywall compound (wet)",
+"truth_path": "depot"
+},
+{
+"text": "2,4-D",
+"truth_path": "depot"
+},
+{
+"text": "2,4-Dichlorophenoxyacetic acid",
+"truth_path": "depot"
+},
+{
+"text": "single-use battery",
+"truth_path": "depot"
+},
+{
+"text": "AA battery",
+"truth_path": "depot"
+},
+{
+"text": "AAA battery",
+"truth_path": "depot"
+},
+{
+"text": "acid",
+"truth_path": "depot"
+},
+{
+"text": "acrylic paints",
+"truth_path": "depot"
+},
+{
+"text": "adhesives (all types)",
+"truth_path": "depot"
+},
+{
+"text": "aerosol cans (not empty)",
+"truth_path": "depot"
+},
+{
+"text": "Ajax powder cleanser",
+"truth_path": "depot"
+},
+{
+"text": "alcohol",
+"truth_path": "depot"
+},
+{
+"text": "algaecide",
+"truth_path": "depot"
+},
+{
+"text": "alkaline-manganese battery",
+"truth_path": "depot"
+},
+{
+"text": "alkyd paints",
+"truth_path": "depot"
+},
+{
+"text": "car battery",
+"truth_path": "depot"
+},
+{
+"text": "automotive grease",
+"truth_path": "depot"
+},
+{
+"text": "acetone",
+"truth_path": "depot"
+},
+{
+"text": "baby oil",
+"truth_path": "depot"
+},
+{
+"text": "barbecue",
+"truth_path": "depot"
+},
+{
+"text": "base (chemical compound)",
+"truth_path": "depot"
+},
+{
+"text": "black Styrofoam",
+"truth_path": "landfill"
+},
+{
+"text": "bear spray",
+"truth_path": "depot"
+},
+{
+"text": "bleach",
+"truth_path": "depot"
+},
+{
+"text": "block fillers",
+"truth_path": "depot"
+},
+{
+"text": "blueprint ink",
+"truth_path": "depot"
+},
+{
+"text": "butane gas tanks",
+"truth_path": "depot"
+},
+{
+"text": "button cell battery",
+"truth_path": "depot"
+},
+{
+"text": "C battery",
+"truth_path": "depot"
+},
+{
+"text": "camping stove fuel",
+"truth_path": "depot"
+},
+{
+"text": "car wax",
+"truth_path": "depot"
+},
+{
+"text": "carpet cleaner",
+"truth_path": "depot"
+},
+{
+"text": "laptop charging cables",
+"truth_path": "depot"
+},
+{
+"text": "caustic chemicals",
+"truth_path": "depot"
+},
+{
+"text": "cell phone battery pack",
+"truth_path": "depot"
+},
+{
+"text": "canvas",
+"truth_path": "landfill"
+},
+{
+"text": "chemicals",
+"truth_path": "depot"
+},
+{
+"text": "chlorine",
+"truth_path": "depot"
+},
+{
+"text": "chlorine puck",
+"truth_path": "depot"
+},
+{
+"text": "citronella oil",
+"truth_path": "depot"
+},
+{
+"text": "cleaners",
+"truth_path": "depot"
+},
+{
+"text": "Clorox bleach",
+"truth_path": "depot"
+},
+{
+"text": "felting needles",
+"truth_path": "landfill"
+},
+{
+"text": "coal",
+"truth_path": "depot"
+},
+{
+"text": "coal oil",
+"truth_path": "depot"
+},
+{
+"text": "camping stove fuel canisters",
+"truth_path": "depot"
+},
+{
+"text": "cologne",
+"truth_path": "depot"
+},
+{
+"text": "compact fluorescent lights (CFL)",
+"truth_path": "depot"
+},
+{
+"text": "fluorescent light tubes",
+"truth_path": "depot"
+},
+{
+"text": "compressed gas tanks (residential)",
+"truth_path": "depot"
+},
+{
+"text": "concrete paints",
+"truth_path": "depot"
+},
+{
+"text": "coolant filters",
+"truth_path": "depot"
+},
+{
+"text": "D battery",
+"truth_path": "depot"
+},
+{
+"text": "deck coatings",
+"truth_path": "depot"
+},
+{
+"text": "degreasers",
+"truth_path": "depot"
+},
+{
+"text": "denatured alcohol",
+"truth_path": "depot"
+},
+{
+"text": "Diazinon",
+"truth_path": "depot"
+},
+{
+"text": "diesel",
+"truth_path": "depot"
+},
+{
+"text": "diesel fuel filters",
+"truth_path": "depot"
+},
+{
+"text": "drain cleaners",
+"truth_path": "depot"
+},
+{
+"text": "Draino",
+"truth_path": "depot"
+},
+{
+"text": "driveway sealers",
+"truth_path": "depot"
+},
+{
+"text": "drywall paints",
+"truth_path": "depot"
+},
+{
+"text": "firecrackers (used",
+"truth_path": "landfill"
+},
+{
+"text": "e-cigarettes",
+"truth_path": "depot"
+},
+{
+"text": "Easy-Off oven cleaner",
+"truth_path": "depot"
+},
+{
+"text": "eau de toilette",
+"truth_path": "depot"
+},
+{
+"text": "electronic cigarettes",
+"truth_path": "depot"
+},
+{
+"text": "acetylene cylinders",
+"truth_path": "depot"
+},
+{
+"text": "epoxy",
+"truth_path": "depot"
+},
+{
+"text": "ethylene glycol",
+"truth_path": "depot"
+},
+{
+"text": "fertilizers",
+"truth_path": "depot"
+},
+{
+"text": "fire extinguishers",
+"truth_path": "depot"
+},
+{
+"text": "flea powder",
+"truth_path": "depot"
+},
+{
+"text": "floor paints",
+"truth_path": "depot"
+},
+{
+"text": "fluorescent light bulb",
+"truth_path": "depot"
+},
+{
+"text": "fluorescent light tube",
+"truth_path": "depot"
+},
+{
+"text": "fondue fuel",
+"truth_path": "depot"
+},
+{
+"text": "foundation sealers",
+"truth_path": "depot"
+},
+{
+"text": "fuels",
+"truth_path": "depot"
+},
+{
+"text": "garden chemicals",
+"truth_path": "depot"
+},
+{
+"text": "gas",
+"truth_path": "depot"
+},
+{
+"text": "truck battery",
+"truth_path": "depot"
+},
+{
+"text": "gel ice packs",
+"truth_path": "depot"
+},
+{
+"text": "gel packs",
+"truth_path": "depot"
+},
+{
+"text": "glue",
+"truth_path": "depot"
+},
+{
+"text": "plastic hand sanitizer bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "iPhone, Android phone, iPad",
+"truth_path": "depot"
+},
+{
+"text": "hair dye",
+"truth_path": "depot"
+},
+{
+"text": "hand sanitizer",
+"truth_path": "depot"
+},
+{
+"text": "hearing aid battery",
+"truth_path": "depot"
+},
+{
+"text": "helium tanks",
+"truth_path": "depot"
+},
+{
+"text": "lye",
+"truth_path": "depot"
+},
+{
+"text": "herbicides",
+"truth_path": "depot"
+},
+{
+"text": "hot",
+"truth_path": "depot"
+},
+{
+"text": "household batteries",
+"truth_path": "depot"
+},
+{
+"text": "household cleaning products",
+"truth_path": "depot"
+},
+{
+"text": "household furnace fuel filters",
+"truth_path": "depot"
+},
+{
+"text": "hydrochloric acid",
+"truth_path": "depot"
+},
+{
+"text": "ice packs",
+"truth_path": "depot"
+},
+{
+"text": "insect repellents",
+"truth_path": "depot"
+},
+{
+"text": "insecticides",
+"truth_path": "depot"
+},
+{
+"text": "Javex bleach",
+"truth_path": "depot"
+},
+{
+"text": "kerosene",
+"truth_path": "depot"
+},
+{
+"text": "Krazy glue",
+"truth_path": "depot"
+},
+{
+"text": "lacquers",
+"truth_path": "depot"
+},
+{
+"text": "lacquer thinners",
+"truth_path": "depot"
+},
+{
+"text": "lamp oil",
+"truth_path": "depot"
+},
+{
+"text": "latex paints",
+"truth_path": "depot"
+},
+{
+"text": "lawn chemicals",
+"truth_path": "depot"
+},
+{
+"text": "lead acid battery",
+"truth_path": "depot"
+},
+{
+"text": "lighter fluid",
+"truth_path": "depot"
+},
+{
+"text": "liquid paper",
+"truth_path": "depot"
+},
+{
+"text": "lithium ion (Li-Ion) battery",
+"truth_path": "depot"
+},
+{
+"text": "lubricants",
+"truth_path": "depot"
+},
+{
+"text": "marine paints",
+"truth_path": "depot"
+},
+{
+"text": "masonry paints",
+"truth_path": "depot"
+},
+{
+"text": "mercury switch",
+"truth_path": "depot"
+},
+{
+"text": "mercury thermometer",
+"truth_path": "depot"
+},
+{
+"text": "mercury thermostat",
+"truth_path": "depot"
+},
+{
+"text": "mineral spirits",
+"truth_path": "depot"
+},
+{
+"text": "Miracle Grow",
+"truth_path": "depot"
+},
+{
+"text": "motor oil",
+"truth_path": "depot"
+},
+{
+"text": "video game consoles, peripherals",
+"truth_path": "depot"
+},
+{
+"text": "wireless adapters",
+"truth_path": "depot"
+},
+{
+"text": "watch battery",
+"truth_path": "depot"
+},
+{
+"text": "motorcycle battery",
+"truth_path": "depot"
+},
+{
+"text": "disinfectants",
+"truth_path": "depot"
+},
+{
+"text": "muriatic acid",
+"truth_path": "depot"
+},
+{
+"text": "nail polish",
+"truth_path": "depot"
+},
+{
+"text": "nail polish remover",
+"truth_path": "depot"
+},
+{
+"text": "naphtha",
+"truth_path": "depot"
+},
+{
+"text": "nickel cadmium (Ni-Cd) battery",
+"truth_path": "depot"
+},
+{
+"text": "oil filters",
+"truth_path": "depot"
+},
+{
+"text": "single-use face mask",
+"truth_path": "landfill"
+},
+{
+"text": "oil paints",
+"truth_path": "depot"
+},
+{
+"text": "oil-based paints",
+"truth_path": "depot"
+},
+{
+"text": "oven cleaner",
+"truth_path": "depot"
+},
+{
+"text": "oxygen tanks",
+"truth_path": "depot"
+},
+{
+"text": "masonry sealers",
+"truth_path": "depot"
+},
+{
+"text": "paints",
+"truth_path": "depot"
+},
+{
+"text": "floppy discs",
+"truth_path": "landfill"
+},
+{
+"text": "paint strippers",
+"truth_path": "depot"
+},
+{
+"text": "paint thinners",
+"truth_path": "depot"
+},
+{
+"text": "paraffin oil",
+"truth_path": "depot"
+},
+{
+"text": "Peglyte",
+"truth_path": "depot"
+},
+{
+"text": "perfumes",
+"truth_path": "depot"
+},
+{
+"text": "perm solution",
+"truth_path": "depot"
+},
+{
+"text": "pesticides",
+"truth_path": "depot"
+},
+{
+"text": "nickel zinc (Ni-Zn) battery",
+"truth_path": "depot"
+},
+{
+"text": "petroleum",
+"truth_path": "depot"
+},
+{
+"text": "pH buffer solution",
+"truth_path": "depot"
+},
+{
+"text": "photographic chemicals",
+"truth_path": "depot"
+},
+{
+"text": "polyethylene glycol solution",
+"truth_path": "depot"
+},
+{
+"text": "swimming pool chemicals",
+"truth_path": "depot"
+},
+{
+"text": "portable cell phone charger",
+"truth_path": "depot"
+},
+{
+"text": "fluorescent light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "propane tanks",
+"truth_path": "depot"
+},
+{
+"text": "melamine",
+"truth_path": "depot"
+},
+{
+"text": "propylene glycol",
+"truth_path": "depot"
+},
+{
+"text": "rat poison",
+"truth_path": "depot"
+},
+{
+"text": "rechargeable battery",
+"truth_path": "depot"
+},
+{
+"text": "roof sealers",
+"truth_path": "depot"
+},
+{
+"text": "roofing tar",
+"truth_path": "depot"
+},
+{
+"text": "Roundup weed & grass killer",
+"truth_path": "depot"
+},
+{
+"text": "sealants",
+"truth_path": "depot"
+},
+{
+"text": "shellac",
+"truth_path": "depot"
+},
+{
+"text": "shoe cream",
+"truth_path": "depot"
+},
+{
+"text": "brake fluids",
+"truth_path": "depot"
+},
+{
+"text": "auto body filters",
+"truth_path": "depot"
+},
+{
+"text": "silver oxide battery",
+"truth_path": "depot"
+},
+{
+"text": "solvents",
+"truth_path": "depot"
+},
+{
+"text": "USB flash drives",
+"truth_path": "depot"
+},
+{
+"text": "spray paints",
+"truth_path": "depot"
+},
+{
+"text": "stains",
+"truth_path": "depot"
+},
+{
+"text": "stain blocking paints",
+"truth_path": "depot"
+},
+{
+"text": "industrial aerosol paints",
+"truth_path": "depot"
+},
+{
+"text": "Super Glue",
+"truth_path": "depot"
+},
+{
+"text": "textured paints",
+"truth_path": "depot"
+},
+{
+"text": "turpentine",
+"truth_path": "depot"
+},
+{
+"text": "undercoat paints",
+"truth_path": "depot"
+},
+{
+"text": "urethane",
+"truth_path": "depot"
+},
+{
+"text": "vacuum tube",
+"truth_path": "depot"
+},
+{
+"text": "varnish",
+"truth_path": "depot"
+},
+{
+"text": "vehicle battery",
+"truth_path": "depot"
+},
+{
+"text": "vehicle engine antifreeze",
+"truth_path": "depot"
+},
+{
+"text": "vehicle engine coolants",
+"truth_path": "depot"
+},
+{
+"text": "water-based paints",
+"truth_path": "depot"
+},
+{
+"text": "WD-40",
+"truth_path": "depot"
+},
+{
+"text": "weed killers",
+"truth_path": "depot"
+},
+{
+"text": "weed sprays",
+"truth_path": "depot"
+},
+{
+"text": "white gas",
+"truth_path": "depot"
+},
+{
+"text": "whitener",
+"truth_path": "depot"
+},
+{
+"text": "alcohol-based aftershave",
+"truth_path": "depot"
+},
+{
+"text": "window",
+"truth_path": "depot"
+},
+{
+"text": "Wite-Out",
+"truth_path": "depot"
+},
+{
+"text": "wood finishing oils",
+"truth_path": "depot"
+},
+{
+"text": "insect repellent cans",
+"truth_path": "recycling"
+},
+{
+"text": "zinc air battery",
+"truth_path": "depot"
+},
+{
+"text": "zinc carbon battery",
+"truth_path": "depot"
+},
+{
+"text": "lighter (with fluid)",
+"truth_path": "depot"
+},
+{
+"text": "Zippo lighter (with fluid)",
+"truth_path": "depot"
+},
+{
+"text": "Bic lighter (with fluid)",
+"truth_path": "depot"
+},
+{
+"text": "anti-fungal creams",
+"truth_path": "depot"
+},
+{
+"text": "anti-bacterial creams",
+"truth_path": "depot"
+},
+{
+"text": "drugs",
+"truth_path": "depot"
+},
+{
+"text": "epinephrine auto injectors",
+"truth_path": "depot"
+},
+{
+"text": "epipen",
+"truth_path": "depot"
+},
+{
+"text": "hypodermic needle",
+"truth_path": "depot"
+},
+{
+"text": "inhaler",
+"truth_path": "depot"
+},
+{
+"text": "insulin pens",
+"truth_path": "depot"
+},
+{
+"text": "lancets",
+"truth_path": "depot"
+},
+{
+"text": "medical injectors",
+"truth_path": "depot"
+},
+{
+"text": "X-Acto knife",
+"truth_path": "landfill"
+},
+{
+"text": "medicine",
+"truth_path": "depot"
+},
+{
+"text": "needles (healthcare)",
+"truth_path": "depot"
+},
+{
+"text": "pharmaceuticals",
+"truth_path": "depot"
+},
+{
+"text": "pills",
+"truth_path": "depot"
+},
+{
+"text": "prescription medications",
+"truth_path": "depot"
+},
+{
+"text": "ammonia-based cleaners",
+"truth_path": "depot"
+},
+{
+"text": "rubbing alcohol",
+"truth_path": "depot"
+},
+{
+"text": "medical sharps",
+"truth_path": "depot"
+},
+{
+"text": "supplements",
+"truth_path": "depot"
+},
+{
+"text": "syringes",
+"truth_path": "depot"
+},
+{
+"text": "Ventolin inhaler (not empty)",
+"truth_path": "depot"
+},
+{
+"text": "vitamins",
+"truth_path": "depot"
+},
+{
+"text": "over-the-counter medications",
+"truth_path": "depot"
+},
+{
+"text": "projectile flares (used)",
+"truth_path": "landfill"
+},
+{
+"text": "UV and germicidal light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "projector light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "antenna tower",
+"truth_path": "depot"
+},
+{
+"text": "isopropyl alcohol",
+"truth_path": "depot"
+},
+{
+"text": "cardboard (waxed)",
+"truth_path": "landfill"
+},
+{
+"text": "reusable face mask",
+"truth_path": "landfill"
+},
+{
+"text": "contact cement thinners",
+"truth_path": "depot"
+},
+{
+"text": "cassette",
+"truth_path": "depot"
+},
+{
+"text": "power tools (with non-removable batteries)",
+"truth_path": "depot"
+},
+{
+"text": "carbon monoxide alarms",
+"truth_path": "depot"
+},
+{
+"text": "road flares (used)",
+"truth_path": "landfill"
+},
+{
+"text": "fungicides",
+"truth_path": "depot"
+},
+{
+"text": "electric bike",
+"truth_path": "depot"
+},
+{
+"text": "Global Positioning System (GPS) receivers",
+"truth_path": "depot"
+},
+{
+"text": "speaker docking stations",
+"truth_path": "depot"
+},
+{
+"text": "webcams",
+"truth_path": "depot"
+},
+{
+"text": "plastic paint bag (empty)",
+"truth_path": "landfill"
+},
+{
+"text": "shattered glass",
+"truth_path": "landfill"
+},
+{
+"text": "election signs (any material)",
+"truth_path": "landfill"
+},
+{
+"text": "Wi-Fi light bulbs",
+"truth_path": "depot"
+},
+{
+"text": "light ballasts without PCBs",
+"truth_path": "landfill"
+},
+{
+"text": "docking stations for laptops, phones etc.",
+"truth_path": "depot"
+},
+{
+"text": "key fobs",
+"truth_path": "landfill"
+},
+{
+"text": "air fryers",
+"truth_path": "landfill"
+},
+{
+"text": "fan",
+"truth_path": "landfill"
+},
+{
+"text": "isopropanol",
+"truth_path": "depot"
+},
+{
+"text": "clown wig",
+"truth_path": "landfill"
+},
+{
+"text": "wig",
+"truth_path": "landfill"
+},
+{
+"text": "avocado peel & pit",
+"truth_path": "compost"
+},
+{
+"text": "avocado",
+"truth_path": "compost"
+},
+{
+"text": "paper airplane",
+"truth_path": "recycling"
+},
+{
+"text": "contact lens blister pack",
+"truth_path": "landfill"
+},
+{
+"text": "plastic sheet protectors",
+"truth_path": "landfill"
+},
+{
+"text": "VHS tape",
+"truth_path": "recycling"
+},
+{
+"text": "single-serve condiment (e.g. ketchup, mustard, soy sauce) packets",
+"truth_path": "landfill"
+},
+{
+"text": "bicycle tire",
+"truth_path": "landfill"
+},
+{
+"text": "boxboard cans",
+"truth_path": "recycling"
+},
+{
+"text": "cardboard cocoa powder cans",
+"truth_path": "recycling"
+},
+{
+"text": "space heater",
+"truth_path": "landfill"
+},
+{
+"text": "Tim Horton's Take 12",
+"truth_path": "recycling"
+},
+{
+"text": "wood pellet kitty",
+"truth_path": "compost"
+},
+{
+"text": "cardboard raisins cans",
+"truth_path": "recycling"
+},
+{
+"text": "bamboo toothbrush",
+"truth_path": "landfill"
+},
+{
+"text": "bamboo wipes",
+"truth_path": "landfill"
+},
+{
+"text": "beeswax food wraps",
+"truth_path": "landfill"
+},
+{
+"text": "cellulose sponge",
+"truth_path": "landfill"
+},
+{
+"text": "compostable burger",
+"truth_path": "landfill"
+},
+{
+"text": "compostable dental floss",
+"truth_path": "landfill"
+},
+{
+"text": "compostable fork",
+"truth_path": "landfill"
+},
+{
+"text": "compostable plastic cups",
+"truth_path": "landfill"
+},
+{
+"text": "compostable wipes",
+"truth_path": "landfill"
+},
+{
+"text": "corn-based plastic",
+"truth_path": "landfill"
+},
+{
+"text": "loofah",
+"truth_path": "landfill"
+},
+{
+"text": "lyocell wipes",
+"truth_path": "landfill"
+},
+{
+"text": "omnidegradable paper",
+"truth_path": "landfill"
+},
+{
+"text": "oxo-degradable plastic",
+"truth_path": "landfill"
+},
+{
+"text": "paper container lined with PLA",
+"truth_path": "landfill"
+},
+{
+"text": "PLA (polylactide",
+"truth_path": "landfill"
+},
+{
+"text": "plant",
+"truth_path": "landfill"
+},
+{
+"text": "silk dental floss",
+"truth_path": "landfill"
+},
+{
+"text": "Tencel wipes",
+"truth_path": "landfill"
+},
+{
+"text": "molded pulp vegetable trays",
+"truth_path": "recycling"
+},
+{
+"text": "inflatable water tubes",
+"truth_path": "landfill"
+},
+{
+"text": "silicone items (e.g. baking mat, muffin cups, spatula, bowl covers)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic hair spray bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "food grease",
+"truth_path": "compost"
+},
+{
+"text": "cell phone battery",
+"truth_path": "depot"
+},
+{
+"text": "engine oil containers",
+"truth_path": "depot"
+},
+{
+"text": "freon cylinders",
+"truth_path": "depot"
+},
+{
+"text": "tin cans",
+"truth_path": "recycling"
+},
+{
+"text": "broken glass",
+"truth_path": "landfill"
+},
+{
+"text": "hydraulic fluid containers",
+"truth_path": "depot"
+},
+{
+"text": "motor oil bottles",
+"truth_path": "depot"
+},
+{
+"text": "nitrogen cylinders",
+"truth_path": "depot"
+},
+{
+"text": "transmission fluid containers",
+"truth_path": "depot"
+},
+{
+"text": "wood sealers",
+"truth_path": "depot"
+},
+{
+"text": "xylene",
+"truth_path": "depot"
+},
+{
+"text": "anti-rust paints",
+"truth_path": "depot"
+},
+{
+"text": "automatic transmission filters",
+"truth_path": "depot"
+},
+{
+"text": "carbon dioxide cylinders",
+"truth_path": "depot"
+},
+{
+"text": "COVID-19 rapid test kits",
+"truth_path": "landfill"
+},
+{
+"text": "caustic soda",
+"truth_path": "depot"
+},
+{
+"text": "craft aerosol paints",
+"truth_path": "depot"
+},
+{
+"text": "deck paints",
+"truth_path": "depot"
+},
+{
+"text": "enamel paints",
+"truth_path": "depot"
+},
+{
+"text": "ethanol",
+"truth_path": "depot"
+},
+{
+"text": "floor coatings",
+"truth_path": "depot"
+},
+{
+"text": "methanol",
+"truth_path": "depot"
+},
+{
+"text": "methylene chloride",
+"truth_path": "depot"
+},
+{
+"text": "sodium hydroxide",
+"truth_path": "depot"
+},
+{
+"text": "stucco paints",
+"truth_path": "depot"
+},
+{
+"text": "toluene",
+"truth_path": "depot"
+},
+{
+"text": "wood preservatives",
+"truth_path": "depot"
+},
+{
+"text": "dead squirrel",
+"truth_path": "landfill"
+},
+{
+"text": "cigar",
+"truth_path": "landfill"
+},
+{
+"text": "compostable coffee pods",
+"truth_path": "landfill"
+},
+{
+"text": "paper cups (cone-shaped)",
+"truth_path": "landfill"
+},
+{
+"text": "plastic sticky notes",
+"truth_path": "landfill"
+},
+{
+"text": "soy waxed paper",
+"truth_path": "landfill"
+},
+{
+"text": "needles (sewing)",
+"truth_path": "landfill"
+},
+{
+"text": "bug spray cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic bug spray bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "plastic insect repellent bottles (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "sunscreen spray cans (empty)",
+"truth_path": "recycling"
+},
+{
+"text": "black foam",
+"truth_path": "landfill"
+},
+{
+"text": "sports equipment (balls, gloves, racket",
+"truth_path": "landfill"
+},
+{
+"text": "automotive aerosol paints",
+"truth_path": "depot"
+},
+{
+"text": "pressurized gas cylinders",
+"truth_path": "depot"
+},
+{
+"text": "paper",
+"truth_path": "landfill"
+},
+{
+"text": "ring lights",
+"truth_path": "landfill"
+},
+{
+"text": "headlamps",
+"truth_path": "landfill"
+},
+{
+"text": "bike",
+"truth_path": "landfill"
+}
+]
+}
