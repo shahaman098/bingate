@@ -34,7 +34,9 @@ To check BinGate outside its own demo data, `python3 tools/real_city_test.py` ru
 - BinGate as shipped answers only **10%** and is wrong on **25%** of those: about 2.5 times fewer wrong answers, but above its own budget, because its calibration came from the demo catalog, not Toronto.
 - Recalibrated the BinGate way (threshold chosen on half of Toronto's items, checked on the other half), the gate finds **no threshold it can defend and answers nothing**, instead of being wrong 63% of the time.
 
-That last line is the point of BinGate: when the model does not fit a city, the gate says so instead of guessing. It also shows what a real deployment needs: a council pack plus that council's labelled items to calibrate on, which is exactly the swap BinGate is built for.
+- Given the city's own labels, it works: BinGate learns Toronto's words from 918 items, picks its threshold on 459 more, and is tested on 460 it never saw. Always answering is wrong on **37%** of them. At a 0.15 error budget the gate answers 41 (9%) with **0 wrong** (95% upper bound 0.086); at a 0.25 budget it answers 61% with 23.6% wrong, still under the budget.
+
+The third line is the point of BinGate: when the model does not fit a city, the gate says so instead of guessing. It also shows what a real deployment needs: a council pack plus that council's labelled items to calibrate on, which is exactly the swap BinGate is built for.
 
 ---
 
