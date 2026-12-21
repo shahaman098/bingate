@@ -483,7 +483,7 @@ def test_real_council_pack() -> None:
     from bingate.freetext import try_item
     pack = json.loads((ROOT / "rule_packs" / "hillingdon_uk.json").read_text(encoding="utf-8"))
     cites = [r["citation"] for v in pack["paths"].values() for r in v["rules"]] + [o["citation"] for o in pack["route_overrides"]]
-    assert_true(all("hillingdon.gov.uk" in c for c in cites), "every Hillingdon rule must cite a hillingdon.gov.uk page")
+    assert_true(all("https://pre.hillingdon.gov.uk/" in c for c in cites), "every Hillingdon rule must cite the council page it came from (pre.hillingdon.gov.uk, checked by hand on 21 Dec 2026)")
     blob = json.dumps(pack)
     for word in ("Riverton", "Blue Bin", "Green Cart", "Grey Cart"):
         assert_true(word not in blob, f"Hillingdon pack still mentions {word}")
@@ -498,7 +498,7 @@ def test_real_council_pack() -> None:
     assert_true(not (egg["decision"] == "ACCEPT" and egg["path"] == "compost"), f"egg box must not go to the food caddy in Hillingdon: {egg}")
     for t in ("petrol can", "jar of pills", "gas canister"):
         h = try_item(t, pack_file="hillingdon_uk.json")
-        assert_true(h["decision"] == "ABSTAIN" and "waste and recycling centre" in h["safe_fallback"], f"hazard under Hillingdon: {h}")
+        assert_true(h["decision"] == "ABSTAIN" and "waste and recycling centre" in h["safe_fallback"] and "safe advice" in h["safe_fallback"], f"hazard under Hillingdon: {h}")
     print(f"       Hillingdon pack: {len(cites)} rules, all cite hillingdon.gov.uk")
 
 

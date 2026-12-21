@@ -32,4 +32,4 @@ Python 3 standard library, vanilla HTML/CSS/JS, inline SVG, JSON rule packs and 
 - Public GitHub repository and Devpost submission: pending entrant account actions (see `HANDOFF.md`); the build rules for this session prohibited pushing or publishing.
 
 
-Besides the fictional Riverton packs, BinGate ships a real rule pack for the London Borough of Hillingdon, quoted from the council's own pages (21 Dec 2026), with every rule linking its source. Switching packs changes bins, citations and local routes without code changes; held-out results are unchanged. Not endorsed by the council.
+Besides the fictional Riverton packs, BinGate ships a real rule pack for the London Borough of Hillingdon, built from the council's own pages (21 Dec 2026), with every rule linking its source and BinGate's own inferences marked as such. Switching packs changes bins, citations and local routes without code changes; held-out results are unchanged. Not endorsed by the council.

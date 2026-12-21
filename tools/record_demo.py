@@ -35,7 +35,7 @@ SCENES = [
     ("S7_gateoff", "Turn the gate off and the PLA cup goes straight back to the wrong compost bin. The gate is doing the work.", "gateoff"),
     ("S8_swap", "Swap in the twenty twenty-seven rule pack file and every citation and route updates, with no code changes.", "swap"),
     ("S9_try", "Now type anything. A coke can is accepted to the Blue Bin with its rule. But a can full of cigarette butts is stopped: the contamination check will not risk a whole recycling load, and asks if it was emptied and rinsed. Say yes, and it is accepted. A petrol can never reaches any cart.", "try"),
-    ("S10_council", "And these are not just demo rules. Switch to the real Hillingdon Council pack, quoted from the council's own pages. Bins and citations change with no code change. Type vape: the council's library electricals bins do not take vapes, and BinGate says so, with the source. Same gate, zero held-out mistakes, and eighteen offline tests.", "council"),
+    ("S10_council", "And these are not just demo rules. Switch to the real Hillingdon Council pack, built from the council's own pages. Bins and citations change with no code change. Type vape: the council's library electricals bins do not take vapes, and BinGate says so, with the source. Same gate, zero held-out mistakes, and eighteen offline tests.", "council"),
 ]
 
 
