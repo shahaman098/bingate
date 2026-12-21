@@ -205,6 +205,10 @@ def main() -> int:
                 page.locator("#try-input").type("vape", delay=80)
                 page.click("#try-form button[type=submit]")
                 page.wait_for_function("document.querySelector('#try-result').textContent.includes('hillingdon.gov.uk')")
+                # The Toronto sentence starts about 58% into this scene: show the header chip that carries it.
+                sleep_until(start + dur * 0.58)
+                page.evaluate("window.scrollTo({top: 0, behavior: 'smooth'})")
+                page.evaluate("(() => { const c = document.querySelector('.disclosures .real-data'); if (c) { c.style.outline = '3px solid #2c7a4b'; c.style.outlineOffset = '3px'; } })()")
             elif action == "swap":
                 page.evaluate("window.scrollTo(0, 0)")
                 page.locator("#gate-toggle").check()
