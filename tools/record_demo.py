@@ -144,7 +144,7 @@ pre{{margin:0;background:#16201b;border:1px solid #2c3d33;border-radius:8px;padd
             page.evaluate("""(sched) => {
               let el = document.getElementById('__cap');
               if (!el) { el = document.createElement('div'); el.id = '__cap';
-                el.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:1100px;background:rgba(0,0,0,.78);color:#fff;font:600 20px/1.35 -apple-system,Helvetica,Arial,sans-serif;padding:8px 16px;border-radius:8px;z-index:2147483647;text-align:center;pointer-events:none';
+                el.style.cssText = 'position:fixed;left:16px;bottom:14px;max-width:800px;background:rgba(0,0,0,.78);color:#fff;font:600 20px/1.35 -apple-system,Helvetica,Arial,sans-serif;padding:8px 16px;border-radius:8px;z-index:2147483647;text-align:left;pointer-events:none';
                 document.body.appendChild(el); }
               (window.__capT || []).forEach(clearTimeout);
               window.__capT = sched.map(([ms, t]) => setTimeout(() => { el.textContent = t; }, ms));
