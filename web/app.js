@@ -160,7 +160,8 @@
       ? `raw ${esc(r.raw_top_path)} ${fmt(r.raw_top_conf, 3)}, next ${esc(r.second_path)} ${fmt(r.second_conf, 3)}`
       : "raw scores flat (no cues), so no candidate bin";
     const meta = `<div class="card-meta">calibrated ${fmt(r.calibrated, 3)} vs threshold ${thr} &middot; ${rawLine}</div>
-      <div class="card-meta">words the model used: ${cueList(r.matched_cues)}</div>`;
+      <div class="card-meta">words the model used: ${cueList(r.matched_cues)}</div>
+      ${(r.read_as && r.read_as.materials.length) ? `<div class="card-meta">read "${r.read_as.from_words.map(esc).join('", "')}" as material: ${r.read_as.materials.map(esc).join("; ")} (typed-item lexicon)</div>` : ""}`;
     if (r.decision === "ACCEPT") {
       return `<div class="try-card accepted">
         <div class="card-line"><span class="status-pill status-accept">ACCEPT</span><span class="card-bin">${esc(r.bin)}</span></div>
@@ -172,7 +173,14 @@
     const opts = (r.question_options || []).map((o) =>
       `<button type="button" class="btn btn-small" data-try-option="${esc(o.id)}">${esc(o.label)}</button>`).join("");
     const q = r.question && opts ? `<div class="try-question"><strong>${esc(r.question)}</strong><div class="question-options">${opts}</div></div>` : "";
-    const conf = r.top_confusable_bin ? `<div class="card-note">Torn between ${esc(r.top_confusable_bin)} and ${esc(r.next_bin)} (gap ${fmt(r.confidence_gap, 3)})</div>` : "";
+    let conf = "";
+    if (r.abstain_reason === "contaminated") {
+      conf = `<div class="card-note">The gate alone would accept ${esc(r.top_confusable_bin)}; the contamination check stops it until you answer.</div>`;
+    } else if (r.top_confusable_bin) {
+      conf = r.confidence_gap >= 0.5
+        ? `<div class="card-note">Leans ${esc(r.top_confusable_bin)}, but not by enough for the gate to trust it</div>`
+        : `<div class="card-note">Torn between ${esc(r.top_confusable_bin)} and ${esc(r.next_bin)} (gap ${fmt(r.confidence_gap, 3)})</div>`;
+    }
     return `<div class="try-card abstained">
       <div class="card-line"><span class="status-pill status-abstain">ABSTAIN</span><span class="card-bin">no bin given</span></div>
       <div class="card-name">${esc(r.text)}</div>${answered}

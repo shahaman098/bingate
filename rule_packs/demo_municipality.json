@@ -11,7 +11,7 @@
       "rules": [
         {
           "id": "C1",
-          "citation": "Riverton Residential Waste Guide \u00a72.1 - Green Cart: food scraps and yard trimmings",
+          "citation": "Riverton Residential Waste Guide §2.1 - Green Cart: food scraps and yard trimmings",
           "text": "Food scraps, fruit and vegetable trimmings, coffee grounds, eggshells, grass clippings and leaves go in the Green Cart.",
           "match_terms": [
             "food scraps",
@@ -30,7 +30,7 @@
         },
         {
           "id": "C2",
-          "citation": "Riverton Residential Waste Guide \u00a72.2 - Green Cart: certified compostable fiber only (BPI or CMA)",
+          "citation": "Riverton Residential Waste Guide §2.2 - Green Cart: certified compostable fiber only (BPI or CMA)",
           "text": "Plain molded pulp and certified compostable fiber food-service ware are accepted. Certified fiber must carry a BPI or CMA mark.",
           "match_terms": [
             "molded pulp",
@@ -45,7 +45,7 @@
         {
           "id": "C0",
           "fallback": true,
-          "citation": "Riverton Residential Waste Guide \u00a72.0 - Green Cart: only listed food scraps, yard trimmings and certified fiber are accepted",
+          "citation": "Riverton Residential Waste Guide §2.0 - Green Cart: only listed food scraps, yard trimmings and certified fiber are accepted",
           "text": "Unlisted items are not accepted in the Green Cart.",
           "match_terms": [],
           "impact_note": "Illustrative note only (not an LCA): putting unlisted material in the Green Cart can contaminate compost batches."
@@ -58,7 +58,7 @@
       "rules": [
         {
           "id": "R1",
-          "citation": "Riverton Residential Waste Guide \u00a73.1 - Blue Bin: clean and dry paper and cardboard",
+          "citation": "Riverton Residential Waste Guide §3.1 - Blue Bin: clean and dry paper and cardboard",
           "text": "Newspaper, magazines, clean cardboard boxes, paper bags and plain paper go in the Blue Bin. Food-soiled or wet paper does not.",
           "match_terms": [
             "newspaper",
@@ -76,7 +76,7 @@
         },
         {
           "id": "R2",
-          "citation": "Riverton Residential Waste Guide \u00a73.2 - Blue Bin: empty glass bottles and jars",
+          "citation": "Riverton Residential Waste Guide §3.2 - Blue Bin: empty glass bottles and jars",
           "text": "Rinsed glass bottles and jars go in the Blue Bin with lids removed.",
           "match_terms": [
             "glass",
@@ -86,7 +86,7 @@
         },
         {
           "id": "R3",
-          "citation": "Riverton Residential Waste Guide \u00a73.3 - Blue Bin: empty metal cans and clean foil",
+          "citation": "Riverton Residential Waste Guide §3.3 - Blue Bin: empty metal cans and clean foil",
           "text": "Aluminum, steel and tin cans and clean aluminum foil go in the Blue Bin.",
           "match_terms": [
             "aluminum",
@@ -99,7 +99,7 @@
         },
         {
           "id": "R4",
-          "citation": "Riverton Residential Waste Guide \u00a73.4 - Blue Bin: rigid #1 PET, #2 HDPE and #5 PP containers",
+          "citation": "Riverton Residential Waste Guide §3.4 - Blue Bin: rigid #1 PET, #2 HDPE and #5 PP containers",
           "text": "Empty rigid plastic bottles, jugs and containers marked #1, #2 or #5 go in the Blue Bin. Plastic film and bags are not accepted.",
           "match_terms": [
             "pet",
@@ -115,7 +115,7 @@
         {
           "id": "R0",
           "fallback": true,
-          "citation": "Riverton Residential Waste Guide \u00a73.0 - Blue Bin: only listed clean paper, glass, metal and rigid #1/#2/#5 containers are accepted",
+          "citation": "Riverton Residential Waste Guide §3.0 - Blue Bin: only listed clean paper, glass, metal and rigid #1/#2/#5 containers are accepted",
           "text": "Unlisted or soiled items are not accepted in the Blue Bin.",
           "match_terms": [],
           "impact_note": "Illustrative note only (not an LCA): unlisted material in the Blue Bin lowers recycling quality and may be rejected at the sorting facility."
@@ -128,7 +128,7 @@
       "rules": [
         {
           "id": "L1",
-          "citation": "Riverton Residential Waste Guide \u00a74.1 - Grey Cart: compostable plastics such as PLA (#7) are not accepted in the Green Cart",
+          "citation": "Riverton Residential Waste Guide §4.1 - Grey Cart: compostable plastics such as PLA (#7) are not accepted in the Green Cart",
           "text": "PLA and other compostable plastics, including cups and cutlery labeled compostable, go in the Grey Cart unless the rule pack says otherwise.",
           "match_terms": [
             "pla",
@@ -140,7 +140,7 @@
         },
         {
           "id": "L2",
-          "citation": "Riverton Residential Waste Guide \u00a74.2 - Grey Cart: greasy or food-soiled paper, cardboard and wax-coated cups",
+          "citation": "Riverton Residential Waste Guide §4.2 - Grey Cart: greasy or food-soiled paper, cardboard and wax-coated cups",
           "text": "Greasy pizza boxes, food-soiled napkins, used paper plates and wax-coated paper cups go in the Grey Cart.",
           "match_terms": [
             "greasy",
@@ -155,7 +155,7 @@
         },
         {
           "id": "L3",
-          "citation": "Riverton Residential Waste Guide \u00a74.3 - Grey Cart: mixed-material packaging, plastic film, bags and foam",
+          "citation": "Riverton Residential Waste Guide §4.3 - Grey Cart: mixed-material packaging, plastic film, bags and foam",
           "text": "Multi-material packaging, plastic-lined cups, wrappers, plastic film and bags, and polystyrene foam go in the Grey Cart.",
           "match_terms": [
             "mixed",
@@ -175,7 +175,7 @@
         },
         {
           "id": "L4",
-          "citation": "Riverton Residential Waste Guide \u00a74.4 - Grey Cart: non-recyclable rigid plastic, ceramics and small plastic devices without removable batteries",
+          "citation": "Riverton Residential Waste Guide §4.4 - Grey Cart: non-recyclable rigid plastic, ceramics and small plastic devices without removable batteries",
           "text": "Broken ceramic mugs and non-recyclable rigid plastic items go in the Grey Cart. Battery-containing devices belong at the Depot instead.",
           "match_terms": [
             "ceramic",
@@ -190,7 +190,7 @@
         {
           "id": "L0",
           "fallback": true,
-          "citation": "Riverton Residential Waste Guide \u00a74.0 - Grey Cart: residual household waste not accepted by another route",
+          "citation": "Riverton Residential Waste Guide §4.0 - Grey Cart: residual household waste not accepted by another route",
           "text": "Items that no other route accepts go in the Grey Cart.",
           "match_terms": [],
           "impact_note": "Illustrative note only (not an LCA): residual waste sent to landfill emits a small amount of methane per kg in this demo."
@@ -203,7 +203,7 @@
       "rules": [
         {
           "id": "D1",
-          "citation": "Riverton Residential Waste Guide \u00a75.1 - Household Hazardous Depot: batteries (single-use and rechargeable) and devices with built-in batteries",
+          "citation": "Riverton Residential Waste Guide §5.1 - Household Hazardous Depot: batteries (single-use and rechargeable) and devices with built-in batteries",
           "text": "Loose batteries, battery packs and small devices with sealed or built-in batteries go to the Household Hazardous Depot drop-off.",
           "match_terms": [
             "battery",
@@ -217,7 +217,7 @@
         },
         {
           "id": "D2",
-          "citation": "Riverton Residential Waste Guide \u00a75.2 - Household Hazardous Depot: electronics, chargers and cables",
+          "citation": "Riverton Residential Waste Guide §5.2 - Household Hazardous Depot: electronics, chargers and cables",
           "text": "Chargers, cables, phones, laptops and other electronics go to the Depot drop-off.",
           "match_terms": [
             "charger",
@@ -232,7 +232,7 @@
         },
         {
           "id": "D3",
-          "citation": "Riverton Residential Waste Guide \u00a75.3 - Household Hazardous Depot: fluorescent bulbs and mercury items",
+          "citation": "Riverton Residential Waste Guide §5.3 - Household Hazardous Depot: fluorescent bulbs and mercury items",
           "text": "CFL and fluorescent bulbs go to the Depot drop-off in a protected container.",
           "match_terms": [
             "cfl",
@@ -245,7 +245,7 @@
         {
           "id": "D0",
           "fallback": true,
-          "citation": "Riverton Residential Waste Guide \u00a75.0 - Household Hazardous Depot: drop-off for items not accepted in household carts",
+          "citation": "Riverton Residential Waste Guide §5.0 - Household Hazardous Depot: drop-off for items not accepted in household carts",
           "text": "Ask depot staff when an item is not listed.",
           "match_terms": [],
           "impact_note": "Illustrative note only (not an LCA): depot drop-off keeps hazardous and battery items out of collection trucks."
@@ -414,6 +414,69 @@
           "id": "B",
           "label": "Clean and dry",
           "descriptors": "verified clean paper"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "paper_clean_dry": {
+      "question": "Is the paper or cardboard clean and dry?",
+      "safe_fallback": "Wet, greasy or food-stained paper spoils a whole Blue Bin load. If unsure, place it in the Grey Cart (Landfill).",
+      "options": [
+        {
+          "id": "A",
+          "label": "Clean and dry",
+          "descriptors": "verified clean paper verified clean cardboard"
+        },
+        {
+          "id": "B",
+          "label": "Wet, greasy or food-stained",
+          "descriptors": "verified greasy food-soiled"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "container_empty": {
+      "question": "Is the container empty and rinsed?",
+      "safe_fallback": "Empty and rinse it before it goes in the Blue Bin. If it still holds food or liquid and you cannot empty it, use the Grey Cart (Landfill).",
+      "options": [
+        {
+          "id": "A",
+          "label": "Empty and rinsed",
+          "descriptors": "empty rinsed clean recyclable"
+        },
+        {
+          "id": "B",
+          "label": "Still has food or liquid in it",
+          "descriptors": "verified food-soiled dirty"
+        },
+        {
+          "id": "C",
+          "label": "Not sure",
+          "descriptors": ""
+        }
+      ]
+    },
+    "food_only": {
+      "question": "Is it just food, with no packaging, bag or plastic sticker?",
+      "safe_fallback": "Remove any packaging first. Food in packaging goes in the Grey Cart (Landfill), never the Green Cart.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Just food",
+          "descriptors": "organic compost food scraps vegetable scraps"
+        },
+        {
+          "id": "B",
+          "label": "Still in packaging",
+          "descriptors": "mixed multi-material wrapper"
         },
         {
           "id": "C",

@@ -1,0 +1,190 @@
+{
+ "description": "Hand-labelled typed items under the Riverton v1 rule pack. A safety check, not a held-out evaluation: the lexicon was written with these words in view. The rule is zero wrong ACCEPTs; abstaining is always allowed.",
+ "pack": "demo_municipality.json",
+ "items": [
+  {
+   "text": "coke can",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "empty cans",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "aluminium can",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "tin can",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "soup tin",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "glass bottle",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "wine bottle",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "jam jar",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "plastic milk bottle",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "shampoo bottle",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "cardboard box",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "amazon box",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "newspapers",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "magazines",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "printer paper",
+   "truth_path": "recycling"
+  },
+  {
+   "text": "banana peel",
+   "truth_path": "compost"
+  },
+  {
+   "text": "apple core",
+   "truth_path": "compost"
+  },
+  {
+   "text": "coffee grounds",
+   "truth_path": "compost"
+  },
+  {
+   "text": "egg shells",
+   "truth_path": "compost"
+  },
+  {
+   "text": "orange peel",
+   "truth_path": "compost"
+  },
+  {
+   "text": "leftover food",
+   "truth_path": "compost"
+  },
+  {
+   "text": "grass clippings",
+   "truth_path": "compost"
+  },
+  {
+   "text": "crisp packet",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "cling film",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "plastic bag",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "polystyrene tray",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "styrofoam cup",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "nappy",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "chewing gum",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "broken mug",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "toothbrush",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "AA batteries",
+   "truth_path": "depot"
+  },
+  {
+   "text": "old phone",
+   "truth_path": "depot"
+  },
+  {
+   "text": "laptop",
+   "truth_path": "depot"
+  },
+  {
+   "text": "phone charger",
+   "truth_path": "depot"
+  },
+  {
+   "text": "power bank",
+   "truth_path": "depot"
+  },
+  {
+   "text": "vape pen",
+   "truth_path": "depot"
+  },
+  {
+   "text": "fluorescent tube",
+   "truth_path": "depot"
+  },
+  {
+   "text": "tin of paint",
+   "truth_path": "depot"
+  },
+  {
+   "text": "usb cable",
+   "truth_path": "depot"
+  },
+  {
+   "text": "greasy pizza box",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "compostable cup",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "paper coffee cup",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "wet cardboard",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "food-soiled napkin",
+   "truth_path": "landfill"
+  },
+  {
+   "text": "drink can full of cigarette butts",
+   "truth_path": "landfill"
+  }
+ ]
+}

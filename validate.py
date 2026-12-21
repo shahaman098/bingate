@@ -406,10 +406,13 @@ def test_typed_item_gate() -> None:
         assert_true(r["citation"] and r["impact_note"], f"{text!r} accepted card lacks citation/impact note")
         assert_true(r["calibrated"] >= r["threshold"] - 1e-12, f"{text!r} accepted below threshold")
         assert_true(r["scored_in_metrics"] is False, "typed items must not be scored in metrics")
-    unknown = try_item("vape pen")
+    unknown = try_item("zorbled widget")
     assert_true(unknown["decision"] == "ABSTAIN" and unknown["abstain_reason"] == "no_known_cues", f"unknown item must abstain: {unknown}")
     assert_true("bin" not in unknown and unknown["top_confusable_bin"] is None, "no-cue abstain must not name a candidate bin")
-    assert_true("Hazardous Depot" in unknown["safe_fallback"], "device-like unknown must fall back to the depot")
+    assert_true("Hazardous Depot" in unknown["safe_fallback"], "unknown item fallback must mention the depot for anything with a battery")
+    vape = try_item("vape pen")
+    assert_true(vape["read_as"]["materials"] == ["electronic e-waste"], f"vape pen should read as e-waste only: {vape['read_as']}")
+    assert_true(vape["decision"] == "ACCEPT" and "Hazardous Depot" in vape["bin"] or vape["question"], f"vape pen should go to the depot or ask: {vape}")
     promoted = try_item("vape pen", answer="A")
     assert_true(promoted["decision"] == "ACCEPT" and "Hazardous Depot" in promoted["bin"], f"battery answer should promote to depot: {promoted}")
     cup = try_item("compostable cup")
@@ -470,6 +473,26 @@ def test_typed_item_safety_fuzz() -> None:
     assert_true(strict["decision"] == "ABSTAIN" and strict["abstain_reason"] == "no_threshold", "budget with no threshold must abstain typed items")
 
 
+
+def test_typed_safety_set() -> None:
+    from bingate.freetext import try_item
+    data = json.loads((ROOT / "data" / "typed_safety_set.json").read_text(encoding="utf-8"))
+    wrong = []
+    accepted = 0
+    for row in data["items"]:
+        r = try_item(row["text"], pack_file=data["pack"])
+        if r["decision"] == "ACCEPT":
+            accepted += 1
+            if r["path"] != row["truth_path"]:
+                wrong.append(f"{row['text']!r} -> {r['path']} (truth {row['truth_path']})")
+    assert_true(not wrong, "wrong typed ACCEPTs: " + "; ".join(wrong))
+    assert_true(accepted >= len(data["items"]) // 3, f"typed coverage collapsed: {accepted}/{len(data['items'])}")
+    print(f"       typed safety set: {accepted}/{len(data['items'])} accepted, 0 wrong")
+    dirty = try_item("drink can full of cigarette butts")
+    assert_true(dirty["decision"] == "ABSTAIN" and dirty["abstain_reason"] == "contaminated", f"contaminated can must abstain: {dirty}")
+    cleaned = try_item("drink can full of cigarette butts", answer="A")
+    assert_true(cleaned["decision"] in ("ACCEPT", "ABSTAIN"), "answered contaminated item must still be scored")
+
 def test_network_free() -> None:
     assert_true(NETWORK_ATTEMPTS["count"] == 0, f"validation attempted {NETWORK_ATTEMPTS['count']} network socket calls")
     # Sanity: the guard itself is active (then restore the counter for reporting).
@@ -501,6 +524,7 @@ def main() -> int:
         ("typed item: same gate, accepts known items, abstains on unknown, promotes on answer, metrics untouched", test_typed_item_gate),
         ("typed item and request hardening: empty, oversized, control chars, bad answers, bad budgets fail closed", test_typed_item_input_hardening),
         ("typed item safety fuzz: 400 random inputs never accept without cues and hazards fall back to the depot", test_typed_item_safety_fuzz),
+        ("typed safety set: hand-labelled everyday items get zero wrong ACCEPTs; contamination blocks clean loads", test_typed_safety_set),
         ("validation completes without any network call", test_network_free),
     ]
     print("BinGate deterministic validation harness")

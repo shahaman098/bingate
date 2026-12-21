@@ -13,8 +13,10 @@ Safety rules on top of the gate (fail closed):
 """
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .calibrator import calibrated_score
@@ -23,20 +25,32 @@ from .engine import RULE_DIR, build_state, resolve_pack_path
 from .rules import load_rule_pack, resolve_card, routed_path
 
 MAX_TEXT_LEN = 160
+LEXICON_PATH = Path(__file__).resolve().parent.parent / "data" / "typed_lexicon.json"
+_NO_SINGULAR = {"glass", "grass", "leaves", "scraps", "grounds", "eggshells", "batteries", "wipes",
+                "headphones", "earbuds", "trimmings", "weeds", "flowers", "crisps", "nappies", "chips", "less", "this", "gas"}
 _CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 
 # Which clarifying question fits a typed item, checked in order.
 _CLARIFY_HINTS = [
-    ("device_battery", ("battery", "batteries", "vape", "e-cig", "phone", "laptop", "tablet", "toy",
+    ("device_battery", ("battery", "batteries", "vape", "e-cig", "e-cigarette", "phone", "laptop", "tablet", "toy",
                         "electronic", "power bank", "charger", "headphones", "earbuds", "watch", "device")),
     ("cup_lining", ("paper cup", "coffee cup", "takeaway cup", "takeout cup")),
     ("cup_pla_or_pet", ("cup", "pla", "bioplastic")),
-    ("box_greasy", ("pizza", "greasy", "oily")),
     ("napkin_soiled", ("napkin", "tissue", "paper towel", "kitchen roll")),
+    ("box_greasy", ("pizza", "greasy", "oily")),
     ("carton_clean", ("carton",)),
     ("bag_film_or_rigid", ("bag", "film", "wrap", "cling")),
     ("packaging_layers", ("pouch", "packaging", "wrapper", "sachet", "blister", "crisp packet")),
+    ("container_empty", ("bottle", "jar", "can", "tin", "jug", "tub", "tray", "container")),
+    ("paper_clean_dry", ("paper", "cardboard", "newspaper", "magazine", "box", "envelope", "leaflet", "junk mail")),
+    ("food_only", ("food", "peel", "banana", "apple", "fruit", "vegetable", "bread", "rice", "pasta", "leftover", "core")),
 ]
+
+# Contents or condition words that can spoil a recycling or compost load.
+_CONTAMINATION = ("full of", "filled with", "half full", "with food", "with liquid", "still has", "leftover in",
+                  "dirty", "greasy", "oily", "wet", "soiled", "food-soiled",
+                  "cigarette", "ash", "paint", "oil", "sticky", "contaminated", "poo", "dog poo")
+_CLEAN_LOADS = ("recycling", "compost")
 
 DEPOT_FALLBACK = (
     "Not sure? This might contain a battery or electronics. Keep it out of every cart "
@@ -69,6 +83,50 @@ def clean_text(raw: Any) -> str:
     if len(text) > MAX_TEXT_LEN:
         raise FreeTextError(f"item text must be {MAX_TEXT_LEN} characters or fewer")
     return text
+
+
+def load_lexicon(path: Path = LEXICON_PATH) -> Dict[str, Any]:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("entries"), list) or not isinstance(data.get("spellings"), dict):
+        raise ValueError("typed lexicon must have 'spellings' and 'entries'")
+    for e in data["entries"]:
+        if not isinstance(e.get("match"), list) or not e["match"] or not isinstance(e.get("material"), str):
+            raise ValueError("each typed lexicon entry needs a 'match' list and a 'material' string")
+    return data
+
+
+def _singular(word: str) -> str:
+    if word in _NO_SINGULAR or len(word) <= 3:
+        return word
+    if word.endswith("ies"):
+        return word[:-3] + "y"
+    if word.endswith(("xes", "ches", "shes", "sses")):
+        return word[:-2]
+    if word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
+def normalize(text: str, lexicon: Dict[str, Any]) -> Dict[str, Any]:
+    """Lower-case, fix spellings and plurals, and look up material words.
+
+    Returns the text the classifier reads and what the lexicon added, so the
+    UI can show exactly how the typed words were interpreted.
+    """
+    lower = text.lower()
+    for src in sorted(lexicon["spellings"], key=len, reverse=True):
+        lower = re.sub(r"(?<![a-z0-9])" + re.escape(src) + r"(?![a-z0-9])", lexicon["spellings"][src], lower)
+    words = re.findall(r"[a-z0-9#+\-]+", lower)
+    singular = " ".join(_singular(w) for w in words)
+    reading = singular if singular == lower else f"{lower} {singular}"
+    materials: List[str] = []
+    matched_names: List[str] = []
+    for entry in lexicon["entries"]:
+        hit = next((m for m in sorted(entry["match"], key=len, reverse=True) if _has_word(reading, m)), None)
+        if hit and entry["material"] not in materials:
+            materials.append(entry["material"])
+            matched_names.append(hit)
+    return {"reading": reading, "materials": materials, "lexicon_hits": matched_names}
 
 
 def _has_word(text_lower: str, phrase: str) -> bool:
@@ -110,9 +168,10 @@ def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min
     calibration = state["calibration"]
     threshold = state["gate"]["selected_threshold"]
 
-    item: Dict[str, Any] = {"id": "typed", "name": clean, "descriptors": "", "material": "",
-                            "label": "", "condition": ""}
-    lower = clean.lower()
+    norm = normalize(clean, load_lexicon())
+    item: Dict[str, Any] = {"id": "typed", "name": norm["reading"], "descriptors": "",
+                            "material": " ".join(norm["materials"]), "label": "", "condition": ""}
+    lower = norm["reading"]
     key = _clarify_key(lower, pack)
     clar = pack["clarifications"].get(key) if key else None
 
@@ -127,6 +186,10 @@ def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min
 
     d = _decide(classifier, item, extra, calibration, threshold)
     raw = d["raw"]
+    contamination = [w for w in _CONTAMINATION if _has_word(lower, w)]
+    if (d["abstain_reason"] is None and not answer_info and contamination
+            and routed_path(item, raw["top_path"], pack, extra) in _CLEAN_LOADS):
+        d["abstain_reason"] = "contaminated"
     result: Dict[str, Any] = {
         "ok": True,
         "text": clean,
@@ -140,6 +203,8 @@ def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min
         "confidence_gap": raw["gap"],
         "calibrated": d["calibrated"],
         "matched_cues": d["cues"],
+        "contamination_words": contamination,
+        "read_as": {"materials": norm["materials"], "from_words": norm["lexicon_hits"]},
         "answer": answer_info,
         "scored_in_metrics": False,
         "note": "Typed items have no ground truth and are never counted in the held-out results.",
@@ -165,6 +230,7 @@ def try_item(text: Any, pack_file: Optional[str] = None, budget: Any = 0.25, min
     reasons = {
         "no_known_cues": "None of the words match a material BinGate knows, so it will not guess.",
         "no_threshold": "No calibrated threshold meets this error budget, so the gate accepts nothing.",
+        "contaminated": f"The words {', '.join(repr(w) for w in contamination)} suggest contents or dirt that could spoil a whole {pack['paths'][raw['top_path']]['bin']} load, so BinGate will not send it there without asking.",
         "below_threshold": f"Calibrated score {d['calibrated']:.3f} is below the threshold {float(threshold or 0):.3f}.",
     }
     options: List[Dict[str, str]] = [{"id": o["id"], "label": o["label"]} for o in clar["options"]] if clar else []
