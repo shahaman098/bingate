@@ -7,6 +7,7 @@ One confident wrong item can spoil a whole recycling load. BinGate answers only 
 - **Fewer wrong bins, with proof.** On 20 held-out items an always-answering classifier puts 6 in the wrong bin. BinGate accepts 12 with **0 wrong**, and shows a 95% upper bound on its error (0.242) inside the budget you set (0.25).
 - **"Not sure" becomes an answer.** Every item it holds back gets one question ("Is the cup labelled PLA or #1 PET?"). Answering it resolves **8 of 8** held-out abstentions.
 - **Real council rules.** Ships with the London Borough of Hillingdon's rules from the council's own pages (clear recycling bag, food caddy, library battery and electricals bins), every rule linked to its source. Swap the JSON pack for another council, no code change.
+- **Tested on real data.** On 1,837 real City of Toronto items, an always-answering sorter is wrong 62.5% of the time. When BinGate's model does not fit Toronto's rules, its gate refuses to answer; once it learns from Toronto's own labels, it answers 41 of 460 untouched items with **0 wrong** (see "Real-data stress test").
 - **You set the risk.** Move the error budget and watch the threshold, coverage and mistakes change live on a risk-coverage curve.
 - **Safe by default.** Hazards (petrol, gas, medicines, sharps) never reach a bin; a contamination check stops "a can full of cigarette butts" from going in recycling. 18 offline checks, including a 1,500-input fuzz, enforce all of it.
 
