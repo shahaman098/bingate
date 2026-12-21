@@ -1,32 +1,21 @@
-# Handoff: entrant account actions still required
+# Handoff: submitted
 
-The build rules for this session say: **do not push, deploy, publish, sign up for services or send anything anywhere**. Everything judge-facing was built, tested and committed locally inside this directory. The following external actions need the entrant's accounts and sign-off.
+BinGate was submitted to [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) on 21 December 2026 at 04:24 UTC, before the 05:00 UTC deadline. This page used to list the steps left for the entrant after an AI agent had built and tested the project locally. Those steps are done.
 
-## What is ready locally
+## Where everything is
 
-- Fresh local git repository initialized in this directory (no prior work reused). See `git log` for the local commit history.
-- `README.md` one-command path: `python3 server.py`, `python3 -m bingate.report`, `python3 validate.py` (18/18 pass, 0 network socket attempts).
-- `screenshots/01-basket-comparison.png`, `02-pla-abstain.png`, `03-question-resolution.png`, `04-budget-change.png`, `05-gate-off.png` (plus optional extras in `screenshots/extra/`).
-- `demo/bingate-demo.mp4` (~2.4 minutes / 142 s, real local UI with synthetic Kokoro narration).
-- `DESCRIPTION.md` project write-up ready to paste into Devpost.
-- `DEMO_SCRIPT.md` storyboard.
+- Devpost entry: https://devpost.com/software/campus-faq-router
+- Code: https://github.com/shahaman098/bingate
+- Live demo: https://shahaman098.github.io/bingate/
+- Demo video, narrated by the entrant: https://youtu.be/m07ln4ys-LY
 
-## External actions (not performed by the agent)
+`demo/bingate-demo.mp4` is an earlier cut with a synthetic voice. `DESCRIPTION.md` is an earlier draft of the write-up. The Devpost entry replaces both.
 
-1. **Create fresh public GitHub repository** (e.g. `bingate`) under the entrant's account, push this local repository, and confirm a logged-out browser can open the repository and README.
-2. **Confirm the repository already contains no secrets**: checked locally; only Python/JSON/JS/CSS/Markdown/PNG/MP4 files, no `.env`, tokens or private dependencies.
-3. **Open Devpost draft / submission** for Arbiter Hacks V1 (`https://arbiter-hacks-v1.devpost.com/`) before 21 Dec 2026 05:00 UTC:
-   - Repository URL: _to be added after step 1_
-   - Written description: paste `DESCRIPTION.md`
-   - Screenshots: upload `screenshots/01`–`08`
-   - Demo video: upload `demo/bingate-demo.mp4` (2–3 min; or upload to a video host and link)
-   - Themes/tags where offered: Beginner Friendly, Machine Learning/AI, Open Ended
-4. **Read the official Devpost submission form rules at submission time** and confirm the fields match these artifacts (official rules page was unreadable during planning).
-5. After publishing, record the public repository URL and Devpost submission URL here and mark F6 in `FEATURES.json` if the entrant wants the tracking file updated.
+## Checklist
 
-## Sign-off checklist
+- [x] Public repository created
+- [x] Repository, live demo and video open without signing in
+- [x] Devpost entry submitted with description, screenshots, video and links
+- [x] Submission confirmed before 2026-12-21T05:00:00Z
 
-- [ ] Public repository created and linked here: ______________________
-- [ ] Logged-out browser opens repository, README and video
-- [ ] Devpost draft/submission completed with repo, description, screenshots, video, themes
-- [ ] Submission confirmed before 2026-12-21T05:00:00Z
+This page was updated after the deadline. That update changed only this file.
