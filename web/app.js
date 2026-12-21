@@ -89,7 +89,7 @@
     });
     $("sort-btn").addEventListener("click", async () => {
       await loadState();
-      $(".basket-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.querySelector(".basket-section").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     $("reset-btn").addEventListener("click", () => {
       controls.pack = (config && config.default_pack) || "demo_municipality.json";
@@ -220,10 +220,14 @@
       ? `fixed conservative fallback (min sample ${g.min_sample})`
       : (g.selected_threshold == null ? `no threshold meets budget ${fmt(g.budget, 2)}` : `calibrated score (budget ${fmt(g.budget, 2)})`);
     if (g.accepted > 0) {
-      $("c-evidence").textContent = `upper error ${fmt(g.error_upper_bound, 3)} <= budget ${fmt(g.budget, 2)}`;
-      $("c-evidence-sub").textContent = g.fallback_active
-        ? `lower accuracy bound ${fmt(g.accuracy_lower_bound, 3)} (95% Wilson); fallback gate, not calibrated selection`
-        : `lower accuracy bound ${fmt(g.accuracy_lower_bound, 3)} (95% Wilson); accepted ${g.accepted}/${g.accepted_denominator}, mis-sorts ${g.mis_sorts}/${g.mis_sorts_denominator}`;
+      if (g.fallback_active) {
+        const withinBudget = g.error_upper_bound <= g.budget + 1e-12;
+        $("c-evidence").textContent = `upper error ${fmt(g.error_upper_bound, 3)} ${withinBudget ? "<=" : ">"} budget ${fmt(g.budget, 2)}`;
+        $("c-evidence-sub").textContent = `lower accuracy bound ${fmt(g.accuracy_lower_bound, 3)} (95% Wilson); fixed conservative fallback threshold ${fmt(g.selected_threshold, 2)}, not calibrated selection`;
+      } else {
+        $("c-evidence").textContent = `upper error ${fmt(g.error_upper_bound, 3)} <= budget ${fmt(g.budget, 2)}`;
+        $("c-evidence-sub").textContent = `lower accuracy bound ${fmt(g.accuracy_lower_bound, 3)} (95% Wilson); accepted ${g.accepted}/${g.accepted_denominator}, mis-sorts ${g.mis_sorts}/${g.mis_sorts_denominator}`;
+      }
     } else {
       $("c-evidence").textContent = `no accepted set clears budget ${fmt(g.budget, 2)}`;
       $("c-evidence-sub").textContent = "gate accepts none and abstains on all 20 held-out items";
@@ -393,6 +397,7 @@
           <div class="card-line"><span class="status-pill status-wrong">ACCEPT (WRONG BIN)</span><span class="card-bin">${esc(gt.bin)}</span></div>
           <div class="card-meta">calibrated ${fmt(gt.calibrated, 3)} vs threshold ${gt.threshold == null ? "none" : fmt(gt.threshold, 3)} - fixture truth: ${esc(card.truth_bin)}</div>
           <div class="card-note">${esc(gt.citation)}</div>
+          <div class="card-note"><span class="impact-tag">Illustrative, not LCA</span>${esc(gt.impact_note)}</div>
         </button>`;
       }
       return `<button type="button" class="sort-card accepted${sel}" data-id="${esc(card.id)}">

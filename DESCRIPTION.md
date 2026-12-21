@@ -15,11 +15,12 @@ Everything is local and offline: Python standard-library server, vanilla browser
 - The 40-item catalog (20 fit, 20 held-out) is synthetic.
 - The Riverton rule pack and 2027 pilot variant are illustrative for one fictional demo municipality, not real municipal guidance.
 - Impact notes are illustrative teaching estimates, not a verified life-cycle assessment (LCA).
+- The demo video narration is a synthetic text-to-speech voice (Kokoro), generated locally.
 - The classifier is a deterministic keyword-weighted linear softmax model over text/label/material descriptors, not a trained neural network.
 
 ## Tech stack
 
-Python 3 standard library, vanilla HTML/CSS/JS, inline SVG, JSON rule packs and fixture. Optional demo-recording helper uses Playwright/ffmpeg/say but is not needed to run or test the project.
+Python 3 standard library, vanilla HTML/CSS/JS, inline SVG, JSON rule packs and fixture. Optional demo-recording helper uses Playwright, ffmpeg and a local Kokoro text-to-speech voice but is not needed to run or test the project.
 
 ## Links
 

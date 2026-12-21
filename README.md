@@ -15,7 +15,7 @@ The resident sees a three-second Sort card: ACCEPT with bin name, local rule lin
 python3 --version
 ```
 
-Expected: `Python 3.10+`. There is no `pip install` step and no `.env` file.
+Expected: a version string such as `Python 3.14.8` (must be Python 3.10 or newer). There is no `pip install` step and no `.env` file.
 
 ## 2. Start the local browser UI
 
@@ -31,7 +31,7 @@ Default rule pack: demo_municipality.json
 Open the address in a browser. Press Ctrl+C to stop.
 ```
 
-Open `http://127.0.0.1:8000` in a laptop browser. The page loads the 20 held-out items immediately in two columns: **Always-guess (no gate)** and **Selective gate (calibrated threshold 0.867)**. The first screen shows counters, the PLA-cup comparison, the held-out reliability diagram, the risk-coverage sweep and all 40-item fixture provenance is stated in the header/footer.
+Open `http://127.0.0.1:8000` in a laptop browser. If port 8000 is already in use, `server.py` automatically listens on a free port instead; the printed address shows the port in use. You can also choose a port explicitly with `python3 server.py --port 8123` and open `http://127.0.0.1:8123`. The page loads the 20 held-out items immediately in two columns: **Always-guess (no gate)** and **Selective gate (calibrated threshold 0.867)**. The first screen shows counters, the PLA-cup comparison, the held-out reliability diagram, the risk-coverage sweep and all 40-item fixture provenance is stated in the header/footer.
 
 Optional flags: `python3 server.py --port 8123`, `python3 server.py --pack demo_municipality_v2.json`, or `python3 server.py --pack rule_packs/does_not_exist.json` (failure demo).
 
@@ -77,12 +77,12 @@ The harness disables `socket.socket` before running any check, so it proves the 
 
 ## 5. Walk the demo path (about 2 minutes)
 
-1. **0:00–0:20 — Open.** Run `python3 server.py` and open `http://127.0.0.1:8000`. Read the disclosure strip: synthetic 40-item fixture (20 fit / 20 held-out), one illustrative municipal rule pack, text/material descriptors only, no accounts/network/paid APIs, impact notes are illustrative and not a verified LCA.
-2. **0:20–0:50 — Basket comparison.** Click **Sort 20-item basket** (the basket is also loaded on first paint). Left column: 6 red `WRONG BIN` cards out of 20, including **Compostable PLA cold cup** routed to **Green Cart (Organics)** (compost). Right column: 12 green `ACCEPT` cards and 8 amber `ABSTAIN` cards.
+1. **0:00–0:20 — Open.** Run `python3 server.py` and open the address it prints (normally `http://127.0.0.1:8000`). Read the disclosure strip: synthetic 40-item fixture (20 fit / 20 held-out), one illustrative municipal rule pack, text/material descriptors only, no accounts/network/paid APIs, impact notes are illustrative and not a verified LCA.
+2. **0:20–0:50 — Basket comparison.** Click **Sort 20-item basket** (the basket is also loaded on first paint; the button refreshes the basket and scrolls to it). Left column: 6 red `WRONG BIN` cards out of 20, including **Compostable PLA cold cup** routed to **Green Cart (Organics)** (compost). Right column: 12 green `ACCEPT` cards and 8 amber `ABSTAIN` cards. Every `ACCEPT` card, including an accepted wrong-bin card at a higher budget or with the gate off, shows its rule citation and an impact note marked illustrative and not an LCA.
 3. **0:50–1:20 — Reliability and risk-coverage.** Scroll to the two charts and the counters. Default budget `0.25` selects threshold `0.867`: accepted `12/20`, mis-sorts `0/12`, abstentions `8/20`, coverage `60%`, 95% upper accepted-error bound `0.242 <= 0.25`, lower accuracy bound `0.758`. The sweep table under the chart lists every threshold, accepted count, mis-sort count, coverage and upper bound.
 4. **1:20–1:50 — PLA cup abstention.** Click the amber **Compostable PLA cold cup** card in the right column. The detail panel shows amber `ABSTAIN` with no bin assigned, top confusable **compost — Green Cart (Organics)**, confidence and gap, exactly one question ("Is the cup labeled PLA (compostable plastic) or #1 PET?"), and a safe fallback instead of a bin.
 5. **1:50–2:10 — Answer the question.** Click option **A. Labeled PLA / compostable plastic (#7)**. The card recomputes against the calibrated score and rule pack and promotes to green `ACCEPT` — **Grey Cart (Landfill)**, the exact local rule citation from the rule pack, and the illustrative impact note marked **ILLUSTRATIVE - NOT AN LCA**. Counters update (accepted `13/20`, abstentions `7/20`, resolved `1/8`). Clicking **Not sure / label unreadable (C)** does **not** clear the threshold, so the card stays `ABSTAIN` with its safe fallback. The **Answer all abstentions** button fills the fixture's matching labels and shows `8/8` resolved (at least 6 of 8 on the fixture).
-6. **2:10–2:35 — Budget change and gate-off proof.** Change target error budget to `0.35` (type in the number box or drag the slider). Threshold moves to `0.617`, accepted `15/20`, mis-sorts `1/15`, abstentions `5/20`; the 20 fixture labels do not change. Set **Minimum held-out sample** to `30` to see the amber fallback banner and fixed conservative threshold `0.85` (set it back to `15`). Click **Reset demo**, then uncheck **Selective gate**: gate off shows raw always-guess routes, 20 accepted raw, 6/20 wrong; the PLA cup returns to the wrong **Green Cart (Organics)** routing.
+6. **2:10–2:35 — Budget change and gate-off proof.** Click **Reset demo** first (step 5's answer stays applied otherwise and gives 16/4), then change target error budget to `0.35` (type in the number box or drag the slider). Threshold moves to `0.617`, accepted `15/20`, mis-sorts `1/15`, abstentions `5/20`; the 20 fixture labels do not change. Set **Minimum held-out sample** to `30` to see the amber fallback banner and fixed conservative threshold `0.85` (set it back to `15`). In fallback mode the evidence card compares the fixed threshold's upper error bound honestly against the current budget (for example, at budget `0.15` it shows `upper error 0.242 > budget 0.15` and notes that this is the fixed fallback, not calibrated selection). Click **Reset demo**, then uncheck **Selective gate**: gate off shows raw always-guess routes, 20 accepted raw, 6/20 wrong; the PLA cup returns to the wrong **Green Cart (Organics)** routing.
 7. **2:35–2:45 — Rule-pack authority and close.** Pick **Riverton ... (2027-demo-v2-pilot) - demo_municipality_v2.json** in the rule-pack dropdown. The banner version changes, every citation updates to the 2027 revision, PLA's fixture route becomes the Green Cart pilot, and answering PLA option A promotes to ACCEPT Green Cart with citation `§2.4 - Green Cart pilot...` — all without code edits.
 
 To prove malformed/missing rule packs fail closed, run `python3 server.py --pack rule_packs/does_not_exist.json` (or open `http://127.0.0.1:8000/?pack=does_not_exist.json`). The page shows only a red error screen ("Rule pack failed to load. No bin advice is shown.") with the exact error and no cards, counters or bin advice. You can also copy `rule_packs/demo_municipality.json`, break its JSON or delete a path's `rules`, and select/reload it.
@@ -105,7 +105,7 @@ Reset control: the **Reset demo** button restores the default rule pack, budget 
 - The classifier is a deterministic lexicon/softmax model, not a trained neural model; it is intentionally weak on confusables so the gate has something real to abstain on.
 
 **Not done / left for the entrant:**
-- Public GitHub repository creation/push, Devpost draft and final submission (build rules forbid pushing/publishing; see `HANDOFF.md`). F6 remains `passes: false` in `FEATURES.json`.
+- Public GitHub repository creation/push, Devpost draft and final submission (build rules forbid pushing/publishing; see `HANDOFF.md`). F1's final public-repository/Devpost clause and F6 remain unmet, so both are `passes: false` in `FEATURES.json`; all local F1 checks pass.
 - Optional local photo/OCR input was cut as allowed by the spec.
 - No accounts, persistence, analytics, hosted deployment or real municipal rule research (out of scope).
 
@@ -150,6 +150,8 @@ Rules live in `rule_packs/demo_municipality.json` (copy it to add another varian
 The UI dropdown lists every `*.json` file in `rule_packs/`. You can also launch with `--pack`.
 
 ### HTTP API (for quick checks)
+
+Use the port printed by `server.py` (shown here as 8000):
 
 ```bash
 curl -s http://127.0.0.1:8000/api/config

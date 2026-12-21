@@ -38,22 +38,22 @@
       ],
       "empirical_accuracy": 1.0,
       "laplace_smoothed_accuracy": 0.666667,
-      "calibrated_probability": 0.616667
+      "calibrated_probability": 0.666667
     },
     {
       "index": 2,
       "lower": 0.7,
       "upper": 0.95,
       "fit_count": 3,
-      "fit_correct": 2,
+      "fit_correct": 3,
       "fit_ids": [
         "f11",
         "f16",
         "f19"
       ],
-      "empirical_accuracy": 0.666667,
-      "laplace_smoothed_accuracy": 0.6,
-      "calibrated_probability": 0.616667
+      "empirical_accuracy": 1.0,
+      "laplace_smoothed_accuracy": 0.8,
+      "calibrated_probability": 0.8
     },
     {
       "index": 3,
@@ -83,13 +83,13 @@
   ],
   "calibrated_by_bin": [
     0.2,
-    0.616667,
-    0.616667,
+    0.666667,
+    0.8,
     0.866667
   ],
   "rule_pack": {
-    "file": "demo_municipality.json",
+    "file": "demo_municipality_v2.json",
     "municipality": "Riverton (illustrative demo municipality)",
-    "version": "2026-demo-v1"
+    "version": "2027-demo-v2-pilot"
   }
 }

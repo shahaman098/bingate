@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional local demo recorder (requires playwright, say, ffmpeg).
+"""Optional local demo recorder (requires playwright, narrate, ffmpeg).
 
 Not needed to run or test BinGate. Records the real local UI with a generated
 voiceover and writes demo/bingate-demo.mp4.
@@ -17,13 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
 WORK = DEMO / "_work"
-EXE = os.environ.get(
-    "BINGATE_CHROME",
-    "/Users/efi/Library/Caches/ms-playwright/chromium-1259/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
-)
+EXE = os.environ.get("BINGATE_CHROME") or None  # None: Playwright uses its bundled Chromium
 URL = os.environ.get("BINGATE_URL", "http://127.0.0.1:8766/")
-VOICE = os.environ.get("BINGATE_VOICE", "Samantha")
-RATE = os.environ.get("BINGATE_RATE", "205")
+NARRATE = os.environ.get("BINGATE_NARRATE", "narrate")
 
 SCENES = [
     ("S0_open", "This is BinGate, a selective household sorting coach for apartment residents at a shared bin bank. Everything runs locally with no accounts, no network and no paid API keys. The catalog is a synthetic forty-item fixture, twenty fit and twenty held-out. The rule pack is illustrative for one fictional demo municipality, and impact notes are illustrative, not a verified life-cycle assessment.", "open"),
@@ -62,12 +58,11 @@ def main() -> int:
     seg_paths = []
     durs = {}
     for idx, (name, text, action) in enumerate(SCENES):
-        aiff = WORK / f"{idx:02d}_{name}.aiff"
+        raw = WORK / f"{idx:02d}_{name}.raw.wav"
         wav = WORK / f"{idx:02d}_{name}.wav"
-        subprocess.run(["say", "-v", VOICE, "-r", RATE, "-o", str(aiff), text], check=True)
-        # say writes 22050 Hz mono AIFF; normalize to 44100 Hz WAV so concat
-        # demuxing keeps exact durations.
-        sh(["ffmpeg", "-y", "-i", str(aiff), "-ar", "44100", "-ac", "1", str(wav)])
+        subprocess.run([NARRATE, text, "-o", str(raw)], check=True)
+        # Normalize to 44100 Hz mono WAV so concat demuxing keeps exact durations.
+        sh(["ffmpeg", "-y", "-i", str(raw), "-ar", "44100", "-ac", "1", str(wav)])
         seg_paths.append(wav)
         durs[name] = duration(wav)
     # Build silence chunks and concat audio.

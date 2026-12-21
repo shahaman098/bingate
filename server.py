@@ -14,6 +14,7 @@ no bin advice (fail closed).
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import mimetypes
 import urllib.parse
@@ -198,11 +199,19 @@ def create_server(host: str = "127.0.0.1", port: int = 8000, default_pack: str =
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the BinGate local UI server")
     parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--port", type=int, default=None)
     parser.add_argument("--pack", default=DEFAULT_PACK, help="default rule pack file (name in rule_packs/ or path)")
     args = parser.parse_args()
     SERVER_CONFIG["default_pack"] = args.pack
-    httpd = create_server(args.host, args.port, args.pack)
+    if args.port is not None:
+        httpd = create_server(args.host, args.port, args.pack)
+    else:
+        try:
+            httpd = create_server(args.host, 8000, args.pack)
+        except OSError as exc:
+            if exc.errno != errno.EADDRINUSE:
+                raise
+            httpd = create_server(args.host, 0, args.pack)
     addr, port = httpd.server_address[:2]
     print(f"BinGate UI running at http://{addr}:{port}")
     print(f"Default rule pack: {args.pack}")
