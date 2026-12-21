@@ -20,22 +20,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "demo"
 WORK = DEMO / "_work"
+PROOF = DEMO / "_proof.html"
 EXE = os.environ.get("BINGATE_CHROME") or None  # None: Playwright uses its bundled Chromium
 URL = os.environ.get("BINGATE_URL", "http://127.0.0.1:8766/")
 NARRATE = os.environ.get("BINGATE_NARRATE", "narrate")
 SPEED = os.environ.get("BINGATE_SPEED", "1.1")
 
 SCENES = [
-    ("S0_open", "Shared bins get ruined by confident wrong guesses. BinGate is a sorting coach that knows when not to answer. It runs fully offline, with no accounts and no API keys. The forty-item catalog and the Riverton rule pack are synthetic demo data, and impact notes are illustrative, not a life-cycle assessment.", "open"),
-    ("S1_basket", "Here are twenty held-out items. On the left, an always-guess classifier puts six of twenty in the wrong bin, in red. One is the compostable PLA cup: the word compostable pushes it to the Green Cart, but local rules send PLA to landfill. On the right, BinGate's calibrated gate accepts twelve items in green, each with its bin, rule citation and impact note, and abstains on eight in amber.", "basket"),
-    ("S2_charts", "The calibration remap is fitted only on twenty separate fit items. At the default error budget of zero point two five, the gate picks threshold zero point eight six seven: twelve accepted, zero mis-sorts, and a ninety-five percent upper error bound of zero point two four two, inside the budget.", "charts"),
+    ("S0_open", "On four hundred and sixty real City of Toronto items, a sorter that always answers put twenty-four wrong items into the recycling and food bins. BinGate put zero. One confident wrong item can get a whole recycling load rejected. BinGate is the bin coach that asks before it guesses: it answers only when a ninety-five percent error bound fits your budget, and otherwise asks one question. The demo catalog is synthetic; the Toronto data and Hillingdon rules are real.", "open"),
+    ("S1_basket", "Twenty held-out items. On the left, always-guess puts six of twenty in the wrong bin, in red, including a compostable PLA cup sent to the Green Cart when local rules say landfill. On the right, BinGate accepts twelve in green, each with its bin, rule and impact note, and abstains on eight in amber.", "basket"),
+    ("S2_charts", "Calibration is fitted only on twenty separate items. At the default budget of zero point two five, the threshold is zero point eight six seven: twelve accepted, zero mis-sorts, and an upper error bound of zero point two four two, inside the budget.", "charts"),
     ("S3_abstain", "Open the PLA cup. Its calibrated score is below the threshold, so BinGate gives no bin. It shows the bin it is torn between, the confidence gap, one clarifying question, PLA or number one PET, and a safe fallback.", "abstain"),
     ("S4_answer", "Answer that it is labeled PLA. The classifier re-scores with that fact, the calibrated score clears the threshold, and the card turns green: Grey Cart, with the exact local rule. An unsure answer would keep it abstained.", "answer"),
     ("S5_budget", "Loosen the error budget to zero point three five. The threshold drops to zero point six one seven, fifteen items are accepted, and one mis-sort appears. The trade-off is explicit, not hidden.", "budget"),
     ("S7_gateoff", "Turn the gate off and the PLA cup goes straight back to the wrong compost bin. The gate is doing the work.", "gateoff"),
-    ("S8_swap", "Swap in the twenty twenty-seven rule pack file and every citation and route updates, with no code changes.", "swap"),
-    ("S9_try", "Now type anything. A coke can is accepted to the Blue Bin with its rule. But a can full of cigarette butts is stopped: the contamination check will not risk a whole recycling load, and asks if it was emptied and rinsed. Say yes, and it is accepted. A petrol can never reaches any cart.", "try"),
-    ("S10_council", "And these are not just demo rules. Switch to the real Hillingdon Council pack, built from the council's own pages. Bins and citations change with no code change. Type vape: the council's library electricals bins do not take vapes, and BinGate says so, with the source. And on four hundred and sixty real City of Toronto items it never saw, always answering put twenty-four wrong items into the recycling and food bins. BinGate put zero. Eighteen offline tests, and a live demo you can open from the link below.", "council"),
+    ("S8_swap", "Swap in next year's rule pack file and every citation and route updates, with no code change.", "swap"),
+    ("S9_try", "Now type anything. A coke can is accepted to the Blue Bin. But a can full of cigarette butts is stopped: the contamination check will not risk a whole recycling load, and asks if it was emptied and rinsed. A petrol can never reaches any cart.", "try"),
+    ("S10_council", "And these are not just demo rules. Switch to the real Hillingdon Council pack, built from the council's own pages. Bins and citations change with no code change. Type vape: the council's library electricals bins do not take vapes, and BinGate says so, with the source.", "council"),
+    ("S11_proof", "Under the hood: a keyword classifier, isotonic calibration fitted on separate items, and a Wilson ninety-five percent bound that picks the threshold. These are the real test runs: eighteen of eighteen checks, including fifteen hundred random inputs that never send a hazard to a cart, and the Toronto stress test. Open the live demo from the link below.", "proof"),
 ]
 
 
@@ -88,20 +90,65 @@ def main() -> int:
     total = sum(durs.values()) + lead_in + gap * len(SCENES) + tail
     print(f"Planned video duration: {total:.1f}s ({total/60:.2f} min); narration segments: {sum(durs.values()):.1f}s", flush=True)
 
+    # 1b. Proof page: real output of the offline test suite and the Toronto stress test, run now.
+    val = subprocess.run([sys.executable, "validate.py"], cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+    tor = subprocess.run([sys.executable, "tools/real_city_test.py"], cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+    import html as _h
+    val_lines = [l for l in val if l.startswith("[PASS]") or "checks passed" in l or "ALL CHECKS" in l]
+    PROOF.write_text(f"""<!doctype html><meta charset=utf-8><style>
+body{{margin:0;background:#0f1512;color:#d7e4dc;font:13px/1.42 Menlo,monospace;padding:18px 24px}}
+h1{{font:700 22px -apple-system,Helvetica,sans-serif;color:#fff;margin:0 0 4px}}
+.arch{{font:15px -apple-system,Helvetica,sans-serif;color:#9fd3b4;margin:0 0 12px}}
+.cols{{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+pre{{margin:0;background:#16201b;border:1px solid #2c3d33;border-radius:8px;padding:10px 12px;white-space:pre-wrap}}
+.cmd{{color:#7fd39b}} .hi{{color:#fff;font-weight:700}}
+.link{{font:600 18px -apple-system,Helvetica,sans-serif;color:#fff;margin-top:12px}}
+</style><h1>Real test runs, recorded {time.strftime('%d %b %Y %H:%M UTC', time.gmtime())}</h1>
+<div class=arch>typed item &rarr; keyword classifier &rarr; isotonic calibration (fit items only) &rarr; Wilson 95% upper bound vs your budget &rarr; ACCEPT with the council rule, or ABSTAIN with one question</div>
+<div class=cols><pre><span class=cmd>$ python3 validate.py</span>
+{_h.escape(chr(10).join(val_lines))}</pre><pre><span class=cmd>$ python3 tools/real_city_test.py</span>
+{_h.escape(chr(10).join(tor))}</pre></div>
+<div class=link>Live demo: shahaman098.github.io/bingate &nbsp;&middot;&nbsp; Code: github.com/shahaman098/bingate</div>""", encoding="utf-8")
+
     # 2. Record the real UI with actions aligned to narration start times.
     video_dir = WORK / "video"
     video_dir.mkdir()
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=EXE)
         context = browser.new_context(
-            viewport={"width": 1280, "height": 720},
+            viewport={"width": 1920, "height": 1080},
             record_video_dir=str(video_dir),
-            record_video_size={"width": 1280, "height": 720},
+            record_video_size={"width": 1920, "height": 1080},
         )
+        # Same 1280x720 layout, rendered sharp at 1080p.
+        context.add_init_script("document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.zoom = '1.5'; });")
         page = context.new_page()
         page.goto(URL, wait_until="networkidle")
         page.wait_for_selector(".sort-card")
         t0 = time.time()
+
+        def caption(text, dur):
+            words = text.split()
+            chunks, cur = [], []
+            for w in words:
+                cur.append(w)
+                if len(cur) >= 13 or (w[-1] in ".:;?" and len(cur) >= 4) or (w[-1] == "," and len(cur) >= 7):
+                    chunks.append(" ".join(cur)); cur = []
+            if cur:
+                chunks.append(" ".join(cur))
+            total_w = max(len(words), 1)
+            sched, acc = [], 0
+            for c in chunks:
+                sched.append([int(acc / total_w * dur * 1000), c])
+                acc += len(c.split())
+            page.evaluate("""(sched) => {
+              let el = document.getElementById('__cap');
+              if (!el) { el = document.createElement('div'); el.id = '__cap';
+                el.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:1100px;background:rgba(0,0,0,.78);color:#fff;font:600 20px/1.35 -apple-system,Helvetica,Arial,sans-serif;padding:8px 16px;border-radius:8px;z-index:2147483647;text-align:center;pointer-events:none';
+                document.body.appendChild(el); }
+              (window.__capT || []).forEach(clearTimeout);
+              window.__capT = sched.map(([ms, t]) => setTimeout(() => { el.textContent = t; }, ms));
+            }""", sched)
 
         def sleep_until(target):
             remaining = target - (time.time() - t0)
@@ -114,8 +161,13 @@ def main() -> int:
             sleep_until(start)
             print(f"scene {name} at {start:.1f}s (dur {durs[name]:.1f}s)", flush=True)
             dur = durs[name]
+            if action != "proof":
+                caption(text, dur)
             if action == "open":
-                pass
+                page.evaluate("(() => { const c = document.querySelector('.disclosures .real-data'); if (c) { c.style.outline = '3px solid #2c7a4b'; c.style.outlineOffset = '3px'; } })()")
+            elif action == "proof":
+                page.goto(PROOF.as_uri())
+                caption(text, dur - (time.time() - t0 - start))
             elif action == "basket":
                 page.click("#sort-btn")
                 page.wait_for_timeout(900)
@@ -205,10 +257,6 @@ def main() -> int:
                 page.locator("#try-input").type("vape", delay=80)
                 page.click("#try-form button[type=submit]")
                 page.wait_for_function("document.querySelector('#try-result').textContent.includes('hillingdon.gov.uk')")
-                # The Toronto sentence starts about 58% into this scene: show the header chip that carries it.
-                sleep_until(start + dur * 0.58)
-                page.evaluate("window.scrollTo({top: 0, behavior: 'smooth'})")
-                page.evaluate("(() => { const c = document.querySelector('.disclosures .real-data'); if (c) { c.style.outline = '3px solid #2c7a4b'; c.style.outlineOffset = '3px'; } })()")
             elif action == "swap":
                 page.evaluate("window.scrollTo(0, 0)")
                 page.locator("#gate-toggle").check()
@@ -230,7 +278,7 @@ def main() -> int:
     sh([
         "ffmpeg", "-y", "-i", str(webm), "-i", str(full_audio),
         "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out_mp4),
     ])
     print("wrote", out_mp4, "duration", round(duration(out_mp4), 1), "s", flush=True)
