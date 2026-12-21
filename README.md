@@ -4,6 +4,14 @@ The resident sees a three-second Sort card: ACCEPT with bin name, local rule lin
 
 **Disclosures (read first):** The 40-item catalog is **synthetic** and written for this demo; it is not a municipal audit or real household study. The rule pack is **illustrative for one fictional demo municipality (Riverton)** and is not real municipal guidance or a compliance claim. Impact notes are **illustrative teaching estimates, not a verified life-cycle assessment (LCA)**. Everything runs locally with Python's standard library, no accounts, no network calls and no paid API keys.
 
+## The waste problem, and how success is measured
+
+BinGate targets contamination at shared bin banks in flats and student halls. One confident wrong item (a "compostable" PLA cup in the green cart, a greasy box or a battery in recycling) can spoil a load, and ReLondon's *Tackling contamination* report (2022) lists rejected loads at the sorting facility among the costs councils pay for it. The same report found about 80% of contaminating households corrected their behaviour once they got feedback, so a correct answer at the moment of sorting is the lever. Other "is this recyclable?" tools stop at "not sure". BinGate asks one question and answers only when a 95% bound keeps the error rate inside a budget the resident sets.
+
+Success is measured four ways: (1) the wrong-bin rate on accepted items, with its 95% upper bound inside the budget (held out: 0 of 12 accepted wrong, bound 0.242 against 0.25, versus 6 of 20 wrong without the gate); (2) coverage, the share answered (12 of 20); (3) abstentions resolved by one question (8 of 8); (4) in a real pilot, contamination rate from bin-bank audits before and after.
+
+Source: https://relondon.gov.uk/wp-content/uploads/2022/04/LWARB-Tackling-contamination_2022.pdf (read 21 Dec 2026).
+
 ---
 
 ## 1. Requirements and install
@@ -73,7 +81,7 @@ Expected: 17 `[PASS]` lines and final lines:
 ALL CHECKS PASSED
 ```
 
-The harness disables `socket.socket` before running any check, so it proves the validation itself completes without any network call. It checks fixture integrity/split counts, always-guess errors, gated accepted errors, abstentions, one-question resolutions, gate on/off, error-budget sensitivity, rule-pack swap and file edit, minimum-sample fallback, malformed/missing rule pack, missing classifier output and low/no-confidence input. Three more checks cover typed items: the same gate accepts known items and abstains on unknown ones, a clarifying answer promotes correctly, held-out counters never change; bad input (empty, oversized, control characters, unknown answers, invalid budgets) fails closed with HTTP 400/422 and no bin; and a seeded fuzz of 400 random inputs never accepts an item without a known cue and always sends a possible hazard to the depot. A final check runs a hand-labelled set of 46 everyday typed items (`data/typed_safety_set.json`) and fails on any wrong ACCEPT; it currently accepts 23/46 with 0 wrong and abstains on the rest.
+The harness disables `socket.socket` before running any check, so it proves the validation itself completes without any network call. It checks fixture integrity/split counts, always-guess errors, gated accepted errors, abstentions, one-question resolutions, gate on/off, error-budget sensitivity, rule-pack swap and file edit, minimum-sample fallback, malformed/missing rule pack, missing classifier output and low/no-confidence input. Three more checks cover typed items: the same gate accepts known items and abstains on unknown ones, a clarifying answer promotes correctly, held-out counters never change; bad input (empty, oversized, control characters, unknown answers, invalid budgets) fails closed with HTTP 400/422 and no bin; and a seeded fuzz of 1500 random inputs never accepts an item without a known cue and always sends a possible hazard to the depot. A final check runs 86 hand-labelled everyday typed items (`data/typed_safety_set.json`) and fails on any wrong ACCEPT; it currently accepts 30/86 with 0 wrong and abstains on the rest. The lexicon was tuned with these items in view, so this is a safety check, not a coverage claim.
 
 ## 5. Walk the demo path (about 2 minutes)
 
@@ -125,7 +133,7 @@ bingate/engine.py          shared state builder for UI, report and validation
 bingate/report.py          `python3 -m bingate.report` CLI
 validate.py                offline deterministic validation harness (17 checks)
 data/typed_lexicon.json    editable typed-item lexicon: spellings, plurals and everyday names to material words
-data/typed_safety_set.json 46 hand-labelled typed items; validation fails on any wrong ACCEPT
+data/typed_safety_set.json 86 hand-labelled typed items; validation fails on any wrong ACCEPT
 data/catalog.json          40 synthetic items: 20 fit + 20 held-out, truth paths, confusables
 data/classifier.json       editable classifier lexicon weights and temperature
 rule_packs/demo_municipality.json      editable illustrative demo rule pack (v1)

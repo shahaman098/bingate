@@ -133,11 +133,17 @@ def normalize(text: str, lexicon: Dict[str, Any]) -> Dict[str, Any]:
     reading = singular if singular == lower else f"{lower} {singular}"
     materials: List[str] = []
     matched_names: List[str] = []
-    for entry in lexicon["entries"]:
-        hit = next((m for m in sorted(entry["match"], key=len, reverse=True) if _has_word(reading, m)), None)
-        if hit and entry["material"] not in materials:
-            materials.append(entry["material"])
-            matched_names.append(hit)
+    # Longest phrase first, and a matched phrase is used up, so "electric toothbrush"
+    # is not also read as "toothbrush" and "tin can" is not also read as "can".
+    work = reading
+    pairs = sorted(((m, e["material"]) for e in lexicon["entries"] for m in e["match"]), key=lambda x: -len(x[0]))
+    for phrase, material in pairs:
+        pat = re.compile(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])")
+        if pat.search(work):
+            work = pat.sub(" ", work)
+            if material not in materials:
+                materials.append(material)
+                matched_names.append(phrase)
     return {"reading": reading, "materials": materials, "lexicon_hits": matched_names}
 
 

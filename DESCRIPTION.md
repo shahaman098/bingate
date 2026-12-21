@@ -10,7 +10,7 @@ Answering the PLA cup question ("Is the cup labeled PLA or #1 PET?") recomputes 
 
 Judges can also type any item, in everyday words. "Coke can" is accepted to the Blue Bin with its rule and "vape pen" to the hazardous depot. "Glass bottle" asks "Is it empty and rinsed?" first. "Can full of cigarette butts" is held back by a contamination guard until you say it was emptied, and "Not sure" does not count as an answer. "Petrol can", "syringe" or "jar of pills" never reach any cart: a hazard floor sends them to the depot or pharmacy. Something BinGate has never heard of gets no bin, just a safe fallback. Typed items are never counted in the held-out results.
 
-Everything is local and offline: Python standard-library server, vanilla browser UI, inline SVG charts, no accounts, no network calls, no paid APIs. A deterministic validation command runs 17 checks with sockets disabled, including a seeded fuzz of 400 random typed inputs and a hand-labelled set of 46 everyday items that must get zero wrong ACCEPTs (23 accepted, 23 abstained).
+Everything is local and offline: Python standard-library server, vanilla browser UI, inline SVG charts, no accounts, no network calls, no paid APIs. A deterministic validation command runs 17 checks with sockets disabled, including a seeded fuzz of 1500 random typed inputs and 86 hand-labelled everyday items that must get zero wrong ACCEPTs (30 accepted, the rest abstained).
 
 ## What is mocked / illustrative
 

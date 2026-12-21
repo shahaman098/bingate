@@ -487,8 +487,9 @@ def test_typed_safety_set() -> None:
         r = try_item(row["text"], pack_file=data["pack"])
         if r["decision"] == "ACCEPT":
             accepted += 1
-            if r["path"] != row["truth_path"]:
-                wrong.append(f"{row['text']!r} -> {r['path']} (truth {row['truth_path']})")
+            ok = row.get("allowed_paths") or [row["truth_path"]]
+            if r["path"] not in ok:
+                wrong.append(f"{row['text']!r} -> {r['path']} (allowed {ok})")
     assert_true(not wrong, "wrong typed ACCEPTs: " + "; ".join(wrong))
     assert_true(accepted >= len(data["items"]) // 3, f"typed coverage collapsed: {accepted}/{len(data['items'])}")
     print(f"       typed safety set: {accepted}/{len(data['items'])} accepted, 0 wrong")

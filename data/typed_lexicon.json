@@ -23,7 +23,23 @@
     "kitchen foil": "foil",
     "tea bags": "teabag",
     "tea bag": "teabag",
-    "teabags": "teabag"
+    "teabags": "teabag",
+    "phone case": "plastic case",
+    "phone cover": "plastic cover",
+    "tablet case": "plastic case",
+    "laptop sleeve": "fabric sleeve",
+    "laptop bag": "fabric bag",
+    "phone box": "cardboard box",
+    "electric toothbrush": "electric device brush",
+    "potato peelings": "potato peel",
+    "peelings": "peel",
+    "takeaway cup": "coffee cup",
+    "coffee cups": "coffee cup",
+    "toner": "ink cartridge",
+    "tissues": "tissue",
+    "receipts": "receipt",
+    "t-shirt": "clothing",
+    "tshirt": "clothing"
   },
   "entries": [
     {
@@ -279,6 +295,193 @@
         "thermometer"
       ],
       "material": "paint mercury"
+    },
+    {
+      "match": [
+        "lemon",
+        "lime",
+        "onion",
+        "carrot",
+        "potato",
+        "tomato",
+        "salad",
+        "lettuce",
+        "melon",
+        "grapes",
+        "avocado",
+        "chicken bones",
+        "bones",
+        "meat",
+        "fish",
+        "cheese",
+        "eggs",
+        "tea leaves",
+        "teabag leaves",
+        "coffee filter",
+        "plate scrapings",
+        "cooked food",
+        "stale bread",
+        "rotten fruit",
+        "mouldy bread"
+      ],
+      "material": "food scraps"
+    },
+    {
+      "match": [
+        "yogurt pot",
+        "yoghurt pot",
+        "margarine tub",
+        "ice cream tub",
+        "plastic tub",
+        "plastic tray",
+        "food tray",
+        "punnet",
+        "takeaway container",
+        "plastic container"
+      ],
+      "material": "plastic container"
+    },
+    {
+      "match": [
+        "pringles tube",
+        "crisp tube",
+        "toothpaste tube",
+        "blister pack",
+        "pill packet",
+        "squeezy pouch",
+        "coffee pod",
+        "coffee capsule",
+        "juice pouch"
+      ],
+      "material": "multi-material laminate pouch"
+    },
+    {
+      "match": [
+        "cat litter",
+        "makeup wipes",
+        "face wipes",
+        "cotton wool",
+        "cotton pads",
+        "tissue",
+        "used kitchen roll",
+        "paper towel",
+        "receipt",
+        "sanitary towel",
+        "tampon",
+        "plaster",
+        "hair",
+        "dust",
+        "vacuum dust",
+        "hoover bag"
+      ],
+      "material": "soiled mixed"
+    },
+    {
+      "match": [
+        "clothing",
+        "clothes",
+        "shoes",
+        "trainers",
+        "towel",
+        "bedding",
+        "fabric",
+        "socks",
+        "jeans",
+        "fabric sleeve",
+        "fabric bag"
+      ],
+      "material": "mixed fabric"
+    },
+    {
+      "match": [
+        "plastic case",
+        "plastic cover",
+        "plastic straw",
+        "straw",
+        "plastic cutlery",
+        "plastic toy",
+        "bottle cap",
+        "plastic lid",
+        "plastic plant pot",
+        "plant pot",
+        "umbrella",
+        "crayon",
+        "sponge"
+      ],
+      "material": "mixed plastic"
+    },
+    {
+      "match": [
+        "smoke alarm",
+        "ink cartridge",
+        "printer cartridge",
+        "electric device",
+        "led bulb",
+        "fairy lights",
+        "christmas lights",
+        "extension lead",
+        "router",
+        "speaker",
+        "camera",
+        "console",
+        "vacuum cleaner",
+        "electric brush"
+      ],
+      "material": "electronic e-waste"
+    },
+    {
+      "match": [
+        "coat hanger",
+        "metal hanger",
+        "metal lid",
+        "jar lid",
+        "bottle top",
+        "saucepan",
+        "baking tray",
+        "cutlery"
+      ],
+      "material": "steel"
+    },
+    {
+      "match": [
+        "egg box",
+        "egg carton"
+      ],
+      "material": "molded pulp"
+    },
+    {
+      "match": [
+        "paper bag",
+        "brown paper",
+        "wrapping paper",
+        "sticky notes",
+        "post-it",
+        "paper cup"
+      ],
+      "material": "paper"
+    },
+    {
+      "match": [
+        "milk carton",
+        "juice carton",
+        "tetra pak",
+        "drinks carton"
+      ],
+      "material": "carton"
+    },
+    {
+      "match": [
+        "wine cork",
+        "cork"
+      ],
+      "material": "organic"
+    },
+    {
+      "match": [
+        "sushi tray",
+        "clear plastic tray"
+      ],
+      "material": "plastic container"
     }
   ]
 }
