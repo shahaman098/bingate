@@ -59,3 +59,11 @@ python3 validate.py
 python3 server.py            # open the printed URL (normally http://127.0.0.1:8000; auto-selects a free port if 8000 is busy)
 python3 server.py --pack rule_packs/does_not_exist.json   # fail-closed error screen
 ```
+
+## 2026-12-21 hardening and typed items
+
+- **Try your own item** (`bingate/freetext.py`, `POST /api/try`, UI panel): any typed item is scored with the same rule pack, calibration remap and selected threshold as the held-out basket. It is never counted in the held-out metrics. Extra fail-closed rules: no known material cue means ABSTAIN with no candidate bin; no threshold under the budget means ABSTAIN; when the hazardous depot is a real candidate (or the item looks like a device) the safe fallback is the depot, never a cart. Typed items can get the matching clarifying question and are re-scored on the answer.
+- **Input hardening**: text is NFKC-normalised, control characters stripped, capped at 160 characters; empty, non-string, oversized and unknown-answer requests return HTTP 400 with `no_advice=true`. Invalid budgets (text, 0, negative, above 1, NaN, infinity) return 400.
+- **Gate-off evidence**: with the gate off, the evidence card now says no error bound applies instead of repeating the gated bound.
+- **Validation**: 16/16 checks, 0 network socket attempts, including a seeded 400-input fuzz. A mutation test (removing the no-cue guard) makes the harness fail as expected. A fresh `git clone` passes validation and serves the UI.
+- **Demo video**: re-recorded with a synthetic Kokoro voice (`narrate`), tightened to fit 3 minutes, and now ends on the typed-item flow.

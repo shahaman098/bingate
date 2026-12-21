@@ -130,7 +130,7 @@ rule_packs/demo_municipality.json      editable illustrative demo rule pack (v1)
 rule_packs/demo_municipality_v2.json   2027 pilot swap variant (route override for PLA, revised citations)
 artifacts/calibration.json stored fitted remap (bin edges, fit counts, calibrated values)
 screenshots/               5 real UI screenshots from the runnable app
-demo/bingate-demo.mp4      ~2.8 minute (172 s) screen recording of the real local UI with narration
+demo/bingate-demo.mp4      ~2.4 minute (142 s) screen recording of the real local UI with synthetic narration
 DESCRIPTION.md             concise project description / write-up
 DEMO_SCRIPT.md             2–3 minute demo storyboard
 HANDOFF.md                 entrant actions still required (public repo / Devpost / sign-off)

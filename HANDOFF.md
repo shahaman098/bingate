@@ -7,7 +7,7 @@ The build rules for this session say: **do not push, deploy, publish, sign up fo
 - Fresh local git repository initialized in this directory (no prior work reused). See `git log` for the local commit history.
 - `README.md` one-command path: `python3 server.py`, `python3 -m bingate.report`, `python3 validate.py` (16/16 pass, 0 network socket attempts).
 - `screenshots/01-basket-comparison.png`, `02-pla-abstain.png`, `03-question-resolution.png`, `04-budget-change.png`, `05-gate-off.png` (plus optional extras in `screenshots/extra/`).
-- `demo/bingate-demo.mp4` (~2.8 minutes / 172.5 s, real local UI with locally generated narration).
+- `demo/bingate-demo.mp4` (~2.4 minutes / 142 s, real local UI with synthetic Kokoro narration).
 - `DESCRIPTION.md` project write-up ready to paste into Devpost.
 - `DEMO_SCRIPT.md` storyboard.
 
@@ -18,7 +18,7 @@ The build rules for this session say: **do not push, deploy, publish, sign up fo
 3. **Open Devpost draft / submission** for Arbiter Hacks V1 (`https://arbiter-hacks-v1.devpost.com/`) before 21 Dec 2026 05:00 UTC:
    - Repository URL: _to be added after step 1_
    - Written description: paste `DESCRIPTION.md`
-   - Screenshots: upload `screenshots/01`–`05`
+   - Screenshots: upload `screenshots/01`–`07`
    - Demo video: upload `demo/bingate-demo.mp4` (2–3 min; or upload to a video host and link)
    - Themes/tags where offered: Beginner Friendly, Machine Learning/AI, Open Ended
 4. **Read the official Devpost submission form rules at submission time** and confirm the fields match these artifacts (official rules page was unreadable during planning).

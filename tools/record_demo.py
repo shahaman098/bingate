@@ -3,6 +3,9 @@
 
 Not needed to run or test BinGate. Records the real local UI with a generated
 voiceover and writes demo/bingate-demo.mp4.
+
+Start `python3 server.py --port 8766` first. Set BINGATE_CHROME to a Chromium
+executable if Playwright's bundled browser is not installed.
 """
 from __future__ import annotations
 
